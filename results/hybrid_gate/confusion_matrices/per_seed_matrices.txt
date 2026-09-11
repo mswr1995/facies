@@ -1,0 +1,76 @@
+=== hybrid  seed 0   OA=0.8166  BA=0.8921
+true\pred           Peloid         Ooid   Intraclast  Broken ooid  support   recall
+Peloid                 371           20           61            8      460   0.8065
+Ooid                     1           36            3            2       42   0.8571
+Intraclast               1            1           19            0       21   0.9048
+Broken ooid              0            0            0            6        6   1.0000
+
+=== hybrid  seed 1   OA=0.8752  BA=0.7872
+true\pred           Peloid         Ooid   Intraclast  Broken ooid  support   recall
+Peloid                 408           25           23            4      460   0.8870
+Ooid                     0           35            2            5       42   0.8333
+Intraclast               3            2           16            0       21   0.7619
+Broken ooid              0            2            0            4        6   0.6667
+
+=== hybrid  seed 2   OA=0.9055  BA=0.7667
+true\pred           Peloid         Ooid   Intraclast  Broken ooid  support   recall
+Peloid                 425            9           21            5      460   0.9239
+Ooid                     1           38            2            1       42   0.9048
+Intraclast               3            4           12            2       21   0.5714
+Broken ooid              0            2            0            4        6   0.6667
+
+=== hybrid  seed 3   OA=0.8922  BA=0.7975
+true\pred           Peloid         Ooid   Intraclast  Broken ooid  support   recall
+Peloid                 416           19           24            1      460   0.9043
+Ooid                     2           36            2            2       42   0.8571
+Intraclast               2            2           16            1       21   0.7619
+Broken ooid              0            2            0            4        6   0.6667
+
+=== hybrid  seed 4   OA=0.8752  BA=0.7997
+true\pred           Peloid         Ooid   Intraclast  Broken ooid  support   recall
+Peloid                 409           11           37            3      460   0.8891
+Ooid                     4           36            2            0       42   0.8571
+Intraclast               4            1           13            3       21   0.6190
+Broken ooid              0            1            0            5        6   0.8333
+
+=== hybrid  seed 5   OA=0.9149  BA=0.7407
+true\pred           Peloid         Ooid   Intraclast  Broken ooid  support   recall
+Peloid                 432            7           19            2      460   0.9391
+Ooid                     2           34            3            3       42   0.8095
+Intraclast               5            1           15            0       21   0.7143
+Broken ooid              0            3            0            3        6   0.5000
+
+=== hybrid  seed 6   OA=0.9017  BA=0.7429
+true\pred           Peloid         Ooid   Intraclast  Broken ooid  support   recall
+Peloid                 425           11           23            1      460   0.9239
+Ooid                     7           33            1            1       42   0.7857
+Intraclast               2            2           16            1       21   0.7619
+Broken ooid              0            3            0            3        6   0.5000
+
+=== hybrid  seed 7   OA=0.8696  BA=0.7840
+true\pred           Peloid         Ooid   Intraclast  Broken ooid  support   recall
+Peloid                 402           31           25            2      460   0.8739
+Ooid                     0           41            1            0       42   0.9762
+Intraclast               5            3           13            0       21   0.6190
+Broken ooid              0            2            0            4        6   0.6667
+
+=== hybrid  seed 8   OA=0.8998  BA=0.7748
+true\pred           Peloid         Ooid   Intraclast  Broken ooid  support   recall
+Peloid                 429           13           14            4      460   0.9326
+Ooid                     6           28            2            6       42   0.6667
+Intraclast               4            2           14            1       21   0.6667
+Broken ooid              0            1            0            5        6   0.8333
+
+=== hybrid  seed 9   OA=0.9452  BA=0.8463
+true\pred           Peloid         Ooid   Intraclast  Broken ooid  support   recall
+Peloid                 440           10            9            1      460   0.9565
+Ooid                     1           38            2            1       42   0.9048
+Intraclast               2            0           18            1       21   0.8571
+Broken ooid              0            2            0            4        6   0.6667
+
+=== hybrid  POOLED over 10 splits   OA=0.8896  BA=0.7932
+true\pred           Peloid         Ooid   Intraclast  Broken ooid  support   recall
+Peloid                4157          156          256           31     4600   0.9037
+Ooid                    24          355           20           21      420   0.8452
+Intraclast              31           18          152            9      210   0.7238
+Broken ooid              0           18            0           42       60   0.7000

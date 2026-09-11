@@ -35,13 +35,30 @@ wheels/
 checkpoints/
 wandb/
 
-# Data
+# Data — raw and derived imagery only.
+# NOTE: image ignores are scoped to data/ on purpose. A blanket "*.png" here
+# previously hid every paper figure, which is how a stale confusion matrix
+# reached the UBMK submission with no generator and no history. Keep figures
+# tracked.
 data/processed/
-*.jpg
-*.jpeg
-*.png
-*.tif
-*.tiff
+# Derived patches for the 7-class variant; the split JSONs beside them are kept.
+data/processed_all_classes/patches/
+data/raw/**/*.jpg
+data/raw/**/*.jpeg
+data/raw/**/*.png
+data/raw/**/*.tif
+data/raw/**/*.tiff
+
+# Figures and presentation assets are versioned deliverables — keep them.
+!**/figs/
+!**/figs/**
+!article/figures/
+!article/figures/**
+!results/**/figures/**
+!presentation/assets/**
+
+# Generated slide previews (re-rendered by build_presentation.py)
+presentation/previews/
 
 # VSCode
 .vscode/

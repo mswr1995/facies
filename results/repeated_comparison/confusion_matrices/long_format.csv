@@ -1,0 +1,481 @@
+seed,model,true_label,pred_label,count
+0,flat,Peloid,Peloid,449
+0,flat,Peloid,Ooid,2
+0,flat,Peloid,Intraclast,8
+0,flat,Peloid,Broken ooid,1
+0,flat,Ooid,Peloid,4
+0,flat,Ooid,Ooid,34
+0,flat,Ooid,Intraclast,2
+0,flat,Ooid,Broken ooid,2
+0,flat,Intraclast,Peloid,3
+0,flat,Intraclast,Ooid,1
+0,flat,Intraclast,Intraclast,17
+0,flat,Intraclast,Broken ooid,0
+0,flat,Broken ooid,Peloid,0
+0,flat,Broken ooid,Ooid,0
+0,flat,Broken ooid,Intraclast,0
+0,flat,Broken ooid,Broken ooid,6
+1,flat,Peloid,Peloid,433
+1,flat,Peloid,Ooid,17
+1,flat,Peloid,Intraclast,9
+1,flat,Peloid,Broken ooid,1
+1,flat,Ooid,Peloid,3
+1,flat,Ooid,Ooid,33
+1,flat,Ooid,Intraclast,1
+1,flat,Ooid,Broken ooid,5
+1,flat,Intraclast,Peloid,7
+1,flat,Intraclast,Ooid,0
+1,flat,Intraclast,Intraclast,14
+1,flat,Intraclast,Broken ooid,0
+1,flat,Broken ooid,Peloid,0
+1,flat,Broken ooid,Ooid,3
+1,flat,Broken ooid,Intraclast,0
+1,flat,Broken ooid,Broken ooid,3
+2,flat,Peloid,Peloid,439
+2,flat,Peloid,Ooid,16
+2,flat,Peloid,Intraclast,5
+2,flat,Peloid,Broken ooid,0
+2,flat,Ooid,Peloid,2
+2,flat,Ooid,Ooid,38
+2,flat,Ooid,Intraclast,1
+2,flat,Ooid,Broken ooid,1
+2,flat,Intraclast,Peloid,9
+2,flat,Intraclast,Ooid,3
+2,flat,Intraclast,Intraclast,7
+2,flat,Intraclast,Broken ooid,2
+2,flat,Broken ooid,Peloid,0
+2,flat,Broken ooid,Ooid,2
+2,flat,Broken ooid,Intraclast,0
+2,flat,Broken ooid,Broken ooid,4
+3,flat,Peloid,Peloid,447
+3,flat,Peloid,Ooid,9
+3,flat,Peloid,Intraclast,4
+3,flat,Peloid,Broken ooid,0
+3,flat,Ooid,Peloid,2
+3,flat,Ooid,Ooid,38
+3,flat,Ooid,Intraclast,2
+3,flat,Ooid,Broken ooid,0
+3,flat,Intraclast,Peloid,6
+3,flat,Intraclast,Ooid,0
+3,flat,Intraclast,Intraclast,14
+3,flat,Intraclast,Broken ooid,1
+3,flat,Broken ooid,Peloid,3
+3,flat,Broken ooid,Ooid,2
+3,flat,Broken ooid,Intraclast,0
+3,flat,Broken ooid,Broken ooid,1
+4,flat,Peloid,Peloid,446
+4,flat,Peloid,Ooid,3
+4,flat,Peloid,Intraclast,8
+4,flat,Peloid,Broken ooid,3
+4,flat,Ooid,Peloid,7
+4,flat,Ooid,Ooid,32
+4,flat,Ooid,Intraclast,1
+4,flat,Ooid,Broken ooid,2
+4,flat,Intraclast,Peloid,11
+4,flat,Intraclast,Ooid,1
+4,flat,Intraclast,Intraclast,7
+4,flat,Intraclast,Broken ooid,2
+4,flat,Broken ooid,Peloid,1
+4,flat,Broken ooid,Ooid,2
+4,flat,Broken ooid,Intraclast,0
+4,flat,Broken ooid,Broken ooid,3
+5,flat,Peloid,Peloid,440
+5,flat,Peloid,Ooid,8
+5,flat,Peloid,Intraclast,11
+5,flat,Peloid,Broken ooid,1
+5,flat,Ooid,Peloid,3
+5,flat,Ooid,Ooid,31
+5,flat,Ooid,Intraclast,4
+5,flat,Ooid,Broken ooid,4
+5,flat,Intraclast,Peloid,6
+5,flat,Intraclast,Ooid,1
+5,flat,Intraclast,Intraclast,14
+5,flat,Intraclast,Broken ooid,0
+5,flat,Broken ooid,Peloid,0
+5,flat,Broken ooid,Ooid,3
+5,flat,Broken ooid,Intraclast,1
+5,flat,Broken ooid,Broken ooid,2
+6,flat,Peloid,Peloid,451
+6,flat,Peloid,Ooid,8
+6,flat,Peloid,Intraclast,1
+6,flat,Peloid,Broken ooid,0
+6,flat,Ooid,Peloid,7
+6,flat,Ooid,Ooid,34
+6,flat,Ooid,Intraclast,0
+6,flat,Ooid,Broken ooid,1
+6,flat,Intraclast,Peloid,8
+6,flat,Intraclast,Ooid,3
+6,flat,Intraclast,Intraclast,10
+6,flat,Intraclast,Broken ooid,0
+6,flat,Broken ooid,Peloid,0
+6,flat,Broken ooid,Ooid,3
+6,flat,Broken ooid,Intraclast,0
+6,flat,Broken ooid,Broken ooid,3
+7,flat,Peloid,Peloid,448
+7,flat,Peloid,Ooid,3
+7,flat,Peloid,Intraclast,9
+7,flat,Peloid,Broken ooid,0
+7,flat,Ooid,Peloid,2
+7,flat,Ooid,Ooid,39
+7,flat,Ooid,Intraclast,1
+7,flat,Ooid,Broken ooid,0
+7,flat,Intraclast,Peloid,10
+7,flat,Intraclast,Ooid,1
+7,flat,Intraclast,Intraclast,10
+7,flat,Intraclast,Broken ooid,0
+7,flat,Broken ooid,Peloid,1
+7,flat,Broken ooid,Ooid,1
+7,flat,Broken ooid,Intraclast,0
+7,flat,Broken ooid,Broken ooid,4
+8,flat,Peloid,Peloid,444
+8,flat,Peloid,Ooid,6
+8,flat,Peloid,Intraclast,9
+8,flat,Peloid,Broken ooid,1
+8,flat,Ooid,Peloid,6
+8,flat,Ooid,Ooid,26
+8,flat,Ooid,Intraclast,2
+8,flat,Ooid,Broken ooid,8
+8,flat,Intraclast,Peloid,6
+8,flat,Intraclast,Ooid,1
+8,flat,Intraclast,Intraclast,13
+8,flat,Intraclast,Broken ooid,1
+8,flat,Broken ooid,Peloid,1
+8,flat,Broken ooid,Ooid,2
+8,flat,Broken ooid,Intraclast,0
+8,flat,Broken ooid,Broken ooid,3
+9,flat,Peloid,Peloid,445
+9,flat,Peloid,Ooid,8
+9,flat,Peloid,Intraclast,6
+9,flat,Peloid,Broken ooid,1
+9,flat,Ooid,Peloid,2
+9,flat,Ooid,Ooid,37
+9,flat,Ooid,Intraclast,2
+9,flat,Ooid,Broken ooid,1
+9,flat,Intraclast,Peloid,7
+9,flat,Intraclast,Ooid,0
+9,flat,Intraclast,Intraclast,13
+9,flat,Intraclast,Broken ooid,1
+9,flat,Broken ooid,Peloid,0
+9,flat,Broken ooid,Ooid,1
+9,flat,Broken ooid,Intraclast,0
+9,flat,Broken ooid,Broken ooid,5
+0,hier_no_tta,Peloid,Peloid,358
+0,hier_no_tta,Peloid,Ooid,20
+0,hier_no_tta,Peloid,Intraclast,70
+0,hier_no_tta,Peloid,Broken ooid,12
+0,hier_no_tta,Ooid,Peloid,5
+0,hier_no_tta,Ooid,Ooid,24
+0,hier_no_tta,Ooid,Intraclast,8
+0,hier_no_tta,Ooid,Broken ooid,5
+0,hier_no_tta,Intraclast,Peloid,3
+0,hier_no_tta,Intraclast,Ooid,0
+0,hier_no_tta,Intraclast,Intraclast,18
+0,hier_no_tta,Intraclast,Broken ooid,0
+0,hier_no_tta,Broken ooid,Peloid,1
+0,hier_no_tta,Broken ooid,Ooid,0
+0,hier_no_tta,Broken ooid,Intraclast,1
+0,hier_no_tta,Broken ooid,Broken ooid,4
+1,hier_no_tta,Peloid,Peloid,406
+1,hier_no_tta,Peloid,Ooid,28
+1,hier_no_tta,Peloid,Intraclast,20
+1,hier_no_tta,Peloid,Broken ooid,6
+1,hier_no_tta,Ooid,Peloid,4
+1,hier_no_tta,Ooid,Ooid,35
+1,hier_no_tta,Ooid,Intraclast,1
+1,hier_no_tta,Ooid,Broken ooid,2
+1,hier_no_tta,Intraclast,Peloid,4
+1,hier_no_tta,Intraclast,Ooid,2
+1,hier_no_tta,Intraclast,Intraclast,15
+1,hier_no_tta,Intraclast,Broken ooid,0
+1,hier_no_tta,Broken ooid,Peloid,0
+1,hier_no_tta,Broken ooid,Ooid,3
+1,hier_no_tta,Broken ooid,Intraclast,0
+1,hier_no_tta,Broken ooid,Broken ooid,3
+2,hier_no_tta,Peloid,Peloid,414
+2,hier_no_tta,Peloid,Ooid,8
+2,hier_no_tta,Peloid,Intraclast,36
+2,hier_no_tta,Peloid,Broken ooid,2
+2,hier_no_tta,Ooid,Peloid,3
+2,hier_no_tta,Ooid,Ooid,36
+2,hier_no_tta,Ooid,Intraclast,3
+2,hier_no_tta,Ooid,Broken ooid,0
+2,hier_no_tta,Intraclast,Peloid,4
+2,hier_no_tta,Intraclast,Ooid,2
+2,hier_no_tta,Intraclast,Intraclast,14
+2,hier_no_tta,Intraclast,Broken ooid,1
+2,hier_no_tta,Broken ooid,Peloid,0
+2,hier_no_tta,Broken ooid,Ooid,0
+2,hier_no_tta,Broken ooid,Intraclast,1
+2,hier_no_tta,Broken ooid,Broken ooid,5
+3,hier_no_tta,Peloid,Peloid,407
+3,hier_no_tta,Peloid,Ooid,18
+3,hier_no_tta,Peloid,Intraclast,34
+3,hier_no_tta,Peloid,Broken ooid,1
+3,hier_no_tta,Ooid,Peloid,2
+3,hier_no_tta,Ooid,Ooid,31
+3,hier_no_tta,Ooid,Intraclast,4
+3,hier_no_tta,Ooid,Broken ooid,5
+3,hier_no_tta,Intraclast,Peloid,4
+3,hier_no_tta,Intraclast,Ooid,1
+3,hier_no_tta,Intraclast,Intraclast,15
+3,hier_no_tta,Intraclast,Broken ooid,1
+3,hier_no_tta,Broken ooid,Peloid,0
+3,hier_no_tta,Broken ooid,Ooid,2
+3,hier_no_tta,Broken ooid,Intraclast,0
+3,hier_no_tta,Broken ooid,Broken ooid,4
+4,hier_no_tta,Peloid,Peloid,417
+4,hier_no_tta,Peloid,Ooid,9
+4,hier_no_tta,Peloid,Intraclast,29
+4,hier_no_tta,Peloid,Broken ooid,5
+4,hier_no_tta,Ooid,Peloid,9
+4,hier_no_tta,Ooid,Ooid,29
+4,hier_no_tta,Ooid,Intraclast,2
+4,hier_no_tta,Ooid,Broken ooid,2
+4,hier_no_tta,Intraclast,Peloid,2
+4,hier_no_tta,Intraclast,Ooid,1
+4,hier_no_tta,Intraclast,Intraclast,15
+4,hier_no_tta,Intraclast,Broken ooid,3
+4,hier_no_tta,Broken ooid,Peloid,0
+4,hier_no_tta,Broken ooid,Ooid,1
+4,hier_no_tta,Broken ooid,Intraclast,0
+4,hier_no_tta,Broken ooid,Broken ooid,5
+5,hier_no_tta,Peloid,Peloid,429
+5,hier_no_tta,Peloid,Ooid,11
+5,hier_no_tta,Peloid,Intraclast,19
+5,hier_no_tta,Peloid,Broken ooid,1
+5,hier_no_tta,Ooid,Peloid,4
+5,hier_no_tta,Ooid,Ooid,36
+5,hier_no_tta,Ooid,Intraclast,2
+5,hier_no_tta,Ooid,Broken ooid,0
+5,hier_no_tta,Intraclast,Peloid,6
+5,hier_no_tta,Intraclast,Ooid,1
+5,hier_no_tta,Intraclast,Intraclast,14
+5,hier_no_tta,Intraclast,Broken ooid,0
+5,hier_no_tta,Broken ooid,Peloid,0
+5,hier_no_tta,Broken ooid,Ooid,4
+5,hier_no_tta,Broken ooid,Intraclast,0
+5,hier_no_tta,Broken ooid,Broken ooid,2
+6,hier_no_tta,Peloid,Peloid,426
+6,hier_no_tta,Peloid,Ooid,13
+6,hier_no_tta,Peloid,Intraclast,18
+6,hier_no_tta,Peloid,Broken ooid,3
+6,hier_no_tta,Ooid,Peloid,6
+6,hier_no_tta,Ooid,Ooid,34
+6,hier_no_tta,Ooid,Intraclast,1
+6,hier_no_tta,Ooid,Broken ooid,1
+6,hier_no_tta,Intraclast,Peloid,2
+6,hier_no_tta,Intraclast,Ooid,2
+6,hier_no_tta,Intraclast,Intraclast,17
+6,hier_no_tta,Intraclast,Broken ooid,0
+6,hier_no_tta,Broken ooid,Peloid,0
+6,hier_no_tta,Broken ooid,Ooid,3
+6,hier_no_tta,Broken ooid,Intraclast,0
+6,hier_no_tta,Broken ooid,Broken ooid,3
+7,hier_no_tta,Peloid,Peloid,395
+7,hier_no_tta,Peloid,Ooid,28
+7,hier_no_tta,Peloid,Intraclast,34
+7,hier_no_tta,Peloid,Broken ooid,3
+7,hier_no_tta,Ooid,Peloid,1
+7,hier_no_tta,Ooid,Ooid,39
+7,hier_no_tta,Ooid,Intraclast,1
+7,hier_no_tta,Ooid,Broken ooid,1
+7,hier_no_tta,Intraclast,Peloid,3
+7,hier_no_tta,Intraclast,Ooid,3
+7,hier_no_tta,Intraclast,Intraclast,15
+7,hier_no_tta,Intraclast,Broken ooid,0
+7,hier_no_tta,Broken ooid,Peloid,0
+7,hier_no_tta,Broken ooid,Ooid,1
+7,hier_no_tta,Broken ooid,Intraclast,0
+7,hier_no_tta,Broken ooid,Broken ooid,5
+8,hier_no_tta,Peloid,Peloid,419
+8,hier_no_tta,Peloid,Ooid,20
+8,hier_no_tta,Peloid,Intraclast,20
+8,hier_no_tta,Peloid,Broken ooid,1
+8,hier_no_tta,Ooid,Peloid,7
+8,hier_no_tta,Ooid,Ooid,28
+8,hier_no_tta,Ooid,Intraclast,4
+8,hier_no_tta,Ooid,Broken ooid,3
+8,hier_no_tta,Intraclast,Peloid,8
+8,hier_no_tta,Intraclast,Ooid,2
+8,hier_no_tta,Intraclast,Intraclast,10
+8,hier_no_tta,Intraclast,Broken ooid,1
+8,hier_no_tta,Broken ooid,Peloid,0
+8,hier_no_tta,Broken ooid,Ooid,2
+8,hier_no_tta,Broken ooid,Intraclast,1
+8,hier_no_tta,Broken ooid,Broken ooid,3
+9,hier_no_tta,Peloid,Peloid,425
+9,hier_no_tta,Peloid,Ooid,15
+9,hier_no_tta,Peloid,Intraclast,18
+9,hier_no_tta,Peloid,Broken ooid,2
+9,hier_no_tta,Ooid,Peloid,3
+9,hier_no_tta,Ooid,Ooid,31
+9,hier_no_tta,Ooid,Intraclast,4
+9,hier_no_tta,Ooid,Broken ooid,4
+9,hier_no_tta,Intraclast,Peloid,3
+9,hier_no_tta,Intraclast,Ooid,2
+9,hier_no_tta,Intraclast,Intraclast,15
+9,hier_no_tta,Intraclast,Broken ooid,1
+9,hier_no_tta,Broken ooid,Peloid,0
+9,hier_no_tta,Broken ooid,Ooid,4
+9,hier_no_tta,Broken ooid,Intraclast,0
+9,hier_no_tta,Broken ooid,Broken ooid,2
+0,hier_tta,Peloid,Peloid,371
+0,hier_tta,Peloid,Ooid,13
+0,hier_tta,Peloid,Intraclast,67
+0,hier_tta,Peloid,Broken ooid,9
+0,hier_tta,Ooid,Peloid,1
+0,hier_tta,Ooid,Ooid,30
+0,hier_tta,Ooid,Intraclast,9
+0,hier_tta,Ooid,Broken ooid,2
+0,hier_tta,Intraclast,Peloid,1
+0,hier_tta,Intraclast,Ooid,0
+0,hier_tta,Intraclast,Intraclast,20
+0,hier_tta,Intraclast,Broken ooid,0
+0,hier_tta,Broken ooid,Peloid,0
+0,hier_tta,Broken ooid,Ooid,0
+0,hier_tta,Broken ooid,Intraclast,0
+0,hier_tta,Broken ooid,Broken ooid,6
+1,hier_tta,Peloid,Peloid,408
+1,hier_tta,Peloid,Ooid,24
+1,hier_tta,Peloid,Intraclast,25
+1,hier_tta,Peloid,Broken ooid,3
+1,hier_tta,Ooid,Peloid,0
+1,hier_tta,Ooid,Ooid,41
+1,hier_tta,Ooid,Intraclast,1
+1,hier_tta,Ooid,Broken ooid,0
+1,hier_tta,Intraclast,Peloid,3
+1,hier_tta,Intraclast,Ooid,2
+1,hier_tta,Intraclast,Intraclast,16
+1,hier_tta,Intraclast,Broken ooid,0
+1,hier_tta,Broken ooid,Peloid,0
+1,hier_tta,Broken ooid,Ooid,3
+1,hier_tta,Broken ooid,Intraclast,0
+1,hier_tta,Broken ooid,Broken ooid,3
+2,hier_tta,Peloid,Peloid,425
+2,hier_tta,Peloid,Ooid,6
+2,hier_tta,Peloid,Intraclast,25
+2,hier_tta,Peloid,Broken ooid,4
+2,hier_tta,Ooid,Peloid,1
+2,hier_tta,Ooid,Ooid,36
+2,hier_tta,Ooid,Intraclast,4
+2,hier_tta,Ooid,Broken ooid,1
+2,hier_tta,Intraclast,Peloid,3
+2,hier_tta,Intraclast,Ooid,3
+2,hier_tta,Intraclast,Intraclast,14
+2,hier_tta,Intraclast,Broken ooid,1
+2,hier_tta,Broken ooid,Peloid,0
+2,hier_tta,Broken ooid,Ooid,4
+2,hier_tta,Broken ooid,Intraclast,0
+2,hier_tta,Broken ooid,Broken ooid,2
+3,hier_tta,Peloid,Peloid,416
+3,hier_tta,Peloid,Ooid,13
+3,hier_tta,Peloid,Intraclast,30
+3,hier_tta,Peloid,Broken ooid,1
+3,hier_tta,Ooid,Peloid,2
+3,hier_tta,Ooid,Ooid,34
+3,hier_tta,Ooid,Intraclast,3
+3,hier_tta,Ooid,Broken ooid,3
+3,hier_tta,Intraclast,Peloid,2
+3,hier_tta,Intraclast,Ooid,2
+3,hier_tta,Intraclast,Intraclast,17
+3,hier_tta,Intraclast,Broken ooid,0
+3,hier_tta,Broken ooid,Peloid,0
+3,hier_tta,Broken ooid,Ooid,4
+3,hier_tta,Broken ooid,Intraclast,0
+3,hier_tta,Broken ooid,Broken ooid,2
+4,hier_tta,Peloid,Peloid,409
+4,hier_tta,Peloid,Ooid,12
+4,hier_tta,Peloid,Intraclast,33
+4,hier_tta,Peloid,Broken ooid,6
+4,hier_tta,Ooid,Peloid,4
+4,hier_tta,Ooid,Ooid,36
+4,hier_tta,Ooid,Intraclast,1
+4,hier_tta,Ooid,Broken ooid,1
+4,hier_tta,Intraclast,Peloid,4
+4,hier_tta,Intraclast,Ooid,1
+4,hier_tta,Intraclast,Intraclast,14
+4,hier_tta,Intraclast,Broken ooid,2
+4,hier_tta,Broken ooid,Peloid,0
+4,hier_tta,Broken ooid,Ooid,3
+4,hier_tta,Broken ooid,Intraclast,0
+4,hier_tta,Broken ooid,Broken ooid,3
+5,hier_tta,Peloid,Peloid,432
+5,hier_tta,Peloid,Ooid,10
+5,hier_tta,Peloid,Intraclast,17
+5,hier_tta,Peloid,Broken ooid,1
+5,hier_tta,Ooid,Peloid,2
+5,hier_tta,Ooid,Ooid,37
+5,hier_tta,Ooid,Intraclast,3
+5,hier_tta,Ooid,Broken ooid,0
+5,hier_tta,Intraclast,Peloid,5
+5,hier_tta,Intraclast,Ooid,0
+5,hier_tta,Intraclast,Intraclast,16
+5,hier_tta,Intraclast,Broken ooid,0
+5,hier_tta,Broken ooid,Peloid,0
+5,hier_tta,Broken ooid,Ooid,4
+5,hier_tta,Broken ooid,Intraclast,0
+5,hier_tta,Broken ooid,Broken ooid,2
+6,hier_tta,Peloid,Peloid,425
+6,hier_tta,Peloid,Ooid,13
+6,hier_tta,Peloid,Intraclast,20
+6,hier_tta,Peloid,Broken ooid,2
+6,hier_tta,Ooid,Peloid,7
+6,hier_tta,Ooid,Ooid,34
+6,hier_tta,Ooid,Intraclast,1
+6,hier_tta,Ooid,Broken ooid,0
+6,hier_tta,Intraclast,Peloid,2
+6,hier_tta,Intraclast,Ooid,0
+6,hier_tta,Intraclast,Intraclast,18
+6,hier_tta,Intraclast,Broken ooid,1
+6,hier_tta,Broken ooid,Peloid,0
+6,hier_tta,Broken ooid,Ooid,2
+6,hier_tta,Broken ooid,Intraclast,1
+6,hier_tta,Broken ooid,Broken ooid,3
+7,hier_tta,Peloid,Peloid,402
+7,hier_tta,Peloid,Ooid,22
+7,hier_tta,Peloid,Intraclast,36
+7,hier_tta,Peloid,Broken ooid,0
+7,hier_tta,Ooid,Peloid,0
+7,hier_tta,Ooid,Ooid,39
+7,hier_tta,Ooid,Intraclast,2
+7,hier_tta,Ooid,Broken ooid,1
+7,hier_tta,Intraclast,Peloid,5
+7,hier_tta,Intraclast,Ooid,3
+7,hier_tta,Intraclast,Intraclast,13
+7,hier_tta,Intraclast,Broken ooid,0
+7,hier_tta,Broken ooid,Peloid,0
+7,hier_tta,Broken ooid,Ooid,3
+7,hier_tta,Broken ooid,Intraclast,0
+7,hier_tta,Broken ooid,Broken ooid,3
+8,hier_tta,Peloid,Peloid,429
+8,hier_tta,Peloid,Ooid,15
+8,hier_tta,Peloid,Intraclast,15
+8,hier_tta,Peloid,Broken ooid,1
+8,hier_tta,Ooid,Peloid,6
+8,hier_tta,Ooid,Ooid,30
+8,hier_tta,Ooid,Intraclast,3
+8,hier_tta,Ooid,Broken ooid,3
+8,hier_tta,Intraclast,Peloid,4
+8,hier_tta,Intraclast,Ooid,3
+8,hier_tta,Intraclast,Intraclast,13
+8,hier_tta,Intraclast,Broken ooid,1
+8,hier_tta,Broken ooid,Peloid,0
+8,hier_tta,Broken ooid,Ooid,3
+8,hier_tta,Broken ooid,Intraclast,0
+8,hier_tta,Broken ooid,Broken ooid,3
+9,hier_tta,Peloid,Peloid,440
+9,hier_tta,Peloid,Ooid,6
+9,hier_tta,Peloid,Intraclast,13
+9,hier_tta,Peloid,Broken ooid,1
+9,hier_tta,Ooid,Peloid,1
+9,hier_tta,Ooid,Ooid,34
+9,hier_tta,Ooid,Intraclast,5
+9,hier_tta,Ooid,Broken ooid,2
+9,hier_tta,Intraclast,Peloid,2
+9,hier_tta,Intraclast,Ooid,3
+9,hier_tta,Intraclast,Intraclast,16
+9,hier_tta,Intraclast,Broken ooid,0
+9,hier_tta,Broken ooid,Peloid,0
+9,hier_tta,Broken ooid,Ooid,1
+9,hier_tta,Broken ooid,Intraclast,0
+9,hier_tta,Broken ooid,Broken ooid,5
