@@ -1,0 +1,24 @@
+{
+  "primary": {
+    "config": "D2_hiergate_tta_flatsub_tta",
+    "baseline": "B2_hier_tta",
+    "delta": 1.607142857142858,
+    "wins": 6,
+    "n": 10,
+    "p": 0.17578125,
+    "verdict": "NOT CONFIRMED",
+    "alpha": 0.05
+  },
+  "replication_ba_mean": {
+    "A_flat": 0.7504037267080745,
+    "A2_flat_tta": 0.7670212215320911,
+    "B_hier_no_tta": 0.7676423395445136,
+    "B2_hier_tta": 0.800018115942029,
+    "C_flatgate_hiersub_tta": 0.7420703933747412,
+    "C2_flatgate_tta_hiersub_tta": 0.7515450310559006,
+    "D_hiergate_tta_flatsub": 0.8047800207039337,
+    "D2_hiergate_tta_flatsub_tta": 0.8160895445134576,
+    "E_oraclegate_hiersub_tta": 0.8648809523809524,
+    "E2_oraclegate_flatsub_tta": 0.8839285714285714
+  }
+}

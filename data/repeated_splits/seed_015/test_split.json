@@ -1,0 +1,5831 @@
+{
+  "split": "test",
+  "random_seed": 15,
+  "grains": [
+    {
+      "grain_id": 834,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 36,
+      "label": "Peloid",
+      "centroid": [
+        865,
+        198
+      ],
+      "patch_filename": "grain_000834.png"
+    },
+    {
+      "grain_id": 887,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 89,
+      "label": "Peloid",
+      "centroid": [
+        1057,
+        706
+      ],
+      "patch_filename": "grain_000887.png"
+    },
+    {
+      "grain_id": 2506,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 150,
+      "label": "Peloid",
+      "centroid": [
+        1131,
+        649
+      ],
+      "patch_filename": "grain_002506.png"
+    },
+    {
+      "grain_id": 117,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 7,
+      "label": "Peloid",
+      "centroid": [
+        237,
+        81
+      ],
+      "patch_filename": "grain_000117.png"
+    },
+    {
+      "grain_id": 2174,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 355,
+      "label": "Peloid",
+      "centroid": [
+        1100,
+        172
+      ],
+      "patch_filename": "grain_002174.png"
+    },
+    {
+      "grain_id": 1386,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 92,
+      "label": "Peloid",
+      "centroid": [
+        75,
+        496
+      ],
+      "patch_filename": "grain_001386.png"
+    },
+    {
+      "grain_id": 264,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 154,
+      "label": "Peloid",
+      "centroid": [
+        1026,
+        553
+      ],
+      "patch_filename": "grain_000264.png"
+    },
+    {
+      "grain_id": 1081,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 57,
+      "label": "Peloid",
+      "centroid": [
+        764,
+        500
+      ],
+      "patch_filename": "grain_001081.png"
+    },
+    {
+      "grain_id": 484,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 129,
+      "label": "Peloid",
+      "centroid": [
+        87,
+        301
+      ],
+      "patch_filename": "grain_000484.png"
+    },
+    {
+      "grain_id": 1485,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 20,
+      "label": "Peloid",
+      "centroid": [
+        980,
+        749
+      ],
+      "patch_filename": "grain_001485.png"
+    },
+    {
+      "grain_id": 1406,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 112,
+      "label": "Peloid",
+      "centroid": [
+        655,
+        686
+      ],
+      "patch_filename": "grain_001406.png"
+    },
+    {
+      "grain_id": 124,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 14,
+      "label": "Peloid",
+      "centroid": [
+        378,
+        262
+      ],
+      "patch_filename": "grain_000124.png"
+    },
+    {
+      "grain_id": 930,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 132,
+      "label": "Intraclast",
+      "centroid": [
+        307,
+        871
+      ],
+      "patch_filename": "grain_000930.png"
+    },
+    {
+      "grain_id": 2217,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 398,
+      "label": "Peloid",
+      "centroid": [
+        1165,
+        285
+      ],
+      "patch_filename": "grain_002217.png"
+    },
+    {
+      "grain_id": 1882,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 63,
+      "label": "Peloid",
+      "centroid": [
+        24,
+        243
+      ],
+      "patch_filename": "grain_001882.png"
+    },
+    {
+      "grain_id": 2070,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 251,
+      "label": "Peloid",
+      "centroid": [
+        730,
+        622
+      ],
+      "patch_filename": "grain_002070.png"
+    },
+    {
+      "grain_id": 1712,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 151,
+      "label": "Peloid",
+      "centroid": [
+        1061,
+        332
+      ],
+      "patch_filename": "grain_001712.png"
+    },
+    {
+      "grain_id": 194,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 84,
+      "label": "Peloid",
+      "centroid": [
+        55,
+        287
+      ],
+      "patch_filename": "grain_000194.png"
+    },
+    {
+      "grain_id": 1213,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 81,
+      "label": "Peloid",
+      "centroid": [
+        829,
+        171
+      ],
+      "patch_filename": "grain_001213.png"
+    },
+    {
+      "grain_id": 448,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 93,
+      "label": "Peloid",
+      "centroid": [
+        915,
+        131
+      ],
+      "patch_filename": "grain_000448.png"
+    },
+    {
+      "grain_id": 186,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 76,
+      "label": "Peloid",
+      "centroid": [
+        484,
+        312
+      ],
+      "patch_filename": "grain_000186.png"
+    },
+    {
+      "grain_id": 1008,
+      "image_name": "WLC8_ES0026",
+      "grain_idx": 15,
+      "label": "Peloid",
+      "centroid": [
+        978,
+        774
+      ],
+      "patch_filename": "grain_001008.png"
+    },
+    {
+      "grain_id": 1763,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 202,
+      "label": "Peloid",
+      "centroid": [
+        999,
+        846
+      ],
+      "patch_filename": "grain_001763.png"
+    },
+    {
+      "grain_id": 1399,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 105,
+      "label": "Peloid",
+      "centroid": [
+        259,
+        732
+      ],
+      "patch_filename": "grain_001399.png"
+    },
+    {
+      "grain_id": 2607,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 251,
+      "label": "Peloid",
+      "centroid": [
+        263,
+        756
+      ],
+      "patch_filename": "grain_002607.png"
+    },
+    {
+      "grain_id": 2238,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 14,
+      "label": "Peloid",
+      "centroid": [
+        662,
+        750
+      ],
+      "patch_filename": "grain_002238.png"
+    },
+    {
+      "grain_id": 1231,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 99,
+      "label": "Peloid",
+      "centroid": [
+        96,
+        221
+      ],
+      "patch_filename": "grain_001231.png"
+    },
+    {
+      "grain_id": 1321,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 27,
+      "label": "Peloid",
+      "centroid": [
+        566,
+        28
+      ],
+      "patch_filename": "grain_001321.png"
+    },
+    {
+      "grain_id": 570,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 215,
+      "label": "Peloid",
+      "centroid": [
+        789,
+        392
+      ],
+      "patch_filename": "grain_000570.png"
+    },
+    {
+      "grain_id": 2220,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 401,
+      "label": "Peloid",
+      "centroid": [
+        1019,
+        353
+      ],
+      "patch_filename": "grain_002220.png"
+    },
+    {
+      "grain_id": 1844,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 25,
+      "label": "Peloid",
+      "centroid": [
+        447,
+        216
+      ],
+      "patch_filename": "grain_001844.png"
+    },
+    {
+      "grain_id": 1561,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 0,
+      "label": "Intraclast",
+      "centroid": [
+        580,
+        264
+      ],
+      "patch_filename": "grain_001561.png"
+    },
+    {
+      "grain_id": 1271,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 139,
+      "label": "Peloid",
+      "centroid": [
+        714,
+        758
+      ],
+      "patch_filename": "grain_001271.png"
+    },
+    {
+      "grain_id": 581,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 226,
+      "label": "Peloid",
+      "centroid": [
+        1129,
+        589
+      ],
+      "patch_filename": "grain_000581.png"
+    },
+    {
+      "grain_id": 2411,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 55,
+      "label": "Peloid",
+      "centroid": [
+        592,
+        138
+      ],
+      "patch_filename": "grain_002411.png"
+    },
+    {
+      "grain_id": 2340,
+      "image_name": "WT13_ES0056",
+      "grain_idx": 1,
+      "label": "Peloid",
+      "centroid": [
+        58,
+        610
+      ],
+      "patch_filename": "grain_002340.png"
+    },
+    {
+      "grain_id": 1854,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 35,
+      "label": "Peloid",
+      "centroid": [
+        273,
+        277
+      ],
+      "patch_filename": "grain_001854.png"
+    },
+    {
+      "grain_id": 1409,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 115,
+      "label": "Peloid",
+      "centroid": [
+        903,
+        848
+      ],
+      "patch_filename": "grain_001409.png"
+    },
+    {
+      "grain_id": 35,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 35,
+      "label": "Peloid",
+      "centroid": [
+        798,
+        342
+      ],
+      "patch_filename": "grain_000035.png"
+    },
+    {
+      "grain_id": 1493,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 28,
+      "label": "Peloid",
+      "centroid": [
+        170,
+        241
+      ],
+      "patch_filename": "grain_001493.png"
+    },
+    {
+      "grain_id": 2067,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 248,
+      "label": "Peloid",
+      "centroid": [
+        880,
+        623
+      ],
+      "patch_filename": "grain_002067.png"
+    },
+    {
+      "grain_id": 106,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 106,
+      "label": "Peloid",
+      "centroid": [
+        642,
+        545
+      ],
+      "patch_filename": "grain_000106.png"
+    },
+    {
+      "grain_id": 303,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 193,
+      "label": "Peloid",
+      "centroid": [
+        549,
+        110
+      ],
+      "patch_filename": "grain_000303.png"
+    },
+    {
+      "grain_id": 2122,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 303,
+      "label": "Peloid",
+      "centroid": [
+        1062,
+        405
+      ],
+      "patch_filename": "grain_002122.png"
+    },
+    {
+      "grain_id": 1216,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 84,
+      "label": "Ooid",
+      "centroid": [
+        1121,
+        128
+      ],
+      "patch_filename": "grain_001216.png"
+    },
+    {
+      "grain_id": 1910,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 91,
+      "label": "Peloid",
+      "centroid": [
+        190,
+        380
+      ],
+      "patch_filename": "grain_001910.png"
+    },
+    {
+      "grain_id": 1225,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 93,
+      "label": "Peloid",
+      "centroid": [
+        483,
+        468
+      ],
+      "patch_filename": "grain_001225.png"
+    },
+    {
+      "grain_id": 2011,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 192,
+      "label": "Peloid",
+      "centroid": [
+        424,
+        536
+      ],
+      "patch_filename": "grain_002011.png"
+    },
+    {
+      "grain_id": 2250,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 26,
+      "label": "Ooid",
+      "centroid": [
+        87,
+        332
+      ],
+      "patch_filename": "grain_002250.png"
+    },
+    {
+      "grain_id": 890,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 92,
+      "label": "Peloid",
+      "centroid": [
+        1004,
+        753
+      ],
+      "patch_filename": "grain_000890.png"
+    },
+    {
+      "grain_id": 1196,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 64,
+      "label": "Ooid",
+      "centroid": [
+        564,
+        178
+      ],
+      "patch_filename": "grain_001196.png"
+    },
+    {
+      "grain_id": 119,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 9,
+      "label": "Peloid",
+      "centroid": [
+        334,
+        163
+      ],
+      "patch_filename": "grain_000119.png"
+    },
+    {
+      "grain_id": 528,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 173,
+      "label": "Peloid",
+      "centroid": [
+        1083,
+        398
+      ],
+      "patch_filename": "grain_000528.png"
+    },
+    {
+      "grain_id": 2264,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 40,
+      "label": "Peloid",
+      "centroid": [
+        671,
+        109
+      ],
+      "patch_filename": "grain_002264.png"
+    },
+    {
+      "grain_id": 395,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 40,
+      "label": "Peloid",
+      "centroid": [
+        349,
+        192
+      ],
+      "patch_filename": "grain_000395.png"
+    },
+    {
+      "grain_id": 94,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 94,
+      "label": "Peloid",
+      "centroid": [
+        252,
+        551
+      ],
+      "patch_filename": "grain_000094.png"
+    },
+    {
+      "grain_id": 889,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 91,
+      "label": "Peloid",
+      "centroid": [
+        1112,
+        770
+      ],
+      "patch_filename": "grain_000889.png"
+    },
+    {
+      "grain_id": 360,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 5,
+      "label": "Peloid",
+      "centroid": [
+        59,
+        126
+      ],
+      "patch_filename": "grain_000360.png"
+    },
+    {
+      "grain_id": 2278,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 54,
+      "label": "Peloid",
+      "centroid": [
+        1130,
+        793
+      ],
+      "patch_filename": "grain_002278.png"
+    },
+    {
+      "grain_id": 1514,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 49,
+      "label": "Peloid",
+      "centroid": [
+        851,
+        719
+      ],
+      "patch_filename": "grain_001514.png"
+    },
+    {
+      "grain_id": 1914,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 95,
+      "label": "Peloid",
+      "centroid": [
+        302,
+        417
+      ],
+      "patch_filename": "grain_001914.png"
+    },
+    {
+      "grain_id": 523,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 168,
+      "label": "Peloid",
+      "centroid": [
+        685,
+        361
+      ],
+      "patch_filename": "grain_000523.png"
+    },
+    {
+      "grain_id": 236,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 126,
+      "label": "Peloid",
+      "centroid": [
+        530,
+        542
+      ],
+      "patch_filename": "grain_000236.png"
+    },
+    {
+      "grain_id": 929,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 131,
+      "label": "Peloid",
+      "centroid": [
+        52,
+        821
+      ],
+      "patch_filename": "grain_000929.png"
+    },
+    {
+      "grain_id": 1040,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 16,
+      "label": "Peloid",
+      "centroid": [
+        539,
+        642
+      ],
+      "patch_filename": "grain_001040.png"
+    },
+    {
+      "grain_id": 1492,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 27,
+      "label": "Intraclast",
+      "centroid": [
+        163,
+        369
+      ],
+      "patch_filename": "grain_001492.png"
+    },
+    {
+      "grain_id": 1733,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 172,
+      "label": "Peloid",
+      "centroid": [
+        1140,
+        568
+      ],
+      "patch_filename": "grain_001733.png"
+    },
+    {
+      "grain_id": 2342,
+      "image_name": "WT13_ES0056",
+      "grain_idx": 3,
+      "label": "Peloid",
+      "centroid": [
+        131,
+        891
+      ],
+      "patch_filename": "grain_002342.png"
+    },
+    {
+      "grain_id": 2062,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 243,
+      "label": "Peloid",
+      "centroid": [
+        881,
+        774
+      ],
+      "patch_filename": "grain_002062.png"
+    },
+    {
+      "grain_id": 1328,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 34,
+      "label": "Peloid",
+      "centroid": [
+        432,
+        180
+      ],
+      "patch_filename": "grain_001328.png"
+    },
+    {
+      "grain_id": 1273,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 141,
+      "label": "Peloid",
+      "centroid": [
+        686,
+        817
+      ],
+      "patch_filename": "grain_001273.png"
+    },
+    {
+      "grain_id": 986,
+      "image_name": "WLC8_ES0025",
+      "grain_idx": 15,
+      "label": "Peloid",
+      "centroid": [
+        1103,
+        167
+      ],
+      "patch_filename": "grain_000986.png"
+    },
+    {
+      "grain_id": 2510,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 154,
+      "label": "Peloid",
+      "centroid": [
+        1136,
+        692
+      ],
+      "patch_filename": "grain_002510.png"
+    },
+    {
+      "grain_id": 544,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 189,
+      "label": "Peloid",
+      "centroid": [
+        329,
+        506
+      ],
+      "patch_filename": "grain_000544.png"
+    },
+    {
+      "grain_id": 1741,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 180,
+      "label": "Peloid",
+      "centroid": [
+        953,
+        590
+      ],
+      "patch_filename": "grain_001741.png"
+    },
+    {
+      "grain_id": 3,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 3,
+      "label": "Peloid",
+      "centroid": [
+        338,
+        190
+      ],
+      "patch_filename": "grain_000003.png"
+    },
+    {
+      "grain_id": 1226,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 94,
+      "label": "Peloid",
+      "centroid": [
+        371,
+        492
+      ],
+      "patch_filename": "grain_001226.png"
+    },
+    {
+      "grain_id": 1722,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 161,
+      "label": "Peloid",
+      "centroid": [
+        695,
+        406
+      ],
+      "patch_filename": "grain_001722.png"
+    },
+    {
+      "grain_id": 374,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 19,
+      "label": "Peloid",
+      "centroid": [
+        260,
+        106
+      ],
+      "patch_filename": "grain_000374.png"
+    },
+    {
+      "grain_id": 2286,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 62,
+      "label": "Peloid",
+      "centroid": [
+        1001,
+        927
+      ],
+      "patch_filename": "grain_002286.png"
+    },
+    {
+      "grain_id": 919,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 121,
+      "label": "Peloid",
+      "centroid": [
+        259,
+        633
+      ],
+      "patch_filename": "grain_000919.png"
+    },
+    {
+      "grain_id": 2183,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 364,
+      "label": "Peloid",
+      "centroid": [
+        994,
+        312
+      ],
+      "patch_filename": "grain_002183.png"
+    },
+    {
+      "grain_id": 1367,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 73,
+      "label": "Peloid",
+      "centroid": [
+        710,
+        401
+      ],
+      "patch_filename": "grain_001367.png"
+    },
+    {
+      "grain_id": 829,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 31,
+      "label": "Intraclast",
+      "centroid": [
+        690,
+        72
+      ],
+      "patch_filename": "grain_000829.png"
+    },
+    {
+      "grain_id": 1594,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 33,
+      "label": "Peloid",
+      "centroid": [
+        109,
+        136
+      ],
+      "patch_filename": "grain_001594.png"
+    },
+    {
+      "grain_id": 555,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 200,
+      "label": "Peloid",
+      "centroid": [
+        953,
+        394
+      ],
+      "patch_filename": "grain_000555.png"
+    },
+    {
+      "grain_id": 227,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 117,
+      "label": "Peloid",
+      "centroid": [
+        591,
+        533
+      ],
+      "patch_filename": "grain_000227.png"
+    },
+    {
+      "grain_id": 2592,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 236,
+      "label": "Peloid",
+      "centroid": [
+        199,
+        719
+      ],
+      "patch_filename": "grain_002592.png"
+    },
+    {
+      "grain_id": 114,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 4,
+      "label": "Peloid",
+      "centroid": [
+        232,
+        153
+      ],
+      "patch_filename": "grain_000114.png"
+    },
+    {
+      "grain_id": 1441,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 147,
+      "label": "Peloid",
+      "centroid": [
+        232,
+        623
+      ],
+      "patch_filename": "grain_001441.png"
+    },
+    {
+      "grain_id": 369,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 14,
+      "label": "Peloid",
+      "centroid": [
+        216,
+        27
+      ],
+      "patch_filename": "grain_000369.png"
+    },
+    {
+      "grain_id": 609,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 254,
+      "label": "Peloid",
+      "centroid": [
+        50,
+        469
+      ],
+      "patch_filename": "grain_000609.png"
+    },
+    {
+      "grain_id": 593,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 238,
+      "label": "Peloid",
+      "centroid": [
+        607,
+        460
+      ],
+      "patch_filename": "grain_000593.png"
+    },
+    {
+      "grain_id": 705,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 350,
+      "label": "Peloid",
+      "centroid": [
+        73,
+        694
+      ],
+      "patch_filename": "grain_000705.png"
+    },
+    {
+      "grain_id": 1802,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 241,
+      "label": "Peloid",
+      "centroid": [
+        249,
+        422
+      ],
+      "patch_filename": "grain_001802.png"
+    },
+    {
+      "grain_id": 139,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 29,
+      "label": "Peloid",
+      "centroid": [
+        540,
+        296
+      ],
+      "patch_filename": "grain_000139.png"
+    },
+    {
+      "grain_id": 1091,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 67,
+      "label": "Peloid",
+      "centroid": [
+        1159,
+        87
+      ],
+      "patch_filename": "grain_001091.png"
+    },
+    {
+      "grain_id": 2359,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 3,
+      "label": "Peloid",
+      "centroid": [
+        111,
+        71
+      ],
+      "patch_filename": "grain_002359.png"
+    },
+    {
+      "grain_id": 1952,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 133,
+      "label": "Peloid",
+      "centroid": [
+        150,
+        840
+      ],
+      "patch_filename": "grain_001952.png"
+    },
+    {
+      "grain_id": 1704,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 143,
+      "label": "Peloid",
+      "centroid": [
+        1095,
+        296
+      ],
+      "patch_filename": "grain_001704.png"
+    },
+    {
+      "grain_id": 1266,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 134,
+      "label": "Peloid",
+      "centroid": [
+        517,
+        633
+      ],
+      "patch_filename": "grain_001266.png"
+    },
+    {
+      "grain_id": 1666,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 105,
+      "label": "Peloid",
+      "centroid": [
+        890,
+        143
+      ],
+      "patch_filename": "grain_001666.png"
+    },
+    {
+      "grain_id": 1071,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 47,
+      "label": "Peloid",
+      "centroid": [
+        959,
+        739
+      ],
+      "patch_filename": "grain_001071.png"
+    },
+    {
+      "grain_id": 602,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 247,
+      "label": "Peloid",
+      "centroid": [
+        281,
+        505
+      ],
+      "patch_filename": "grain_000602.png"
+    },
+    {
+      "grain_id": 2491,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 135,
+      "label": "Peloid",
+      "centroid": [
+        53,
+        316
+      ],
+      "patch_filename": "grain_002491.png"
+    },
+    {
+      "grain_id": 592,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 237,
+      "label": "Peloid",
+      "centroid": [
+        583,
+        439
+      ],
+      "patch_filename": "grain_000592.png"
+    },
+    {
+      "grain_id": 1937,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 118,
+      "label": "Peloid",
+      "centroid": [
+        282,
+        541
+      ],
+      "patch_filename": "grain_001937.png"
+    },
+    {
+      "grain_id": 492,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 137,
+      "label": "Peloid",
+      "centroid": [
+        485,
+        258
+      ],
+      "patch_filename": "grain_000492.png"
+    },
+    {
+      "grain_id": 1374,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 80,
+      "label": "Peloid",
+      "centroid": [
+        286,
+        442
+      ],
+      "patch_filename": "grain_001374.png"
+    },
+    {
+      "grain_id": 1,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 1,
+      "label": "Peloid",
+      "centroid": [
+        347,
+        86
+      ],
+      "patch_filename": "grain_000001.png"
+    },
+    {
+      "grain_id": 970,
+      "image_name": "WLC8_ES0023",
+      "grain_idx": 22,
+      "label": "Peloid",
+      "centroid": [
+        1049,
+        918
+      ],
+      "patch_filename": "grain_000970.png"
+    },
+    {
+      "grain_id": 1006,
+      "image_name": "WLC8_ES0026",
+      "grain_idx": 13,
+      "label": "Peloid",
+      "centroid": [
+        97,
+        365
+      ],
+      "patch_filename": "grain_001006.png"
+    },
+    {
+      "grain_id": 762,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 407,
+      "label": "Ooid",
+      "centroid": [
+        521,
+        830
+      ],
+      "patch_filename": "grain_000762.png"
+    },
+    {
+      "grain_id": 2451,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 95,
+      "label": "Peloid",
+      "centroid": [
+        864,
+        385
+      ],
+      "patch_filename": "grain_002451.png"
+    },
+    {
+      "grain_id": 1896,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 77,
+      "label": "Peloid",
+      "centroid": [
+        381,
+        75
+      ],
+      "patch_filename": "grain_001896.png"
+    },
+    {
+      "grain_id": 1254,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 122,
+      "label": "Broken ooid",
+      "centroid": [
+        529,
+        518
+      ],
+      "patch_filename": "grain_001254.png"
+    },
+    {
+      "grain_id": 1731,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 170,
+      "label": "Peloid",
+      "centroid": [
+        943,
+        518
+      ],
+      "patch_filename": "grain_001731.png"
+    },
+    {
+      "grain_id": 2111,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 292,
+      "label": "Peloid",
+      "centroid": [
+        837,
+        482
+      ],
+      "patch_filename": "grain_002111.png"
+    },
+    {
+      "grain_id": 1932,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 113,
+      "label": "Peloid",
+      "centroid": [
+        166,
+        601
+      ],
+      "patch_filename": "grain_001932.png"
+    },
+    {
+      "grain_id": 908,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 110,
+      "label": "Peloid",
+      "centroid": [
+        579,
+        754
+      ],
+      "patch_filename": "grain_000908.png"
+    },
+    {
+      "grain_id": 443,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 88,
+      "label": "Peloid",
+      "centroid": [
+        724,
+        189
+      ],
+      "patch_filename": "grain_000443.png"
+    },
+    {
+      "grain_id": 304,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 194,
+      "label": "Peloid",
+      "centroid": [
+        665,
+        129
+      ],
+      "patch_filename": "grain_000304.png"
+    },
+    {
+      "grain_id": 1362,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 68,
+      "label": "Peloid",
+      "centroid": [
+        926,
+        296
+      ],
+      "patch_filename": "grain_001362.png"
+    },
+    {
+      "grain_id": 710,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 355,
+      "label": "Peloid",
+      "centroid": [
+        30,
+        754
+      ],
+      "patch_filename": "grain_000710.png"
+    },
+    {
+      "grain_id": 518,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 163,
+      "label": "Peloid",
+      "centroid": [
+        390,
+        331
+      ],
+      "patch_filename": "grain_000518.png"
+    },
+    {
+      "grain_id": 201,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 91,
+      "label": "Peloid",
+      "centroid": [
+        173,
+        502
+      ],
+      "patch_filename": "grain_000201.png"
+    },
+    {
+      "grain_id": 1543,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 78,
+      "label": "Peloid",
+      "centroid": [
+        1108,
+        72
+      ],
+      "patch_filename": "grain_001543.png"
+    },
+    {
+      "grain_id": 2536,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 180,
+      "label": "Peloid",
+      "centroid": [
+        651,
+        506
+      ],
+      "patch_filename": "grain_002536.png"
+    },
+    {
+      "grain_id": 1824,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 5,
+      "label": "Ooid",
+      "centroid": [
+        804,
+        197
+      ],
+      "patch_filename": "grain_001824.png"
+    },
+    {
+      "grain_id": 380,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 25,
+      "label": "Peloid",
+      "centroid": [
+        338,
+        21
+      ],
+      "patch_filename": "grain_000380.png"
+    },
+    {
+      "grain_id": 1756,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 195,
+      "label": "Peloid",
+      "centroid": [
+        1033,
+        767
+      ],
+      "patch_filename": "grain_001756.png"
+    },
+    {
+      "grain_id": 641,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 286,
+      "label": "Peloid",
+      "centroid": [
+        349,
+        576
+      ],
+      "patch_filename": "grain_000641.png"
+    },
+    {
+      "grain_id": 685,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 330,
+      "label": "Peloid",
+      "centroid": [
+        548,
+        687
+      ],
+      "patch_filename": "grain_000685.png"
+    },
+    {
+      "grain_id": 417,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 62,
+      "label": "Peloid",
+      "centroid": [
+        516,
+        35
+      ],
+      "patch_filename": "grain_000417.png"
+    },
+    {
+      "grain_id": 509,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 154,
+      "label": "Peloid",
+      "centroid": [
+        789,
+        295
+      ],
+      "patch_filename": "grain_000509.png"
+    },
+    {
+      "grain_id": 1307,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 13,
+      "label": "Broken ooid",
+      "centroid": [
+        506,
+        509
+      ],
+      "patch_filename": "grain_001307.png"
+    },
+    {
+      "grain_id": 1369,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 75,
+      "label": "Peloid",
+      "centroid": [
+        784,
+        506
+      ],
+      "patch_filename": "grain_001369.png"
+    },
+    {
+      "grain_id": 1773,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 212,
+      "label": "Peloid",
+      "centroid": [
+        537,
+        803
+      ],
+      "patch_filename": "grain_001773.png"
+    },
+    {
+      "grain_id": 116,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 6,
+      "label": "Peloid",
+      "centroid": [
+        150,
+        168
+      ],
+      "patch_filename": "grain_000116.png"
+    },
+    {
+      "grain_id": 1357,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 63,
+      "label": "Peloid",
+      "centroid": [
+        850,
+        121
+      ],
+      "patch_filename": "grain_001357.png"
+    },
+    {
+      "grain_id": 1895,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 76,
+      "label": "Peloid",
+      "centroid": [
+        408,
+        45
+      ],
+      "patch_filename": "grain_001895.png"
+    },
+    {
+      "grain_id": 980,
+      "image_name": "WLC8_ES0025",
+      "grain_idx": 9,
+      "label": "Peloid",
+      "centroid": [
+        277,
+        290
+      ],
+      "patch_filename": "grain_000980.png"
+    },
+    {
+      "grain_id": 842,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 44,
+      "label": "Ooid",
+      "centroid": [
+        279,
+        794
+      ],
+      "patch_filename": "grain_000842.png"
+    },
+    {
+      "grain_id": 1161,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 29,
+      "label": "Peloid",
+      "centroid": [
+        365,
+        144
+      ],
+      "patch_filename": "grain_001161.png"
+    },
+    {
+      "grain_id": 162,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 52,
+      "label": "Peloid",
+      "centroid": [
+        1106,
+        137
+      ],
+      "patch_filename": "grain_000162.png"
+    },
+    {
+      "grain_id": 403,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 48,
+      "label": "Peloid",
+      "centroid": [
+        373,
+        228
+      ],
+      "patch_filename": "grain_000403.png"
+    },
+    {
+      "grain_id": 378,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 23,
+      "label": "Peloid",
+      "centroid": [
+        177,
+        186
+      ],
+      "patch_filename": "grain_000378.png"
+    },
+    {
+      "grain_id": 2617,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 261,
+      "label": "Peloid",
+      "centroid": [
+        492,
+        751
+      ],
+      "patch_filename": "grain_002617.png"
+    },
+    {
+      "grain_id": 1657,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 96,
+      "label": "Peloid",
+      "centroid": [
+        574,
+        82
+      ],
+      "patch_filename": "grain_001657.png"
+    },
+    {
+      "grain_id": 1189,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 57,
+      "label": "Ooid",
+      "centroid": [
+        441,
+        232
+      ],
+      "patch_filename": "grain_001189.png"
+    },
+    {
+      "grain_id": 946,
+      "image_name": "WLC8_ES0022",
+      "grain_idx": 13,
+      "label": "Peloid",
+      "centroid": [
+        71,
+        914
+      ],
+      "patch_filename": "grain_000946.png"
+    },
+    {
+      "grain_id": 2236,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 12,
+      "label": "Intraclast",
+      "centroid": [
+        301,
+        710
+      ],
+      "patch_filename": "grain_002236.png"
+    },
+    {
+      "grain_id": 1318,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 24,
+      "label": "Peloid",
+      "centroid": [
+        358,
+        180
+      ],
+      "patch_filename": "grain_001318.png"
+    },
+    {
+      "grain_id": 278,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 168,
+      "label": "Peloid",
+      "centroid": [
+        138,
+        686
+      ],
+      "patch_filename": "grain_000278.png"
+    },
+    {
+      "grain_id": 15,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 15,
+      "label": "Peloid",
+      "centroid": [
+        216,
+        219
+      ],
+      "patch_filename": "grain_000015.png"
+    },
+    {
+      "grain_id": 1949,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 130,
+      "label": "Peloid",
+      "centroid": [
+        146,
+        775
+      ],
+      "patch_filename": "grain_001949.png"
+    },
+    {
+      "grain_id": 2167,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 348,
+      "label": "Peloid",
+      "centroid": [
+        580,
+        30
+      ],
+      "patch_filename": "grain_002167.png"
+    },
+    {
+      "grain_id": 1470,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 5,
+      "label": "Peloid",
+      "centroid": [
+        489,
+        432
+      ],
+      "patch_filename": "grain_001470.png"
+    },
+    {
+      "grain_id": 2591,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 235,
+      "label": "Peloid",
+      "centroid": [
+        495,
+        707
+      ],
+      "patch_filename": "grain_002591.png"
+    },
+    {
+      "grain_id": 1046,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 22,
+      "label": "Peloid",
+      "centroid": [
+        764,
+        769
+      ],
+      "patch_filename": "grain_001046.png"
+    },
+    {
+      "grain_id": 2567,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 211,
+      "label": "Peloid",
+      "centroid": [
+        34,
+        472
+      ],
+      "patch_filename": "grain_002567.png"
+    },
+    {
+      "grain_id": 2245,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 21,
+      "label": "Ooid",
+      "centroid": [
+        101,
+        549
+      ],
+      "patch_filename": "grain_002245.png"
+    },
+    {
+      "grain_id": 195,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 85,
+      "label": "Peloid",
+      "centroid": [
+        374,
+        394
+      ],
+      "patch_filename": "grain_000195.png"
+    },
+    {
+      "grain_id": 1489,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 24,
+      "label": "Peloid",
+      "centroid": [
+        98,
+        286
+      ],
+      "patch_filename": "grain_001489.png"
+    },
+    {
+      "grain_id": 210,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 100,
+      "label": "Peloid",
+      "centroid": [
+        484,
+        567
+      ],
+      "patch_filename": "grain_000210.png"
+    },
+    {
+      "grain_id": 224,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 114,
+      "label": "Peloid",
+      "centroid": [
+        588,
+        372
+      ],
+      "patch_filename": "grain_000224.png"
+    },
+    {
+      "grain_id": 2101,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 282,
+      "label": "Peloid",
+      "centroid": [
+        628,
+        446
+      ],
+      "patch_filename": "grain_002101.png"
+    },
+    {
+      "grain_id": 2392,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 36,
+      "label": "Peloid",
+      "centroid": [
+        348,
+        331
+      ],
+      "patch_filename": "grain_002392.png"
+    },
+    {
+      "grain_id": 909,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 111,
+      "label": "Peloid",
+      "centroid": [
+        580,
+        810
+      ],
+      "patch_filename": "grain_000909.png"
+    },
+    {
+      "grain_id": 1552,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 87,
+      "label": "Peloid",
+      "centroid": [
+        573,
+        854
+      ],
+      "patch_filename": "grain_001552.png"
+    },
+    {
+      "grain_id": 2009,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 190,
+      "label": "Peloid",
+      "centroid": [
+        579,
+        618
+      ],
+      "patch_filename": "grain_002009.png"
+    },
+    {
+      "grain_id": 1291,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 159,
+      "label": "Peloid",
+      "centroid": [
+        1093,
+        33
+      ],
+      "patch_filename": "grain_001291.png"
+    },
+    {
+      "grain_id": 538,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 183,
+      "label": "Peloid",
+      "centroid": [
+        132,
+        416
+      ],
+      "patch_filename": "grain_000538.png"
+    },
+    {
+      "grain_id": 1855,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 36,
+      "label": "Peloid",
+      "centroid": [
+        231,
+        249
+      ],
+      "patch_filename": "grain_001855.png"
+    },
+    {
+      "grain_id": 2632,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 276,
+      "label": "Peloid",
+      "centroid": [
+        434,
+        853
+      ],
+      "patch_filename": "grain_002632.png"
+    },
+    {
+      "grain_id": 2371,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 15,
+      "label": "Ooid",
+      "centroid": [
+        453,
+        274
+      ],
+      "patch_filename": "grain_002371.png"
+    },
+    {
+      "grain_id": 2357,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 1,
+      "label": "Peloid",
+      "centroid": [
+        70,
+        108
+      ],
+      "patch_filename": "grain_002357.png"
+    },
+    {
+      "grain_id": 165,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 55,
+      "label": "Peloid",
+      "centroid": [
+        1118,
+        82
+      ],
+      "patch_filename": "grain_000165.png"
+    },
+    {
+      "grain_id": 2386,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 30,
+      "label": "Ooid",
+      "centroid": [
+        102,
+        693
+      ],
+      "patch_filename": "grain_002386.png"
+    },
+    {
+      "grain_id": 846,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 48,
+      "label": "Peloid",
+      "centroid": [
+        1024,
+        219
+      ],
+      "patch_filename": "grain_000846.png"
+    },
+    {
+      "grain_id": 231,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 121,
+      "label": "Peloid",
+      "centroid": [
+        60,
+        710
+      ],
+      "patch_filename": "grain_000231.png"
+    },
+    {
+      "grain_id": 211,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 101,
+      "label": "Peloid",
+      "centroid": [
+        448,
+        527
+      ],
+      "patch_filename": "grain_000211.png"
+    },
+    {
+      "grain_id": 1460,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 166,
+      "label": "Peloid",
+      "centroid": [
+        443,
+        895
+      ],
+      "patch_filename": "grain_001460.png"
+    },
+    {
+      "grain_id": 1486,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 21,
+      "label": "Peloid",
+      "centroid": [
+        1065,
+        697
+      ],
+      "patch_filename": "grain_001486.png"
+    },
+    {
+      "grain_id": 588,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 233,
+      "label": "Peloid",
+      "centroid": [
+        949,
+        533
+      ],
+      "patch_filename": "grain_000588.png"
+    },
+    {
+      "grain_id": 973,
+      "image_name": "WLC8_ES0025",
+      "grain_idx": 2,
+      "label": "Peloid",
+      "centroid": [
+        27,
+        436
+      ],
+      "patch_filename": "grain_000973.png"
+    },
+    {
+      "grain_id": 2022,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 203,
+      "label": "Intraclast",
+      "centroid": [
+        694,
+        211
+      ],
+      "patch_filename": "grain_002022.png"
+    },
+    {
+      "grain_id": 2004,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 185,
+      "label": "Peloid",
+      "centroid": [
+        624,
+        836
+      ],
+      "patch_filename": "grain_002004.png"
+    },
+    {
+      "grain_id": 569,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 214,
+      "label": "Peloid",
+      "centroid": [
+        808,
+        398
+      ],
+      "patch_filename": "grain_000569.png"
+    },
+    {
+      "grain_id": 1583,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 22,
+      "label": "Ooid",
+      "centroid": [
+        1009,
+        456
+      ],
+      "patch_filename": "grain_001583.png"
+    },
+    {
+      "grain_id": 2450,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 94,
+      "label": "Peloid",
+      "centroid": [
+        905,
+        400
+      ],
+      "patch_filename": "grain_002450.png"
+    },
+    {
+      "grain_id": 1717,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 156,
+      "label": "Peloid",
+      "centroid": [
+        912,
+        364
+      ],
+      "patch_filename": "grain_001717.png"
+    },
+    {
+      "grain_id": 1925,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 106,
+      "label": "Peloid",
+      "centroid": [
+        21,
+        651
+      ],
+      "patch_filename": "grain_001925.png"
+    },
+    {
+      "grain_id": 648,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 293,
+      "label": "Peloid",
+      "centroid": [
+        1045,
+        651
+      ],
+      "patch_filename": "grain_000648.png"
+    },
+    {
+      "grain_id": 613,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 258,
+      "label": "Peloid",
+      "centroid": [
+        450,
+        494
+      ],
+      "patch_filename": "grain_000613.png"
+    },
+    {
+      "grain_id": 2026,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 207,
+      "label": "Peloid",
+      "centroid": [
+        824,
+        813
+      ],
+      "patch_filename": "grain_002026.png"
+    },
+    {
+      "grain_id": 619,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 264,
+      "label": "Peloid",
+      "centroid": [
+        710,
+        550
+      ],
+      "patch_filename": "grain_000619.png"
+    },
+    {
+      "grain_id": 1392,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 98,
+      "label": "Peloid",
+      "centroid": [
+        944,
+        711
+      ],
+      "patch_filename": "grain_001392.png"
+    },
+    {
+      "grain_id": 123,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 13,
+      "label": "Peloid",
+      "centroid": [
+        262,
+        172
+      ],
+      "patch_filename": "grain_000123.png"
+    },
+    {
+      "grain_id": 282,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 172,
+      "label": "Peloid",
+      "centroid": [
+        258,
+        727
+      ],
+      "patch_filename": "grain_000282.png"
+    },
+    {
+      "grain_id": 815,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 17,
+      "label": "Broken ooid",
+      "centroid": [
+        294,
+        578
+      ],
+      "patch_filename": "grain_000815.png"
+    },
+    {
+      "grain_id": 1025,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 1,
+      "label": "Intraclast",
+      "centroid": [
+        96,
+        744
+      ],
+      "patch_filename": "grain_001025.png"
+    },
+    {
+      "grain_id": 2412,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 56,
+      "label": "Peloid",
+      "centroid": [
+        566,
+        160
+      ],
+      "patch_filename": "grain_002412.png"
+    },
+    {
+      "grain_id": 63,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 63,
+      "label": "Peloid",
+      "centroid": [
+        584,
+        445
+      ],
+      "patch_filename": "grain_000063.png"
+    },
+    {
+      "grain_id": 2088,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 269,
+      "label": "Peloid",
+      "centroid": [
+        779,
+        544
+      ],
+      "patch_filename": "grain_002088.png"
+    },
+    {
+      "grain_id": 1197,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 65,
+      "label": "Ooid",
+      "centroid": [
+        1081,
+        559
+      ],
+      "patch_filename": "grain_001197.png"
+    },
+    {
+      "grain_id": 79,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 79,
+      "label": "Peloid",
+      "centroid": [
+        233,
+        477
+      ],
+      "patch_filename": "grain_000079.png"
+    },
+    {
+      "grain_id": 847,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 49,
+      "label": "Peloid",
+      "centroid": [
+        1020,
+        286
+      ],
+      "patch_filename": "grain_000847.png"
+    },
+    {
+      "grain_id": 2270,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 46,
+      "label": "Peloid",
+      "centroid": [
+        28,
+        171
+      ],
+      "patch_filename": "grain_002270.png"
+    },
+    {
+      "grain_id": 258,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 148,
+      "label": "Peloid",
+      "centroid": [
+        513,
+        643
+      ],
+      "patch_filename": "grain_000258.png"
+    },
+    {
+      "grain_id": 1680,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 119,
+      "label": "Peloid",
+      "centroid": [
+        1025,
+        122
+      ],
+      "patch_filename": "grain_001680.png"
+    },
+    {
+      "grain_id": 1873,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 54,
+      "label": "Peloid",
+      "centroid": [
+        198,
+        112
+      ],
+      "patch_filename": "grain_001873.png"
+    },
+    {
+      "grain_id": 1679,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 118,
+      "label": "Peloid",
+      "centroid": [
+        994,
+        116
+      ],
+      "patch_filename": "grain_001679.png"
+    },
+    {
+      "grain_id": 1535,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 70,
+      "label": "Ooid",
+      "centroid": [
+        536,
+        112
+      ],
+      "patch_filename": "grain_001535.png"
+    },
+    {
+      "grain_id": 1080,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 56,
+      "label": "Peloid",
+      "centroid": [
+        722,
+        605
+      ],
+      "patch_filename": "grain_001080.png"
+    },
+    {
+      "grain_id": 1287,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 155,
+      "label": "Peloid",
+      "centroid": [
+        83,
+        818
+      ],
+      "patch_filename": "grain_001287.png"
+    },
+    {
+      "grain_id": 1912,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 93,
+      "label": "Peloid",
+      "centroid": [
+        287,
+        372
+      ],
+      "patch_filename": "grain_001912.png"
+    },
+    {
+      "grain_id": 8,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 8,
+      "label": "Peloid",
+      "centroid": [
+        474,
+        65
+      ],
+      "patch_filename": "grain_000008.png"
+    },
+    {
+      "grain_id": 1494,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 29,
+      "label": "Peloid",
+      "centroid": [
+        226,
+        183
+      ],
+      "patch_filename": "grain_001494.png"
+    },
+    {
+      "grain_id": 87,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 87,
+      "label": "Peloid",
+      "centroid": [
+        374,
+        851
+      ],
+      "patch_filename": "grain_000087.png"
+    },
+    {
+      "grain_id": 1983,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 164,
+      "label": "Peloid",
+      "centroid": [
+        394,
+        655
+      ],
+      "patch_filename": "grain_001983.png"
+    },
+    {
+      "grain_id": 679,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 324,
+      "label": "Peloid",
+      "centroid": [
+        638,
+        682
+      ],
+      "patch_filename": "grain_000679.png"
+    },
+    {
+      "grain_id": 1244,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 112,
+      "label": "Peloid",
+      "centroid": [
+        130,
+        649
+      ],
+      "patch_filename": "grain_001244.png"
+    },
+    {
+      "grain_id": 1056,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 32,
+      "label": "Peloid",
+      "centroid": [
+        926,
+        800
+      ],
+      "patch_filename": "grain_001056.png"
+    },
+    {
+      "grain_id": 2305,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 81,
+      "label": "Peloid",
+      "centroid": [
+        1253,
+        181
+      ],
+      "patch_filename": "grain_002305.png"
+    },
+    {
+      "grain_id": 2523,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 167,
+      "label": "Peloid",
+      "centroid": [
+        901,
+        709
+      ],
+      "patch_filename": "grain_002523.png"
+    },
+    {
+      "grain_id": 1264,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 132,
+      "label": "Ooid",
+      "centroid": [
+        848,
+        898
+      ],
+      "patch_filename": "grain_001264.png"
+    },
+    {
+      "grain_id": 1412,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 118,
+      "label": "Peloid",
+      "centroid": [
+        339,
+        767
+      ],
+      "patch_filename": "grain_001412.png"
+    },
+    {
+      "grain_id": 1600,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 39,
+      "label": "Peloid",
+      "centroid": [
+        153,
+        152
+      ],
+      "patch_filename": "grain_001600.png"
+    },
+    {
+      "grain_id": 2307,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 83,
+      "label": "Peloid",
+      "centroid": [
+        853,
+        22
+      ],
+      "patch_filename": "grain_002307.png"
+    },
+    {
+      "grain_id": 694,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 339,
+      "label": "Peloid",
+      "centroid": [
+        698,
+        663
+      ],
+      "patch_filename": "grain_000694.png"
+    },
+    {
+      "grain_id": 2531,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 175,
+      "label": "Peloid",
+      "centroid": [
+        771,
+        818
+      ],
+      "patch_filename": "grain_002531.png"
+    },
+    {
+      "grain_id": 2437,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 81,
+      "label": "Peloid",
+      "centroid": [
+        1124,
+        241
+      ],
+      "patch_filename": "grain_002437.png"
+    },
+    {
+      "grain_id": 1767,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 206,
+      "label": "Peloid",
+      "centroid": [
+        614,
+        838
+      ],
+      "patch_filename": "grain_001767.png"
+    },
+    {
+      "grain_id": 1232,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 100,
+      "label": "Peloid",
+      "centroid": [
+        81,
+        301
+      ],
+      "patch_filename": "grain_001232.png"
+    },
+    {
+      "grain_id": 2317,
+      "image_name": "WT13_ES0049",
+      "grain_idx": 8,
+      "label": "Peloid",
+      "centroid": [
+        126,
+        794
+      ],
+      "patch_filename": "grain_002317.png"
+    },
+    {
+      "grain_id": 279,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 169,
+      "label": "Peloid",
+      "centroid": [
+        191,
+        718
+      ],
+      "patch_filename": "grain_000279.png"
+    },
+    {
+      "grain_id": 144,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 34,
+      "label": "Peloid",
+      "centroid": [
+        593,
+        273
+      ],
+      "patch_filename": "grain_000144.png"
+    },
+    {
+      "grain_id": 1290,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 158,
+      "label": "Peloid",
+      "centroid": [
+        587,
+        852
+      ],
+      "patch_filename": "grain_001290.png"
+    },
+    {
+      "grain_id": 2328,
+      "image_name": "WT13_ES0049",
+      "grain_idx": 19,
+      "label": "Peloid",
+      "centroid": [
+        1023,
+        253
+      ],
+      "patch_filename": "grain_002328.png"
+    },
+    {
+      "grain_id": 122,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 12,
+      "label": "Peloid",
+      "centroid": [
+        300,
+        143
+      ],
+      "patch_filename": "grain_000122.png"
+    },
+    {
+      "grain_id": 691,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 336,
+      "label": "Peloid",
+      "centroid": [
+        733,
+        736
+      ],
+      "patch_filename": "grain_000691.png"
+    },
+    {
+      "grain_id": 312,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 202,
+      "label": "Intraclast",
+      "centroid": [
+        858,
+        51
+      ],
+      "patch_filename": "grain_000312.png"
+    },
+    {
+      "grain_id": 2628,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 272,
+      "label": "Peloid",
+      "centroid": [
+        704,
+        799
+      ],
+      "patch_filename": "grain_002628.png"
+    },
+    {
+      "grain_id": 64,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 64,
+      "label": "Peloid",
+      "centroid": [
+        559,
+        436
+      ],
+      "patch_filename": "grain_000064.png"
+    },
+    {
+      "grain_id": 2387,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 31,
+      "label": "Ooid",
+      "centroid": [
+        101,
+        578
+      ],
+      "patch_filename": "grain_002387.png"
+    },
+    {
+      "grain_id": 1831,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 12,
+      "label": "Ooid",
+      "centroid": [
+        672,
+        710
+      ],
+      "patch_filename": "grain_001831.png"
+    },
+    {
+      "grain_id": 171,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 61,
+      "label": "Peloid",
+      "centroid": [
+        842,
+        307
+      ],
+      "patch_filename": "grain_000171.png"
+    },
+    {
+      "grain_id": 1082,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 58,
+      "label": "Peloid",
+      "centroid": [
+        585,
+        479
+      ],
+      "patch_filename": "grain_001082.png"
+    },
+    {
+      "grain_id": 556,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 201,
+      "label": "Peloid",
+      "centroid": [
+        907,
+        382
+      ],
+      "patch_filename": "grain_000556.png"
+    },
+    {
+      "grain_id": 299,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 189,
+      "label": "Peloid",
+      "centroid": [
+        946,
+        722
+      ],
+      "patch_filename": "grain_000299.png"
+    },
+    {
+      "grain_id": 921,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 123,
+      "label": "Peloid",
+      "centroid": [
+        184,
+        785
+      ],
+      "patch_filename": "grain_000921.png"
+    },
+    {
+      "grain_id": 2473,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 117,
+      "label": "Peloid",
+      "centroid": [
+        647,
+        462
+      ],
+      "patch_filename": "grain_002473.png"
+    },
+    {
+      "grain_id": 1584,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 23,
+      "label": "Intraclast",
+      "centroid": [
+        763,
+        86
+      ],
+      "patch_filename": "grain_001584.png"
+    },
+    {
+      "grain_id": 1326,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 32,
+      "label": "Peloid",
+      "centroid": [
+        233,
+        58
+      ],
+      "patch_filename": "grain_001326.png"
+    },
+    {
+      "grain_id": 1435,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 141,
+      "label": "Peloid",
+      "centroid": [
+        583,
+        807
+      ],
+      "patch_filename": "grain_001435.png"
+    },
+    {
+      "grain_id": 1613,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 52,
+      "label": "Peloid",
+      "centroid": [
+        329,
+        39
+      ],
+      "patch_filename": "grain_001613.png"
+    },
+    {
+      "grain_id": 814,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 16,
+      "label": "Broken ooid",
+      "centroid": [
+        1076,
+        91
+      ],
+      "patch_filename": "grain_000814.png"
+    },
+    {
+      "grain_id": 708,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 353,
+      "label": "Peloid",
+      "centroid": [
+        21,
+        726
+      ],
+      "patch_filename": "grain_000708.png"
+    },
+    {
+      "grain_id": 2054,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 235,
+      "label": "Peloid",
+      "centroid": [
+        649,
+        538
+      ],
+      "patch_filename": "grain_002054.png"
+    },
+    {
+      "grain_id": 2457,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 101,
+      "label": "Peloid",
+      "centroid": [
+        631,
+        267
+      ],
+      "patch_filename": "grain_002457.png"
+    },
+    {
+      "grain_id": 2261,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 37,
+      "label": "Peloid",
+      "centroid": [
+        167,
+        48
+      ],
+      "patch_filename": "grain_002261.png"
+    },
+    {
+      "grain_id": 1838,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 19,
+      "label": "Ooid",
+      "centroid": [
+        81,
+        847
+      ],
+      "patch_filename": "grain_001838.png"
+    },
+    {
+      "grain_id": 1571,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 10,
+      "label": "Ooid",
+      "centroid": [
+        617,
+        52
+      ],
+      "patch_filename": "grain_001571.png"
+    },
+    {
+      "grain_id": 1167,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 35,
+      "label": "Peloid",
+      "centroid": [
+        294,
+        555
+      ],
+      "patch_filename": "grain_001167.png"
+    },
+    {
+      "grain_id": 1157,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 25,
+      "label": "Peloid",
+      "centroid": [
+        274,
+        193
+      ],
+      "patch_filename": "grain_001157.png"
+    },
+    {
+      "grain_id": 1233,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 101,
+      "label": "Peloid",
+      "centroid": [
+        1061,
+        98
+      ],
+      "patch_filename": "grain_001233.png"
+    },
+    {
+      "grain_id": 74,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 74,
+      "label": "Peloid",
+      "centroid": [
+        717,
+        719
+      ],
+      "patch_filename": "grain_000074.png"
+    },
+    {
+      "grain_id": 854,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 56,
+      "label": "Peloid",
+      "centroid": [
+        586,
+        233
+      ],
+      "patch_filename": "grain_000854.png"
+    },
+    {
+      "grain_id": 343,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 233,
+      "label": "Peloid",
+      "centroid": [
+        699,
+        720
+      ],
+      "patch_filename": "grain_000343.png"
+    },
+    {
+      "grain_id": 423,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 68,
+      "label": "Peloid",
+      "centroid": [
+        432,
+        241
+      ],
+      "patch_filename": "grain_000423.png"
+    },
+    {
+      "grain_id": 1732,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 171,
+      "label": "Peloid",
+      "centroid": [
+        1144,
+        521
+      ],
+      "patch_filename": "grain_001732.png"
+    },
+    {
+      "grain_id": 164,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 54,
+      "label": "Peloid",
+      "centroid": [
+        1146,
+        69
+      ],
+      "patch_filename": "grain_000164.png"
+    },
+    {
+      "grain_id": 267,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 157,
+      "label": "Peloid",
+      "centroid": [
+        1046,
+        491
+      ],
+      "patch_filename": "grain_000267.png"
+    },
+    {
+      "grain_id": 226,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 116,
+      "label": "Peloid",
+      "centroid": [
+        543,
+        502
+      ],
+      "patch_filename": "grain_000226.png"
+    },
+    {
+      "grain_id": 563,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 208,
+      "label": "Peloid",
+      "centroid": [
+        997,
+        434
+      ],
+      "patch_filename": "grain_000563.png"
+    },
+    {
+      "grain_id": 1228,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 96,
+      "label": "Peloid",
+      "centroid": [
+        397,
+        373
+      ],
+      "patch_filename": "grain_001228.png"
+    },
+    {
+      "grain_id": 1720,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 159,
+      "label": "Intraclast",
+      "centroid": [
+        781,
+        386
+      ],
+      "patch_filename": "grain_001720.png"
+    },
+    {
+      "grain_id": 232,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 122,
+      "label": "Peloid",
+      "centroid": [
+        321,
+        602
+      ],
+      "patch_filename": "grain_000232.png"
+    },
+    {
+      "grain_id": 1968,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 149,
+      "label": "Peloid",
+      "centroid": [
+        238,
+        676
+      ],
+      "patch_filename": "grain_001968.png"
+    },
+    {
+      "grain_id": 1874,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 55,
+      "label": "Peloid",
+      "centroid": [
+        191,
+        152
+      ],
+      "patch_filename": "grain_001874.png"
+    },
+    {
+      "grain_id": 618,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 263,
+      "label": "Peloid",
+      "centroid": [
+        692,
+        522
+      ],
+      "patch_filename": "grain_000618.png"
+    },
+    {
+      "grain_id": 418,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 63,
+      "label": "Peloid",
+      "centroid": [
+        532,
+        17
+      ],
+      "patch_filename": "grain_000418.png"
+    },
+    {
+      "grain_id": 2331,
+      "image_name": "WT13_ES0049",
+      "grain_idx": 22,
+      "label": "Peloid",
+      "centroid": [
+        1186,
+        733
+      ],
+      "patch_filename": "grain_002331.png"
+    },
+    {
+      "grain_id": 906,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 108,
+      "label": "Peloid",
+      "centroid": [
+        1142,
+        68
+      ],
+      "patch_filename": "grain_000906.png"
+    },
+    {
+      "grain_id": 845,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 47,
+      "label": "Ooid",
+      "centroid": [
+        49,
+        426
+      ],
+      "patch_filename": "grain_000845.png"
+    },
+    {
+      "grain_id": 425,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 70,
+      "label": "Peloid",
+      "centroid": [
+        677,
+        19
+      ],
+      "patch_filename": "grain_000425.png"
+    },
+    {
+      "grain_id": 2179,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 360,
+      "label": "Peloid",
+      "centroid": [
+        1180,
+        373
+      ],
+      "patch_filename": "grain_002179.png"
+    },
+    {
+      "grain_id": 1224,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 92,
+      "label": "Peloid",
+      "centroid": [
+        1026,
+        508
+      ],
+      "patch_filename": "grain_001224.png"
+    },
+    {
+      "grain_id": 2182,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 363,
+      "label": "Peloid",
+      "centroid": [
+        1092,
+        380
+      ],
+      "patch_filename": "grain_002182.png"
+    },
+    {
+      "grain_id": 763,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 408,
+      "label": "Ooid",
+      "centroid": [
+        355,
+        677
+      ],
+      "patch_filename": "grain_000763.png"
+    },
+    {
+      "grain_id": 587,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 232,
+      "label": "Peloid",
+      "centroid": [
+        956,
+        500
+      ],
+      "patch_filename": "grain_000587.png"
+    },
+    {
+      "grain_id": 2353,
+      "image_name": "WT13_ES0056",
+      "grain_idx": 14,
+      "label": "Ooid",
+      "centroid": [
+        154,
+        139
+      ],
+      "patch_filename": "grain_002353.png"
+    },
+    {
+      "grain_id": 899,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 101,
+      "label": "Peloid",
+      "centroid": [
+        811,
+        798
+      ],
+      "patch_filename": "grain_000899.png"
+    },
+    {
+      "grain_id": 2130,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 311,
+      "label": "Peloid",
+      "centroid": [
+        609,
+        343
+      ],
+      "patch_filename": "grain_002130.png"
+    },
+    {
+      "grain_id": 2060,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 241,
+      "label": "Peloid",
+      "centroid": [
+        1068,
+        589
+      ],
+      "patch_filename": "grain_002060.png"
+    },
+    {
+      "grain_id": 1174,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 42,
+      "label": "Peloid",
+      "centroid": [
+        260,
+        626
+      ],
+      "patch_filename": "grain_001174.png"
+    },
+    {
+      "grain_id": 793,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 438,
+      "label": "Peloid",
+      "centroid": [
+        1098,
+        864
+      ],
+      "patch_filename": "grain_000793.png"
+    },
+    {
+      "grain_id": 2104,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 285,
+      "label": "Peloid",
+      "centroid": [
+        720,
+        501
+      ],
+      "patch_filename": "grain_002104.png"
+    },
+    {
+      "grain_id": 1120,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 96,
+      "label": "Ooid",
+      "centroid": [
+        587,
+        257
+      ],
+      "patch_filename": "grain_001120.png"
+    },
+    {
+      "grain_id": 1595,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 34,
+      "label": "Peloid",
+      "centroid": [
+        153,
+        102
+      ],
+      "patch_filename": "grain_001595.png"
+    },
+    {
+      "grain_id": 1608,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 47,
+      "label": "Peloid",
+      "centroid": [
+        236,
+        43
+      ],
+      "patch_filename": "grain_001608.png"
+    },
+    {
+      "grain_id": 1471,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 6,
+      "label": "Peloid",
+      "centroid": [
+        433,
+        495
+      ],
+      "patch_filename": "grain_001471.png"
+    },
+    {
+      "grain_id": 490,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 135,
+      "label": "Peloid",
+      "centroid": [
+        448,
+        181
+      ],
+      "patch_filename": "grain_000490.png"
+    },
+    {
+      "grain_id": 2041,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 222,
+      "label": "Peloid",
+      "centroid": [
+        1145,
+        745
+      ],
+      "patch_filename": "grain_002041.png"
+    },
+    {
+      "grain_id": 1728,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 167,
+      "label": "Peloid",
+      "centroid": [
+        730,
+        454
+      ],
+      "patch_filename": "grain_001728.png"
+    },
+    {
+      "grain_id": 1614,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 53,
+      "label": "Peloid",
+      "centroid": [
+        373,
+        69
+      ],
+      "patch_filename": "grain_001614.png"
+    },
+    {
+      "grain_id": 680,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 325,
+      "label": "Peloid",
+      "centroid": [
+        885,
+        644
+      ],
+      "patch_filename": "grain_000680.png"
+    },
+    {
+      "grain_id": 120,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 10,
+      "label": "Peloid",
+      "centroid": [
+        358,
+        195
+      ],
+      "patch_filename": "grain_000120.png"
+    },
+    {
+      "grain_id": 1096,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 72,
+      "label": "Ooid",
+      "centroid": [
+        40,
+        401
+      ],
+      "patch_filename": "grain_001096.png"
+    },
+    {
+      "grain_id": 1360,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 66,
+      "label": "Peloid",
+      "centroid": [
+        888,
+        249
+      ],
+      "patch_filename": "grain_001360.png"
+    },
+    {
+      "grain_id": 36,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 36,
+      "label": "Peloid",
+      "centroid": [
+        860,
+        341
+      ],
+      "patch_filename": "grain_000036.png"
+    },
+    {
+      "grain_id": 615,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 260,
+      "label": "Peloid",
+      "centroid": [
+        579,
+        519
+      ],
+      "patch_filename": "grain_000615.png"
+    },
+    {
+      "grain_id": 1828,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 9,
+      "label": "Ooid",
+      "centroid": [
+        463,
+        626
+      ],
+      "patch_filename": "grain_001828.png"
+    },
+    {
+      "grain_id": 1655,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 94,
+      "label": "Peloid",
+      "centroid": [
+        522,
+        149
+      ],
+      "patch_filename": "grain_001655.png"
+    },
+    {
+      "grain_id": 2526,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 170,
+      "label": "Peloid",
+      "centroid": [
+        915,
+        853
+      ],
+      "patch_filename": "grain_002526.png"
+    },
+    {
+      "grain_id": 2489,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 133,
+      "label": "Peloid",
+      "centroid": [
+        513,
+        468
+      ],
+      "patch_filename": "grain_002489.png"
+    },
+    {
+      "grain_id": 1670,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 109,
+      "label": "Peloid",
+      "centroid": [
+        773,
+        194
+      ],
+      "patch_filename": "grain_001670.png"
+    },
+    {
+      "grain_id": 1597,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 36,
+      "label": "Peloid",
+      "centroid": [
+        54,
+        112
+      ],
+      "patch_filename": "grain_001597.png"
+    },
+    {
+      "grain_id": 237,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 127,
+      "label": "Peloid",
+      "centroid": [
+        550,
+        575
+      ],
+      "patch_filename": "grain_000237.png"
+    },
+    {
+      "grain_id": 750,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 395,
+      "label": "Peloid",
+      "centroid": [
+        606,
+        774
+      ],
+      "patch_filename": "grain_000750.png"
+    },
+    {
+      "grain_id": 1872,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 53,
+      "label": "Peloid",
+      "centroid": [
+        183,
+        130
+      ],
+      "patch_filename": "grain_001872.png"
+    },
+    {
+      "grain_id": 650,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 295,
+      "label": "Peloid",
+      "centroid": [
+        813,
+        582
+      ],
+      "patch_filename": "grain_000650.png"
+    },
+    {
+      "grain_id": 29,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 29,
+      "label": "Peloid",
+      "centroid": [
+        810,
+        110
+      ],
+      "patch_filename": "grain_000029.png"
+    },
+    {
+      "grain_id": 344,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 234,
+      "label": "Peloid",
+      "centroid": [
+        675,
+        707
+      ],
+      "patch_filename": "grain_000344.png"
+    },
+    {
+      "grain_id": 993,
+      "image_name": "WLC8_ES0026",
+      "grain_idx": 0,
+      "label": "Peloid",
+      "centroid": [
+        775,
+        136
+      ],
+      "patch_filename": "grain_000993.png"
+    },
+    {
+      "grain_id": 1807,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 246,
+      "label": "Peloid",
+      "centroid": [
+        90,
+        366
+      ],
+      "patch_filename": "grain_001807.png"
+    },
+    {
+      "grain_id": 1314,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 20,
+      "label": "Peloid",
+      "centroid": [
+        267,
+        109
+      ],
+      "patch_filename": "grain_001314.png"
+    },
+    {
+      "grain_id": 2266,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 42,
+      "label": "Peloid",
+      "centroid": [
+        907,
+        183
+      ],
+      "patch_filename": "grain_002266.png"
+    },
+    {
+      "grain_id": 1013,
+      "image_name": "WLC8_ES0026",
+      "grain_idx": 20,
+      "label": "Ooid",
+      "centroid": [
+        765,
+        507
+      ],
+      "patch_filename": "grain_001013.png"
+    },
+    {
+      "grain_id": 659,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 304,
+      "label": "Peloid",
+      "centroid": [
+        272,
+        613
+      ],
+      "patch_filename": "grain_000659.png"
+    },
+    {
+      "grain_id": 2516,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 160,
+      "label": "Peloid",
+      "centroid": [
+        1097,
+        870
+      ],
+      "patch_filename": "grain_002516.png"
+    },
+    {
+      "grain_id": 1017,
+      "image_name": "WLC8_ES0026",
+      "grain_idx": 24,
+      "label": "Peloid",
+      "centroid": [
+        367,
+        909
+      ],
+      "patch_filename": "grain_001017.png"
+    },
+    {
+      "grain_id": 2115,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 296,
+      "label": "Peloid",
+      "centroid": [
+        1034,
+        441
+      ],
+      "patch_filename": "grain_002115.png"
+    },
+    {
+      "grain_id": 777,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 422,
+      "label": "Peloid",
+      "centroid": [
+        827,
+        818
+      ],
+      "patch_filename": "grain_000777.png"
+    },
+    {
+      "grain_id": 313,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 203,
+      "label": "Peloid",
+      "centroid": [
+        830,
+        94
+      ],
+      "patch_filename": "grain_000313.png"
+    },
+    {
+      "grain_id": 2618,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 262,
+      "label": "Peloid",
+      "centroid": [
+        599,
+        730
+      ],
+      "patch_filename": "grain_002618.png"
+    },
+    {
+      "grain_id": 2393,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 37,
+      "label": "Peloid",
+      "centroid": [
+        423,
+        206
+      ],
+      "patch_filename": "grain_002393.png"
+    },
+    {
+      "grain_id": 1997,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 178,
+      "label": "Peloid",
+      "centroid": [
+        525,
+        883
+      ],
+      "patch_filename": "grain_001997.png"
+    },
+    {
+      "grain_id": 1607,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 46,
+      "label": "Peloid",
+      "centroid": [
+        271,
+        101
+      ],
+      "patch_filename": "grain_001607.png"
+    },
+    {
+      "grain_id": 465,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 110,
+      "label": "Peloid",
+      "centroid": [
+        781,
+        246
+      ],
+      "patch_filename": "grain_000465.png"
+    },
+    {
+      "grain_id": 325,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 215,
+      "label": "Peloid",
+      "centroid": [
+        885,
+        704
+      ],
+      "patch_filename": "grain_000325.png"
+    },
+    {
+      "grain_id": 1260,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 128,
+      "label": "Ooid",
+      "centroid": [
+        1174,
+        752
+      ],
+      "patch_filename": "grain_001260.png"
+    },
+    {
+      "grain_id": 2600,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 244,
+      "label": "Peloid",
+      "centroid": [
+        700,
+        723
+      ],
+      "patch_filename": "grain_002600.png"
+    },
+    {
+      "grain_id": 440,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 85,
+      "label": "Peloid",
+      "centroid": [
+        600,
+        198
+      ],
+      "patch_filename": "grain_000440.png"
+    },
+    {
+      "grain_id": 1158,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 26,
+      "label": "Peloid",
+      "centroid": [
+        217,
+        32
+      ],
+      "patch_filename": "grain_001158.png"
+    },
+    {
+      "grain_id": 1742,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 181,
+      "label": "Peloid",
+      "centroid": [
+        901,
+        580
+      ],
+      "patch_filename": "grain_001742.png"
+    },
+    {
+      "grain_id": 322,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 212,
+      "label": "Peloid",
+      "centroid": [
+        360,
+        857
+      ],
+      "patch_filename": "grain_000322.png"
+    },
+    {
+      "grain_id": 813,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 15,
+      "label": "Broken ooid",
+      "centroid": [
+        724,
+        197
+      ],
+      "patch_filename": "grain_000813.png"
+    },
+    {
+      "grain_id": 1256,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 124,
+      "label": "Ooid",
+      "centroid": [
+        470,
+        741
+      ],
+      "patch_filename": "grain_001256.png"
+    },
+    {
+      "grain_id": 2146,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 327,
+      "label": "Peloid",
+      "centroid": [
+        831,
+        353
+      ],
+      "patch_filename": "grain_002146.png"
+    },
+    {
+      "grain_id": 1208,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 76,
+      "label": "Intraclast",
+      "centroid": [
+        867,
+        442
+      ],
+      "patch_filename": "grain_001208.png"
+    },
+    {
+      "grain_id": 1059,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 35,
+      "label": "Intraclast",
+      "centroid": [
+        955,
+        663
+      ],
+      "patch_filename": "grain_001059.png"
+    },
+    {
+      "grain_id": 89,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 89,
+      "label": "Peloid",
+      "centroid": [
+        473,
+        685
+      ],
+      "patch_filename": "grain_000089.png"
+    },
+    {
+      "grain_id": 1134,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 2,
+      "label": "Peloid",
+      "centroid": [
+        627,
+        316
+      ],
+      "patch_filename": "grain_001134.png"
+    },
+    {
+      "grain_id": 2231,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 7,
+      "label": "Peloid",
+      "centroid": [
+        450,
+        366
+      ],
+      "patch_filename": "grain_002231.png"
+    },
+    {
+      "grain_id": 1259,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 127,
+      "label": "Ooid",
+      "centroid": [
+        757,
+        826
+      ],
+      "patch_filename": "grain_001259.png"
+    },
+    {
+      "grain_id": 1917,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 98,
+      "label": "Peloid",
+      "centroid": [
+        234,
+        430
+      ],
+      "patch_filename": "grain_001917.png"
+    },
+    {
+      "grain_id": 1881,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 62,
+      "label": "Peloid",
+      "centroid": [
+        371,
+        99
+      ],
+      "patch_filename": "grain_001881.png"
+    },
+    {
+      "grain_id": 788,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 433,
+      "label": "Peloid",
+      "centroid": [
+        1094,
+        788
+      ],
+      "patch_filename": "grain_000788.png"
+    },
+    {
+      "grain_id": 302,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 192,
+      "label": "Peloid",
+      "centroid": [
+        451,
+        98
+      ],
+      "patch_filename": "grain_000302.png"
+    },
+    {
+      "grain_id": 2370,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 14,
+      "label": "Ooid",
+      "centroid": [
+        207,
+        35
+      ],
+      "patch_filename": "grain_002370.png"
+    },
+    {
+      "grain_id": 2311,
+      "image_name": "WT13_ES0049",
+      "grain_idx": 2,
+      "label": "Peloid",
+      "centroid": [
+        457,
+        740
+      ],
+      "patch_filename": "grain_002311.png"
+    },
+    {
+      "grain_id": 516,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 161,
+      "label": "Peloid",
+      "centroid": [
+        181,
+        332
+      ],
+      "patch_filename": "grain_000516.png"
+    },
+    {
+      "grain_id": 2358,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 2,
+      "label": "Peloid",
+      "centroid": [
+        87,
+        163
+      ],
+      "patch_filename": "grain_002358.png"
+    },
+    {
+      "grain_id": 1274,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 142,
+      "label": "Peloid",
+      "centroid": [
+        634,
+        816
+      ],
+      "patch_filename": "grain_001274.png"
+    },
+    {
+      "grain_id": 1693,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 132,
+      "label": "Peloid",
+      "centroid": [
+        897,
+        20
+      ],
+      "patch_filename": "grain_001693.png"
+    },
+    {
+      "grain_id": 1833,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 14,
+      "label": "Ooid",
+      "centroid": [
+        532,
+        595
+      ],
+      "patch_filename": "grain_001833.png"
+    },
+    {
+      "grain_id": 506,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 151,
+      "label": "Peloid",
+      "centroid": [
+        615,
+        277
+      ],
+      "patch_filename": "grain_000506.png"
+    },
+    {
+      "grain_id": 2464,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 108,
+      "label": "Peloid",
+      "centroid": [
+        627,
+        420
+      ],
+      "patch_filename": "grain_002464.png"
+    },
+    {
+      "grain_id": 2289,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 65,
+      "label": "Peloid",
+      "centroid": [
+        897,
+        912
+      ],
+      "patch_filename": "grain_002289.png"
+    },
+    {
+      "grain_id": 384,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 29,
+      "label": "Peloid",
+      "centroid": [
+        270,
+        165
+      ],
+      "patch_filename": "grain_000384.png"
+    },
+    {
+      "grain_id": 2098,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 279,
+      "label": "Ooid",
+      "centroid": [
+        648,
+        416
+      ],
+      "patch_filename": "grain_002098.png"
+    },
+    {
+      "grain_id": 487,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 132,
+      "label": "Peloid",
+      "centroid": [
+        120,
+        364
+      ],
+      "patch_filename": "grain_000487.png"
+    },
+    {
+      "grain_id": 1518,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 53,
+      "label": "Peloid",
+      "centroid": [
+        932,
+        581
+      ],
+      "patch_filename": "grain_001518.png"
+    },
+    {
+      "grain_id": 897,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 99,
+      "label": "Peloid",
+      "centroid": [
+        868,
+        822
+      ],
+      "patch_filename": "grain_000897.png"
+    },
+    {
+      "grain_id": 1253,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 121,
+      "label": "Intraclast",
+      "centroid": [
+        764,
+        625
+      ],
+      "patch_filename": "grain_001253.png"
+    },
+    {
+      "grain_id": 33,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 33,
+      "label": "Peloid",
+      "centroid": [
+        636,
+        333
+      ],
+      "patch_filename": "grain_000033.png"
+    },
+    {
+      "grain_id": 1640,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 79,
+      "label": "Peloid",
+      "centroid": [
+        414,
+        287
+      ],
+      "patch_filename": "grain_001640.png"
+    },
+    {
+      "grain_id": 1077,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 53,
+      "label": "Peloid",
+      "centroid": [
+        501,
+        524
+      ],
+      "patch_filename": "grain_001077.png"
+    },
+    {
+      "grain_id": 557,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 202,
+      "label": "Peloid",
+      "centroid": [
+        1174,
+        395
+      ],
+      "patch_filename": "grain_000557.png"
+    },
+    {
+      "grain_id": 1282,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 150,
+      "label": "Peloid",
+      "centroid": [
+        417,
+        861
+      ],
+      "patch_filename": "grain_001282.png"
+    },
+    {
+      "grain_id": 2636,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 280,
+      "label": "Peloid",
+      "centroid": [
+        661,
+        868
+      ],
+      "patch_filename": "grain_002636.png"
+    },
+    {
+      "grain_id": 996,
+      "image_name": "WLC8_ES0026",
+      "grain_idx": 3,
+      "label": "Peloid",
+      "centroid": [
+        1125,
+        214
+      ],
+      "patch_filename": "grain_000996.png"
+    },
+    {
+      "grain_id": 2050,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 231,
+      "label": "Peloid",
+      "centroid": [
+        1052,
+        682
+      ],
+      "patch_filename": "grain_002050.png"
+    },
+    {
+      "grain_id": 532,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 177,
+      "label": "Peloid",
+      "centroid": [
+        877,
+        349
+      ],
+      "patch_filename": "grain_000532.png"
+    },
+    {
+      "grain_id": 700,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 345,
+      "label": "Peloid",
+      "centroid": [
+        288,
+        756
+      ],
+      "patch_filename": "grain_000700.png"
+    },
+    {
+      "grain_id": 1069,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 45,
+      "label": "Broken ooid",
+      "centroid": [
+        846,
+        764
+      ],
+      "patch_filename": "grain_001069.png"
+    },
+    {
+      "grain_id": 1575,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 14,
+      "label": "Ooid",
+      "centroid": [
+        829,
+        307
+      ],
+      "patch_filename": "grain_001575.png"
+    },
+    {
+      "grain_id": 1602,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 41,
+      "label": "Peloid",
+      "centroid": [
+        178,
+        57
+      ],
+      "patch_filename": "grain_001602.png"
+    },
+    {
+      "grain_id": 991,
+      "image_name": "WLC8_ES0025",
+      "grain_idx": 20,
+      "label": "Peloid",
+      "centroid": [
+        1140,
+        657
+      ],
+      "patch_filename": "grain_000991.png"
+    },
+    {
+      "grain_id": 935,
+      "image_name": "WLC8_ES0022",
+      "grain_idx": 2,
+      "label": "Peloid",
+      "centroid": [
+        247,
+        751
+      ],
+      "patch_filename": "grain_000935.png"
+    },
+    {
+      "grain_id": 1474,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 9,
+      "label": "Peloid",
+      "centroid": [
+        121,
+        539
+      ],
+      "patch_filename": "grain_001474.png"
+    },
+    {
+      "grain_id": 86,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 86,
+      "label": "Peloid",
+      "centroid": [
+        112,
+        859
+      ],
+      "patch_filename": "grain_000086.png"
+    },
+    {
+      "grain_id": 1929,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 110,
+      "label": "Peloid",
+      "centroid": [
+        114,
+        687
+      ],
+      "patch_filename": "grain_001929.png"
+    },
+    {
+      "grain_id": 2401,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 45,
+      "label": "Peloid",
+      "centroid": [
+        504,
+        79
+      ],
+      "patch_filename": "grain_002401.png"
+    },
+    {
+      "grain_id": 568,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 213,
+      "label": "Peloid",
+      "centroid": [
+        958,
+        472
+      ],
+      "patch_filename": "grain_000568.png"
+    },
+    {
+      "grain_id": 746,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 391,
+      "label": "Peloid",
+      "centroid": [
+        384,
+        664
+      ],
+      "patch_filename": "grain_000746.png"
+    },
+    {
+      "grain_id": 391,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 36,
+      "label": "Peloid",
+      "centroid": [
+        377,
+        126
+      ],
+      "patch_filename": "grain_000391.png"
+    },
+    {
+      "grain_id": 1443,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 149,
+      "label": "Peloid",
+      "centroid": [
+        59,
+        577
+      ],
+      "patch_filename": "grain_001443.png"
+    },
+    {
+      "grain_id": 65,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 65,
+      "label": "Peloid",
+      "centroid": [
+        967,
+        500
+      ],
+      "patch_filename": "grain_000065.png"
+    },
+    {
+      "grain_id": 1488,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 23,
+      "label": "Intraclast",
+      "centroid": [
+        36,
+        491
+      ],
+      "patch_filename": "grain_001488.png"
+    },
+    {
+      "grain_id": 1817,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 256,
+      "label": "Peloid",
+      "centroid": [
+        307,
+        130
+      ],
+      "patch_filename": "grain_001817.png"
+    },
+    {
+      "grain_id": 433,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 78,
+      "label": "Peloid",
+      "centroid": [
+        838,
+        183
+      ],
+      "patch_filename": "grain_000433.png"
+    },
+    {
+      "grain_id": 421,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 66,
+      "label": "Peloid",
+      "centroid": [
+        607,
+        61
+      ],
+      "patch_filename": "grain_000421.png"
+    },
+    {
+      "grain_id": 338,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 228,
+      "label": "Peloid",
+      "centroid": [
+        63,
+        247
+      ],
+      "patch_filename": "grain_000338.png"
+    },
+    {
+      "grain_id": 399,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 44,
+      "label": "Peloid",
+      "centroid": [
+        237,
+        330
+      ],
+      "patch_filename": "grain_000399.png"
+    },
+    {
+      "grain_id": 46,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 46,
+      "label": "Peloid",
+      "centroid": [
+        103,
+        366
+      ],
+      "patch_filename": "grain_000046.png"
+    },
+    {
+      "grain_id": 2362,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 6,
+      "label": "Peloid",
+      "centroid": [
+        322,
+        179
+      ],
+      "patch_filename": "grain_002362.png"
+    },
+    {
+      "grain_id": 2372,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 16,
+      "label": "Ooid",
+      "centroid": [
+        746,
+        200
+      ],
+      "patch_filename": "grain_002372.png"
+    },
+    {
+      "grain_id": 1426,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 132,
+      "label": "Peloid",
+      "centroid": [
+        135,
+        729
+      ],
+      "patch_filename": "grain_001426.png"
+    },
+    {
+      "grain_id": 1791,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 230,
+      "label": "Peloid",
+      "centroid": [
+        520,
+        398
+      ],
+      "patch_filename": "grain_001791.png"
+    },
+    {
+      "grain_id": 2281,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 57,
+      "label": "Peloid",
+      "centroid": [
+        1062,
+        673
+      ],
+      "patch_filename": "grain_002281.png"
+    },
+    {
+      "grain_id": 636,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 281,
+      "label": "Peloid",
+      "centroid": [
+        550,
+        497
+      ],
+      "patch_filename": "grain_000636.png"
+    },
+    {
+      "grain_id": 2446,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 90,
+      "label": "Peloid",
+      "centroid": [
+        837,
+        309
+      ],
+      "patch_filename": "grain_002446.png"
+    },
+    {
+      "grain_id": 288,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 178,
+      "label": "Peloid",
+      "centroid": [
+        1115,
+        717
+      ],
+      "patch_filename": "grain_000288.png"
+    },
+    {
+      "grain_id": 932,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 134,
+      "label": "Peloid",
+      "centroid": [
+        509,
+        858
+      ],
+      "patch_filename": "grain_000932.png"
+    },
+    {
+      "grain_id": 2507,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 151,
+      "label": "Peloid",
+      "centroid": [
+        1044,
+        677
+      ],
+      "patch_filename": "grain_002507.png"
+    },
+    {
+      "grain_id": 1875,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 56,
+      "label": "Peloid",
+      "centroid": [
+        153,
+        221
+      ],
+      "patch_filename": "grain_001875.png"
+    },
+    {
+      "grain_id": 2479,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 123,
+      "label": "Peloid",
+      "centroid": [
+        201,
+        305
+      ],
+      "patch_filename": "grain_002479.png"
+    },
+    {
+      "grain_id": 937,
+      "image_name": "WLC8_ES0022",
+      "grain_idx": 4,
+      "label": "Peloid",
+      "centroid": [
+        174,
+        876
+      ],
+      "patch_filename": "grain_000937.png"
+    },
+    {
+      "grain_id": 1588,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 27,
+      "label": "Ooid",
+      "centroid": [
+        726,
+        358
+      ],
+      "patch_filename": "grain_001588.png"
+    },
+    {
+      "grain_id": 1402,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 108,
+      "label": "Peloid",
+      "centroid": [
+        506,
+        675
+      ],
+      "patch_filename": "grain_001402.png"
+    },
+    {
+      "grain_id": 1007,
+      "image_name": "WLC8_ES0026",
+      "grain_idx": 14,
+      "label": "Peloid",
+      "centroid": [
+        200,
+        338
+      ],
+      "patch_filename": "grain_001007.png"
+    },
+    {
+      "grain_id": 1243,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 111,
+      "label": "Peloid",
+      "centroid": [
+        141,
+        693
+      ],
+      "patch_filename": "grain_001243.png"
+    },
+    {
+      "grain_id": 277,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 167,
+      "label": "Peloid",
+      "centroid": [
+        157,
+        666
+      ],
+      "patch_filename": "grain_000277.png"
+    },
+    {
+      "grain_id": 1090,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 66,
+      "label": "Peloid",
+      "centroid": [
+        932,
+        66
+      ],
+      "patch_filename": "grain_001090.png"
+    },
+    {
+      "grain_id": 1557,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 92,
+      "label": "Ooid",
+      "centroid": [
+        692,
+        808
+      ],
+      "patch_filename": "grain_001557.png"
+    },
+    {
+      "grain_id": 2544,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 188,
+      "label": "Peloid",
+      "centroid": [
+        779,
+        685
+      ],
+      "patch_filename": "grain_002544.png"
+    },
+    {
+      "grain_id": 1087,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 63,
+      "label": "Peloid",
+      "centroid": [
+        902,
+        222
+      ],
+      "patch_filename": "grain_001087.png"
+    },
+    {
+      "grain_id": 1663,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 102,
+      "label": "Peloid",
+      "centroid": [
+        702,
+        74
+      ],
+      "patch_filename": "grain_001663.png"
+    },
+    {
+      "grain_id": 1403,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 109,
+      "label": "Peloid",
+      "centroid": [
+        558,
+        611
+      ],
+      "patch_filename": "grain_001403.png"
+    },
+    {
+      "grain_id": 1965,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 146,
+      "label": "Peloid",
+      "centroid": [
+        319,
+        747
+      ],
+      "patch_filename": "grain_001965.png"
+    },
+    {
+      "grain_id": 229,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 119,
+      "label": "Peloid",
+      "centroid": [
+        127,
+        627
+      ],
+      "patch_filename": "grain_000229.png"
+    },
+    {
+      "grain_id": 2425,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 69,
+      "label": "Peloid",
+      "centroid": [
+        1008,
+        192
+      ],
+      "patch_filename": "grain_002425.png"
+    },
+    {
+      "grain_id": 1139,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 7,
+      "label": "Peloid",
+      "centroid": [
+        1018,
+        583
+      ],
+      "patch_filename": "grain_001139.png"
+    },
+    {
+      "grain_id": 2119,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 300,
+      "label": "Peloid",
+      "centroid": [
+        1146,
+        445
+      ],
+      "patch_filename": "grain_002119.png"
+    },
+    {
+      "grain_id": 437,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 82,
+      "label": "Peloid",
+      "centroid": [
+        565,
+        194
+      ],
+      "patch_filename": "grain_000437.png"
+    },
+    {
+      "grain_id": 2159,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 340,
+      "label": "Peloid",
+      "centroid": [
+        599,
+        242
+      ],
+      "patch_filename": "grain_002159.png"
+    },
+    {
+      "grain_id": 1306,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 12,
+      "label": "Ooid",
+      "centroid": [
+        1203,
+        209
+      ],
+      "patch_filename": "grain_001306.png"
+    },
+    {
+      "grain_id": 839,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 41,
+      "label": "Ooid",
+      "centroid": [
+        494,
+        225
+      ],
+      "patch_filename": "grain_000839.png"
+    },
+    {
+      "grain_id": 783,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 428,
+      "label": "Peloid",
+      "centroid": [
+        944,
+        722
+      ],
+      "patch_filename": "grain_000783.png"
+    },
+    {
+      "grain_id": 52,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 52,
+      "label": "Peloid",
+      "centroid": [
+        1031,
+        148
+      ],
+      "patch_filename": "grain_000052.png"
+    },
+    {
+      "grain_id": 2172,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 353,
+      "label": "Peloid",
+      "centroid": [
+        1019,
+        184
+      ],
+      "patch_filename": "grain_002172.png"
+    },
+    {
+      "grain_id": 2212,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 393,
+      "label": "Peloid",
+      "centroid": [
+        676,
+        47
+      ],
+      "patch_filename": "grain_002212.png"
+    },
+    {
+      "grain_id": 1944,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 125,
+      "label": "Peloid",
+      "centroid": [
+        109,
+        745
+      ],
+      "patch_filename": "grain_001944.png"
+    },
+    {
+      "grain_id": 388,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 33,
+      "label": "Peloid",
+      "centroid": [
+        229,
+        238
+      ],
+      "patch_filename": "grain_000388.png"
+    },
+    {
+      "grain_id": 1355,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 61,
+      "label": "Peloid",
+      "centroid": [
+        982,
+        66
+      ],
+      "patch_filename": "grain_001355.png"
+    },
+    {
+      "grain_id": 1857,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 38,
+      "label": "Peloid",
+      "centroid": [
+        240,
+        132
+      ],
+      "patch_filename": "grain_001857.png"
+    },
+    {
+      "grain_id": 2527,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 171,
+      "label": "Peloid",
+      "centroid": [
+        944,
+        881
+      ],
+      "patch_filename": "grain_002527.png"
+    },
+    {
+      "grain_id": 939,
+      "image_name": "WLC8_ES0022",
+      "grain_idx": 6,
+      "label": "Peloid",
+      "centroid": [
+        500,
+        96
+      ],
+      "patch_filename": "grain_000939.png"
+    },
+    {
+      "grain_id": 1507,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 42,
+      "label": "Peloid",
+      "centroid": [
+        269,
+        119
+      ],
+      "patch_filename": "grain_001507.png"
+    },
+    {
+      "grain_id": 861,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 63,
+      "label": "Peloid",
+      "centroid": [
+        864,
+        545
+      ],
+      "patch_filename": "grain_000861.png"
+    },
+    {
+      "grain_id": 747,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 392,
+      "label": "Peloid",
+      "centroid": [
+        384,
+        696
+      ],
+      "patch_filename": "grain_000747.png"
+    },
+    {
+      "grain_id": 1530,
+      "image_name": "WT12-ES0021",
+      "grain_idx": 65,
+      "label": "Ooid",
+      "centroid": [
+        951,
+        492
+      ],
+      "patch_filename": "grain_001530.png"
+    },
+    {
+      "grain_id": 1637,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 76,
+      "label": "Peloid",
+      "centroid": [
+        408,
+        187
+      ],
+      "patch_filename": "grain_001637.png"
+    },
+    {
+      "grain_id": 1563,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 2,
+      "label": "Intraclast",
+      "centroid": [
+        972,
+        373
+      ],
+      "patch_filename": "grain_001563.png"
+    },
+    {
+      "grain_id": 1305,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 11,
+      "label": "Ooid",
+      "centroid": [
+        539,
+        97
+      ],
+      "patch_filename": "grain_001305.png"
+    },
+    {
+      "grain_id": 133,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 23,
+      "label": "Peloid",
+      "centroid": [
+        431,
+        198
+      ],
+      "patch_filename": "grain_000133.png"
+    },
+    {
+      "grain_id": 2027,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 208,
+      "label": "Peloid",
+      "centroid": [
+        787,
+        707
+      ],
+      "patch_filename": "grain_002027.png"
+    },
+    {
+      "grain_id": 758,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 403,
+      "label": "Peloid",
+      "centroid": [
+        476,
+        839
+      ],
+      "patch_filename": "grain_000758.png"
+    },
+    {
+      "grain_id": 2185,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 366,
+      "label": "Peloid",
+      "centroid": [
+        899,
+        259
+      ],
+      "patch_filename": "grain_002185.png"
+    },
+    {
+      "grain_id": 1383,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 89,
+      "label": "Peloid",
+      "centroid": [
+        900,
+        507
+      ],
+      "patch_filename": "grain_001383.png"
+    },
+    {
+      "grain_id": 1624,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 63,
+      "label": "Peloid",
+      "centroid": [
+        183,
+        198
+      ],
+      "patch_filename": "grain_001624.png"
+    },
+    {
+      "grain_id": 364,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 9,
+      "label": "Peloid",
+      "centroid": [
+        88,
+        150
+      ],
+      "patch_filename": "grain_000364.png"
+    },
+    {
+      "grain_id": 2074,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 255,
+      "label": "Peloid",
+      "centroid": [
+        919,
+        532
+      ],
+      "patch_filename": "grain_002074.png"
+    },
+    {
+      "grain_id": 1150,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 18,
+      "label": "Peloid",
+      "centroid": [
+        1046,
+        443
+      ],
+      "patch_filename": "grain_001150.png"
+    },
+    {
+      "grain_id": 1404,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 110,
+      "label": "Peloid",
+      "centroid": [
+        608,
+        635
+      ],
+      "patch_filename": "grain_001404.png"
+    },
+    {
+      "grain_id": 510,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 155,
+      "label": "Peloid",
+      "centroid": [
+        555,
+        307
+      ],
+      "patch_filename": "grain_000510.png"
+    },
+    {
+      "grain_id": 2097,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 278,
+      "label": "Ooid",
+      "centroid": [
+        527,
+        460
+      ],
+      "patch_filename": "grain_002097.png"
+    },
+    {
+      "grain_id": 80,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 80,
+      "label": "Peloid",
+      "centroid": [
+        132,
+        430
+      ],
+      "patch_filename": "grain_000080.png"
+    },
+    {
+      "grain_id": 1779,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 218,
+      "label": "Peloid",
+      "centroid": [
+        62,
+        763
+      ],
+      "patch_filename": "grain_001779.png"
+    },
+    {
+      "grain_id": 170,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 60,
+      "label": "Peloid",
+      "centroid": [
+        867,
+        168
+      ],
+      "patch_filename": "grain_000170.png"
+    },
+    {
+      "grain_id": 181,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 71,
+      "label": "Peloid",
+      "centroid": [
+        1146,
+        237
+      ],
+      "patch_filename": "grain_000181.png"
+    },
+    {
+      "grain_id": 818,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 20,
+      "label": "Peloid",
+      "centroid": [
+        94,
+        370
+      ],
+      "patch_filename": "grain_000818.png"
+    },
+    {
+      "grain_id": 185,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 75,
+      "label": "Peloid",
+      "centroid": [
+        610,
+        408
+      ],
+      "patch_filename": "grain_000185.png"
+    },
+    {
+      "grain_id": 381,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 26,
+      "label": "Peloid",
+      "centroid": [
+        372,
+        47
+      ],
+      "patch_filename": "grain_000381.png"
+    },
+    {
+      "grain_id": 2482,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 126,
+      "label": "Peloid",
+      "centroid": [
+        218,
+        334
+      ],
+      "patch_filename": "grain_002482.png"
+    },
+    {
+      "grain_id": 1324,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 30,
+      "label": "Peloid",
+      "centroid": [
+        152,
+        147
+      ],
+      "patch_filename": "grain_001324.png"
+    },
+    {
+      "grain_id": 450,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 95,
+      "label": "Peloid",
+      "centroid": [
+        958,
+        29
+      ],
+      "patch_filename": "grain_000450.png"
+    },
+    {
+      "grain_id": 1125,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 101,
+      "label": "Peloid",
+      "centroid": [
+        387,
+        200
+      ],
+      "patch_filename": "grain_001125.png"
+    },
+    {
+      "grain_id": 638,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 283,
+      "label": "Peloid",
+      "centroid": [
+        118,
+        584
+      ],
+      "patch_filename": "grain_000638.png"
+    },
+    {
+      "grain_id": 571,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 216,
+      "label": "Peloid",
+      "centroid": [
+        830,
+        423
+      ],
+      "patch_filename": "grain_000571.png"
+    },
+    {
+      "grain_id": 1457,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 163,
+      "label": "Peloid",
+      "centroid": [
+        1218,
+        766
+      ],
+      "patch_filename": "grain_001457.png"
+    },
+    {
+      "grain_id": 978,
+      "image_name": "WLC8_ES0025",
+      "grain_idx": 7,
+      "label": "Peloid",
+      "centroid": [
+        452,
+        790
+      ],
+      "patch_filename": "grain_000978.png"
+    },
+    {
+      "grain_id": 591,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 236,
+      "label": "Peloid",
+      "centroid": [
+        562,
+        439
+      ],
+      "patch_filename": "grain_000591.png"
+    },
+    {
+      "grain_id": 1358,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 64,
+      "label": "Peloid",
+      "centroid": [
+        943,
+        109
+      ],
+      "patch_filename": "grain_001358.png"
+    },
+    {
+      "grain_id": 2500,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 144,
+      "label": "Intraclast",
+      "centroid": [
+        1097,
+        582
+      ],
+      "patch_filename": "grain_002500.png"
+    },
+    {
+      "grain_id": 1868,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 49,
+      "label": "Peloid",
+      "centroid": [
+        69,
+        167
+      ],
+      "patch_filename": "grain_001868.png"
+    },
+    {
+      "grain_id": 1593,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 32,
+      "label": "Peloid",
+      "centroid": [
+        77,
+        116
+      ],
+      "patch_filename": "grain_001593.png"
+    },
+    {
+      "grain_id": 2086,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 267,
+      "label": "Peloid",
+      "centroid": [
+        675,
+        544
+      ],
+      "patch_filename": "grain_002086.png"
+    },
+    {
+      "grain_id": 1278,
+      "image_name": "WT10-ES0044",
+      "grain_idx": 146,
+      "label": "Peloid",
+      "centroid": [
+        304,
+        873
+      ],
+      "patch_filename": "grain_001278.png"
+    },
+    {
+      "grain_id": 1565,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 4,
+      "label": "Intraclast",
+      "centroid": [
+        365,
+        439
+      ],
+      "patch_filename": "grain_001565.png"
+    },
+    {
+      "grain_id": 2128,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 309,
+      "label": "Peloid",
+      "centroid": [
+        424,
+        448
+      ],
+      "patch_filename": "grain_002128.png"
+    },
+    {
+      "grain_id": 1825,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 6,
+      "label": "Ooid",
+      "centroid": [
+        158,
+        521
+      ],
+      "patch_filename": "grain_001825.png"
+    },
+    {
+      "grain_id": 1903,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 84,
+      "label": "Peloid",
+      "centroid": [
+        338,
+        298
+      ],
+      "patch_filename": "grain_001903.png"
+    },
+    {
+      "grain_id": 1329,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 35,
+      "label": "Peloid",
+      "centroid": [
+        432,
+        232
+      ],
+      "patch_filename": "grain_001329.png"
+    },
+    {
+      "grain_id": 1062,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 38,
+      "label": "Ooid",
+      "centroid": [
+        561,
+        578
+      ],
+      "patch_filename": "grain_001062.png"
+    },
+    {
+      "grain_id": 215,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 105,
+      "label": "Peloid",
+      "centroid": [
+        368,
+        459
+      ],
+      "patch_filename": "grain_000215.png"
+    },
+    {
+      "grain_id": 780,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 425,
+      "label": "Peloid",
+      "centroid": [
+        896,
+        749
+      ],
+      "patch_filename": "grain_000780.png"
+    },
+    {
+      "grain_id": 249,
+      "image_name": "HB4_ES0068",
+      "grain_idx": 139,
+      "label": "Peloid",
+      "centroid": [
+        712,
+        463
+      ],
+      "patch_filename": "grain_000249.png"
+    },
+    {
+      "grain_id": 2434,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 78,
+      "label": "Intraclast",
+      "centroid": [
+        1082,
+        293
+      ],
+      "patch_filename": "grain_002434.png"
+    },
+    {
+      "grain_id": 1428,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 134,
+      "label": "Peloid",
+      "centroid": [
+        223,
+        896
+      ],
+      "patch_filename": "grain_001428.png"
+    },
+    {
+      "grain_id": 979,
+      "image_name": "WLC8_ES0025",
+      "grain_idx": 8,
+      "label": "Peloid",
+      "centroid": [
+        295,
+        882
+      ],
+      "patch_filename": "grain_000979.png"
+    },
+    {
+      "grain_id": 2620,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 264,
+      "label": "Peloid",
+      "centroid": [
+        469,
+        798
+      ],
+      "patch_filename": "grain_002620.png"
+    },
+    {
+      "grain_id": 545,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 190,
+      "label": "Peloid",
+      "centroid": [
+        421,
+        404
+      ],
+      "patch_filename": "grain_000545.png"
+    },
+    {
+      "grain_id": 2405,
+      "image_name": "WT15-ES0042",
+      "grain_idx": 49,
+      "label": "Intraclast",
+      "centroid": [
+        421,
+        73
+      ],
+      "patch_filename": "grain_002405.png"
+    },
+    {
+      "grain_id": 525,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 170,
+      "label": "Peloid",
+      "centroid": [
+        752,
+        334
+      ],
+      "patch_filename": "grain_000525.png"
+    },
+    {
+      "grain_id": 560,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 205,
+      "label": "Peloid",
+      "centroid": [
+        1096,
+        469
+      ],
+      "patch_filename": "grain_000560.png"
+    },
+    {
+      "grain_id": 498,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 143,
+      "label": "Peloid",
+      "centroid": [
+        971,
+        288
+      ],
+      "patch_filename": "grain_000498.png"
+    },
+    {
+      "grain_id": 790,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 435,
+      "label": "Peloid",
+      "centroid": [
+        1100,
+        826
+      ],
+      "patch_filename": "grain_000790.png"
+    },
+    {
+      "grain_id": 626,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 271,
+      "label": "Peloid",
+      "centroid": [
+        858,
+        528
+      ],
+      "patch_filename": "grain_000626.png"
+    },
+    {
+      "grain_id": 1388,
+      "image_name": "WT10_ES0039",
+      "grain_idx": 94,
+      "label": "Intraclast",
+      "centroid": [
+        1225,
+        318
+      ],
+      "patch_filename": "grain_001388.png"
+    },
+    {
+      "grain_id": 2082,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 263,
+      "label": "Peloid",
+      "centroid": [
+        935,
+        493
+      ],
+      "patch_filename": "grain_002082.png"
+    },
+    {
+      "grain_id": 2149,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 330,
+      "label": "Peloid",
+      "centroid": [
+        962,
+        333
+      ],
+      "patch_filename": "grain_002149.png"
+    },
+    {
+      "grain_id": 95,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 95,
+      "label": "Peloid",
+      "centroid": [
+        1097,
+        690
+      ],
+      "patch_filename": "grain_000095.png"
+    },
+    {
+      "grain_id": 366,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 11,
+      "label": "Peloid",
+      "centroid": [
+        142,
+        178
+      ],
+      "patch_filename": "grain_000366.png"
+    },
+    {
+      "grain_id": 720,
+      "image_name": "MB12_ES0081",
+      "grain_idx": 365,
+      "label": "Peloid",
+      "centroid": [
+        71,
+        799
+      ],
+      "patch_filename": "grain_000720.png"
+    },
+    {
+      "grain_id": 1985,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 166,
+      "label": "Peloid",
+      "centroid": [
+        357,
+        741
+      ],
+      "patch_filename": "grain_001985.png"
+    },
+    {
+      "grain_id": 2265,
+      "image_name": "WT13_ES0045",
+      "grain_idx": 41,
+      "label": "Peloid",
+      "centroid": [
+        818,
+        95
+      ],
+      "patch_filename": "grain_002265.png"
+    },
+    {
+      "grain_id": 1698,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 137,
+      "label": "Peloid",
+      "centroid": [
+        724,
+        287
+      ],
+      "patch_filename": "grain_001698.png"
+    },
+    {
+      "grain_id": 1672,
+      "image_name": "WT13-ES0023",
+      "grain_idx": 111,
+      "label": "Peloid",
+      "centroid": [
+        762,
+        243
+      ],
+      "patch_filename": "grain_001672.png"
+    },
+    {
+      "grain_id": 882,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 84,
+      "label": "Peloid",
+      "centroid": [
+        894,
+        611
+      ],
+      "patch_filename": "grain_000882.png"
+    },
+    {
+      "grain_id": 858,
+      "image_name": "WL5_IM10041",
+      "grain_idx": 60,
+      "label": "Intraclast",
+      "centroid": [
+        73,
+        518
+      ],
+      "patch_filename": "grain_000858.png"
+    },
+    {
+      "grain_id": 2336,
+      "image_name": "WT13_ES0049",
+      "grain_idx": 27,
+      "label": "Peloid",
+      "centroid": [
+        1152,
+        111
+      ],
+      "patch_filename": "grain_002336.png"
+    },
+    {
+      "grain_id": 11,
+      "image_name": "GN10-ES0086",
+      "grain_idx": 11,
+      "label": "Peloid",
+      "centroid": [
+        391,
+        286
+      ],
+      "patch_filename": "grain_000011.png"
+    },
+    {
+      "grain_id": 2214,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 395,
+      "label": "Peloid",
+      "centroid": [
+        761,
+        116
+      ],
+      "patch_filename": "grain_002214.png"
+    },
+    {
+      "grain_id": 2162,
+      "image_name": "WT13-ES0026",
+      "grain_idx": 343,
+      "label": "Peloid",
+      "centroid": [
+        647,
+        150
+      ],
+      "patch_filename": "grain_002162.png"
+    },
+    {
+      "grain_id": 1038,
+      "image_name": "WT10-ES0004",
+      "grain_idx": 14,
+      "label": "Peloid",
+      "centroid": [
+        523,
+        858
+      ],
+      "patch_filename": "grain_001038.png"
+    }
+  ],
+  "class_distribution": {
+    "Peloid": 460,
+    "Intraclast": 21,
+    "Ooid": 42,
+    "Broken ooid": 6
+  }
+}
