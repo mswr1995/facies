@@ -1,0 +1,32 @@
+{
+  "source_image": "WT13-ES0023",
+  "crop_xyxy": [
+    300,
+    240,
+    840,
+    600
+  ],
+  "render_scale": 2,
+  "polygons_drawn": {
+    "Broken ooid": 2,
+    "Intraclast": 7,
+    "Ooid": 2,
+    "Peloid": 42
+  },
+  "patch_grain": {
+    "grain_id": 1588,
+    "label": "Ooid",
+    "centroid": [
+      726,
+      358
+    ],
+    "patch_filename": "grain_001588.png"
+  },
+  "patch_black_fraction": 0.502,
+  "palette": {
+    "Peloid": "#142D43",
+    "Ooid": "#BC813F",
+    "Broken ooid": "#AC5365",
+    "Intraclast": "#087F8C"
+  }
+}
