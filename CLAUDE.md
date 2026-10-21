@@ -4,12 +4,27 @@
 
 Scientific paper submission (Computers & Geosciences → moved to **Earth Science Informatics**, Springer) on automated carbonate microfacies grain classification using hierarchical deep learning. First author: Musawer Muradi (Kocaeli University, CS dept). Co-authors: Arnaud Gallois (geology, data/annotation) and Alev Mutlu (CS, review).
 
-## Active working file
+## Active working file — Overleaf is the master
 
-`article/245112075_v2.tex` — this is the submission draft. Do not edit `article/245112075.tex` (old version, kept for reference only).
+The journal draft lives on **Overleaf**: https://www.overleaf.com/project/69ef729ba73e337cbbcb8f83 (main file `245112075_v2.tex`, bib `references.bib`). Co-authors edit there. The old local `article/` folder was deleted (2026-10-15).
 
-LaTeX class: `cas-dc` (Elsevier CAS double-column). Compile with `pdflatex`.  
-Current state: **0 errors, 3 non-critical warnings** (hyperref empty anchor, float specifier, BibTeX empty pages on a URL-only ref).
+- **No permanent local copy.** When local work is needed, the user downloads the project zip (Overleaf menu → Download → Source) into `mode___title/`. Treat it as a read-only snapshot; it goes stale as soon as co-authors edit.
+- **All edits go into Overleaf as tracked suggestions** (editor mode "Reviewing"), so Alev and Arnaud can accept/reject. Never accept/reject others' suggestions or resolve their comments.
+- **Pending suggestions are compiled into the PDF and included in the downloaded zip** as if accepted — a local diff cannot tell pending from accepted text.
+- File uploads (figures) cannot be tracked; they only appear in Overleaf History.
+
+LaTeX class: `cas-dc` (Elsevier CAS double-column). Overleaf compiles with pdflatex. Locally `pdflatex` is not installed — use `tectonic` (XeTeX; a curly apostrophe triggers a missing-glyph warning that pdflatex does not).  
+Current state (2026-10-15): **0 errors, 3 non-critical warnings** (hyperref empty anchor, float specifier, BibTeX empty pages on `loshchilov2019adamw`).
+
+### v3 (`245112075_v3.tex`, created 2026-10-19)
+
+Separate Overleaf file implementing Alev's request ("present the best scores, then a new subsection 'Ablation experiments' with the other results"). Built from the downloaded v2 text, so it contains **all pending suggestions of v2 as accepted** (Arnaud's 39 + ours); its Overleaf history starts at upload. v2 is still the main document.
+
+- Results reordered: 4.1 Performance of the Full Model (new opening paragraph incl. per-class precision 98.6/73.5/55.6/44.1), 4.2 Ablation Experiments, 4.3 Comparison with Baselines (10 repeated splits moved here from §5.2).
+- Also in v3: abstract opening restored; Fig. 1 with scale bars (`figs/1{a,b,c}_scale.png`, 500 µm / 50 µm; script `scripts/generate_fig1_panels.py`); new title copied from v2; signpost-sentence deletions.
+- Fixed in **both v2 and v3** (tracked): unescaped `%` in contribution 4; Stage 3 = P(Intact) and α=0.75 applies to intact ooids (verified by re-running the checkpoint: only p1>0.5 peloid / p2<0.5 intraclast / p3>0.5 intact reproduces the paper's confusion matrix); "calibrated to local imbalance" → "set separately for each head"; Wilson CIs corrected (6/6: 61–100%, 5/6: 44–97%); architecture figure Stage 2 arrows were swapped → `figs/architecture_corrected.pdf` (source `scripts/architecture_corrected.tex`); training-curve figure moved to Methods (figure order); Fig. 1 (a,b) no longer stretched; Phase 3 states backbone keeps training; TTA equation averages logits.
+- Review page with all changes/problems: https://claude.ai/artifact/UiNnBPzxaLEVTDdhh3buLw
+- Still open: P5–P8 (claims stronger than evidence; peloid→intraclast explanation cites wrong cause), abstract ~340 words, Springer template/declarations unverified. Leakage limitation stays commented out (user decision). Conclusion TTA/intraclast sentence kept (user decision).
 
 ## Paper structure (6 sections)
 
@@ -102,24 +117,35 @@ Mentioned in: Introduction (§1) as "an initial approach" — no self-citation. 
 
 ## References
 
-`article/references.bib` — key entries added this revision:
+`references.bib` (on Overleaf) — key entries added this revision:
 - `dunham1962`, `embry1971`, `bathurst1971` — carbonate classification classics
 - `gallois2016` — Arnaud's PhD thesis (data source)
 - `gallois2018` — Arnaud's Facies journal paper (data source)
 
-## Pending items
+## Pending items (as of 2026-10-15)
 
-1. **Arnaud** — magnification + microscope model for §3.1 (placeholder comment in tex)
-2. **Arnaud** — geological interpretation of Peloid–Intraclast confusion for §5.4 (placeholder comment in tex)
-3. Scale bars on figures — blocked on magnification from Arnaud
-4. Supplementary materials — 18 micrographs with LabelMe + model overlays (needs model inference run)
+1. **Alev** — restore a short abstract opening (problem + dataset: 2,642 grains, 18 micrographs, Mupe Member, 87.1% vs 1.1%). Alev's edits removed the first abstract paragraph; abstract now starts "The network architecture follows…". User texted Alev.
+2. **Alev** — Springer Declarations for Earth Science Informatics: Funding, Competing interests, Ethics. (Data availability already added.)
+3. **Arnaud's 39 pending tracked suggestions from 4 June** in the main tex — never accepted/rejected. Someone must review them.
+4. **Our 17 tracked suggestions (15 Oct)** await co-author accept/reject: `\citep` fix on Bathurst/Flügel, 10-repeated-splits paragraph, fixed-threshold limitation, Folk 1959 + 3 new citations (+bib), Fig. 2 with 50 μm scale bars (`figs/fig2_sample_patches.png`), Data availability, wording/spelling fixes.
+5. Supplementary materials — 18 micrographs with LabelMe + model overlays (needs model inference run).
+
+Scale bars: done for Fig. 2 (50 μm, from `scripts/generate_figures.py`).
+
+## UBMK conference paper (submitted, finished — do not edit)
+
+Source: `Hierarchical Deep Learning for Carbonate Grain Classification in Thin-Section Images/ubmk.tex`. Same model and same seed-42 results as the journal. Its only new result (10 repeated splits: flat 72.83 ± 7.96 vs hierarchical + TTA 75.51 ± 6.00 BA) has been ported to the journal.
+
+**Do not reuse from UBMK — these are errors:**
+- Macro-F1 "flat 58.95 vs hierarchical 60.49" — both come from 7-class `results/all_classes_*` runs, not the 4-class models. True seed-42 4-class macro-F1: flat 82.93, hierarchical 74.11.
+- Confusion matrix figure (`figs/confusion_matrix_reviewed_no_title.png`) and text "33 peloids → intraclast, 4 intraclast → peloid" — figure covers 546 grains / 4 broken ooids (different split). Journal's 18/3 matches the final 529-grain model.
 
 ## Review materials
 
-- `article/review/mode___title (1)_Arnaud_comments.pdf` — Arnaud's annotated PDF (17 pages)
-- `article/review/Text to add from Arnaud.docx` — Arnaud's geological content (grain definitions, geological setting, sample table)
+- `mode___title (1)_Arnaud_comments.pdf` — Arnaud's annotated PDF (17 pages)
+- `Text to add from Arnaud.docx` — Arnaud's geological content (grain definitions, geological setting, sample table)
 
-Both have been incorporated into v2.tex.
+Both have been incorporated into v2.tex. No longer on disk; recover from git with `git show c583dd5:"article/review/<file>"`. Paper figures last committed under `article/figs/` (HEAD); current versions are on Overleaf.
 
 ## Language rules
 

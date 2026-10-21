@@ -1,0 +1,32 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\large,
+  box/.style={draw, thick, rounded corners=6pt, align=center, fill=gray!8, minimum width=5.4cm, minimum height=1.45cm},
+  head/.style={draw, thick, rounded corners=6pt, align=center, fill=blue!8, minimum width=5.4cm, minimum height=2.1cm},
+  leaf/.style={draw, thick, rounded corners=6pt, align=center, fill=green!15, minimum width=3.2cm, minimum height=1.3cm, font=\sffamily\large\bfseries},
+  arr/.style={-{Stealth[length=3mm]}, thick},
+  node distance=1.0cm
+]
+\node[box] (in) {Grain Patch $96{\times}96{\times}3$\\(binary mask applied)};
+\node[box, below=0.9cm of in] (bb) {ResNet-18 Backbone (shared)\\$h_i \in \mathbb{R}^{512}$};
+\node[head, below=1.0cm of bb] (h1) {$\mathit{MLP}^{(1)}$: \textbf{Stage 1}\\\textbf{Peloid vs.\ Non-Peloid}\\$\alpha = 0.25,\ \gamma = 2.0$};
+\node[head, below=1.6cm of h1] (h2) {$\mathit{MLP}^{(2)}$: \textbf{Stage 2}\\\textbf{Ooid-like vs.\ Intraclast}\\$\alpha = 0.50,\ \gamma = 2.0$};
+\node[head, below=1.6cm of h2] (h3) {$\mathit{MLP}^{(3)}$: \textbf{Stage 3}\\\textbf{Intact vs.\ Broken Ooid}\\$\alpha = 0.75,\ \gamma = 2.0$};
+\node[leaf, right=3.2cm of h1] (pel) {Peloid};
+\node[leaf, right=3.2cm of h2] (int) {Intraclast};
+\node[leaf, right=3.2cm of h3] (bro) {Broken Ooid};
+\node[leaf, below=1.4cm of bro] (ooi) {Ooid};
+\draw[arr] (in) -- (bb);
+\draw[arr] (bb) -- (h1);
+\draw[arr] (h1) -- node[above] {$p^{(1)} > 0.5$} (pel);
+\draw[arr] (h1) -- node[right] {$p^{(1)} \le 0.5$} (h2);
+\draw[arr] (h2) -- node[above] {$p^{(2)} < 0.5$} (int);
+\draw[arr] (h2) -- node[right] {$p^{(2)} \ge 0.5$} (h3);
+\draw[arr] (h3) -- node[above] {$p^{(3)} < 0.5$} (bro);
+\draw[arr] (h3.south) |- node[pos=0.25, right] {$p^{(3)} \ge 0.5$} (ooi.west);
+\end{tikzpicture}
+\end{document}
