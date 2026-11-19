@@ -1,0 +1,81 @@
+\section{Interpretation and Discussion}
+\label{sec:dis}
+%%=============================================================
+
+\subsection{The Role of Each Pipeline Component}
+
+The ablation results indicate a ranking of importance among the pipeline components.
+
+Oversampling has the largest effect among the components tested. Without it, the hierarchical base model recovers only 16.7\% of broken ooids despite having the branching architecture, stage-wise Focal Loss, and pre-trained backbone of the full model. Architecture alone cannot compensate for the near-absence of broken ooid gradient signal when fewer than 20 training examples are available. The 15$\times$ oversampling factor provides the Stage 3 head with sufficient training signal to learn a decision boundary.
+
+Inference-time augmentation contributes independently of oversampling, primarily by stabilizing predictions for grains near decision boundaries. The most consistent beneficiary is the ooid class, where recall improves by 4--5 percentage points. This is consistent with the rotationally symmetric nature of the ooid cortex: a network that learned orientation-specific edge patterns during training classifies the same grain more confidently once those orientations are averaged.
+
+The staged training curriculum has a smaller but broader effect across classes. It does not dramatically change any single class's recall but improves balance across all four classes simultaneously. By directing the backbone's gradient updates toward the fine-grained distinctions between ooid-like grains and intraclasts during Phase 3, the curriculum improves intraclast recall from 66.7\% to 71.4\% while simultaneously raising broken ooid recall from 66.7\% to 83.3\%. The cost is a reduction in peloid recall from 98.7\% to 93.7\%.
+
+\subsection{Comparison with the Flat Baseline}
+
+The flat ResNet-18 achieves a higher balanced accuracy (86.9\%) than the full hierarchical model (83.5\%) on this test split, and a higher overall accuracy (95.5\% vs.\ 92.1\%). This difference is driven entirely by broken ooid recall: the flat model correctly classifies all six broken ooid test instances, while the hierarchical model classifies five. As noted above, the 95\% Wilson confidence interval for a 6/6 result spans [61\%--100\%]; a single different outcome would reverse the ranking. The hierarchical model's advantage in intraclast recall (71.4\% vs.\ 61.9\%), based on 21 test instances, is more stable. Over 10 repeated stratified splits, the hierarchical model achieves the higher mean Balanced Accuracy (Section~\ref{sec:results_baselines}).
+
+The flat model's performance on this particular test split does not indicate that it has learned a stable broken-ooid representation. With six test instances, one prediction separates 83.3\% from 100\%; the result is split-dependent. The structural argument for the hierarchical design is gradient isolation: in a flat four-class model, the gradient from approximately 1,380 peloid training examples flows equally to all output neurons, including the broken ooid neuron. In the hierarchical model, the Stage 3 head, responsible for the intact versus broken decision, receives gradient only from ooid-like grains, approximately 143 training examples (126 intact ooid and 17 broken ooid instances in the training split), never from peloids. Oversampling broken ooids within that sub-population is more effective than oversampling them within the full peloid-dominated training set, because the backbone is not simultaneously being pulled toward peloid-relevant features.
+
+\subsection{Latent Space Structure}
+
+Figure~\ref{fig:tsne} shows a two-dimensional t-SNE \cite{vandermaaten2008tsne} projection of the 512-dimensional backbone feature vectors for all 529 test-set grains. The clearest feature is the separation between the peloid cluster and the non-peloid classes, consistent with Stage 1 learning a reliable boundary during Phase 2 of the staged curriculum. Ooids, broken ooids, and intraclasts occupy an overlapping region, reflecting their morphological similarity and explaining why Stages 2 and 3 are harder problems than Stage 1.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{figs/fig5_tsne.pdf}
+\caption{Two-dimensional t-SNE projection of the 512-dimensional ResNet-18 backbone features for all 529 test-set grains, coloured by true class. Peloids form a broad, dense cluster separated from the non-peloid classes, consistent with the Stage 1 decision boundary. Ooids, broken ooids, and intraclasts occupy an overlapping region.}
+\label{fig:tsne}
+\end{figure*}
+
+\subsection{The Peloid--Intraclast Confusion and Its Geological Interpretation}
+
+The organisation of the learned feature space becomes particularly informative when examined alongside the model's most common classification errors. The dominant error in the confusion matrix (18 peloids classified as intraclast, and 3 intraclasts classified as peloids) reflects an ambiguity familiar to carbonate sedimentologists. Figure~\ref{fig:misclassifications} shows representative examples of both error directions from the test set.
+
+Peloids and intraclasts can be morphologically indistinguishable when micritisation is advanced. Both may present as sub-rounded grains with structureless micritic fabrics. The defining criterion for an intraclast, the presence of remnant sedimentary fabric or angular reworked edges, becomes increasingly difficult to detect as micritisation progresses \cite{folk1959practical,flugel2010}. Human analysts working with comparable material encounter the same boundary, and many published petrographic descriptions acknowledge it explicitly as a zone of interpretive uncertainty.
+
+The direction of the model's errors is also consistent with the training design: the 15$\times$ oversampling and the Stage 2 head's $\alpha = 0.50$ Focal Loss weighting create a training environment biased toward detecting non-peloid features. A peloid with unusually irregular or angular boundaries occupies an ambiguous position in the classification space and is more likely to be captured by the intraclast detector than to pass through as a peloid. 
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig6_misclassifications.pdf}
+  \caption{Representative misclassified grains from the test set illustrating the Peloid--Intraclast boundary. \textit{Top row}: peloid grains predicted as intraclasts. \textit{Bottom row}: intraclast grains predicted as peloids. In each case, advanced micritisation has obscured the textural features that would allow confident assignment to one class.}
+  \label{fig:misclassifications}
+\end{figure}
+
+\subsection{Comparison with Published Methods}
+
+Table~\ref{tab:comparison} places these results alongside closely related published methods. Direct numerical comparison is not meaningful because datasets, class counts, and evaluation protocols differ across studies; the table contextualises the difficulty of the task.
+
+\begin{table*}[t]
+\centering
+\caption{Contextual comparison with published methods on related petrographic classification tasks. This study operates under the most severe class imbalance of the listed studies ($\sim$79:1 peloid-to-broken-ooid ratio). Balanced Accuracy and Overall Accuracy are reported; other studies report Overall Accuracy only.}
+\label{tab:comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllcc}
+\toprule
+\textbf{Study} & \textbf{Method} & \textbf{Task} & \textbf{Classes} & \textbf{Metric} & \textbf{Result} \\
+\midrule
+\cite{pireslima2020}   & Fine-tuned CNN                     & Microfacies, Sycamore Fm.       & 5  & OA  & 90\% (in-domain) / 40\% (cross-domain) \\
+\cite{liu2020}         & Inception ResNet v2                & Fossils \& abiotic, 30k images  & 22 & OA  & 95\% \\
+\cite{ho2023}          & TaxonNet (hierarchical CNN)        & Carbonate skeletal grains       & 3  & OA  & $\sim$95\% \\
+\cite{liudunham2023}   & DenseNet121 + VGG + U-Net          & Dunham textures, Hanifa Fm.     & 5  & OA  & 89\% \\
+\textbf{This study}     & \textbf{Hierarchical ResNet-18 + staged training + TTA} & \textbf{Carbonate grain types, $\sim$79:1 imbalance} & \textbf{4} & \textbf{BA / OA} & \textbf{83.5\% / 92.1\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+The accuracy figures from \cite{pireslima2020}, \cite{ho2023}, and \cite{liudunham2023} are all overall accuracy, not balanced accuracy; applying balanced accuracy to their results would likely yield lower numbers given the unequal class distributions in those studies. The cross-domain collapse reported by \cite{pireslima2020} (90\% in-domain accuracy falling to 40\% on samples from a different laboratory) illustrates the brittleness of flat architectures under distribution shift. The TaxonNet result \cite{ho2023} is architecturally similar but operates on taxonomically distinct grain groups with substantially lower inter-class morphological overlap.
+
+\subsection{Limitations}
+\textbf{Dataset size and scope.} The dataset comprises 2,642 grains from 18 micrographs of a single carbonate succession. The model has encountered only a limited range of preparation artifacts and imaging resolution. Whether the learned representations transfer to carbonates from different formations, laboratory preparations, or imaging systems remains untested. \cite{dawson2023dataset} showed that CNNs trained on small carbonate datasets overfit even with transfer learning, and the cross-laboratory collapse documented by \cite{pireslima2020} confirms this is a genuine risk.
+
+\textbf{Statistical uncertainty on broken ooids.} There are only six broken ooid instances in the test set. A single misclassification shifts the per-class recall estimate by 16.7 percentage points, and the 95\% Wilson confidence interval for the observed 83.3\% recall (5/6) spans from 44\% to 97\%. Any claim about broken ooid detection performance based on this test set alone is indicative rather than definitive.
+
+\textbf{Peloid recall trade-off.} The staged training curriculum improves Balanced Accuracy at the cost of peloid recall, which drops from 98.7\% to 93.7\%. For applications where peloid identification is as important as minority-class detection, this trade-off may need to be reconsidered.
+
+\textbf{Fixed routing thresholds.} Hierarchical routing used a fixed threshold of 0.5 at all three heads. Thresholds calibrated on the validation set, particularly for the ooid-like and broken-ooid decisions, may give a better balance between minority-class and peloid recall and should be evaluated in future work.
+
+\textbf{Backbone architecture.} ResNet-18 was chosen for computational efficiency and established suitability for fine-tuning on small datasets. More expressive backbones (Vision Transformers, EfficientNet, or larger ResNet variants) might extract more discriminative features, but would require substantially more annotated data to avoid overfitting under these class imbalance conditions. These limitations also highlight several opportunities for future refinement and broader validation, which are discussed in the concluding section.

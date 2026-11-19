@@ -1,0 +1,72 @@
+
+\section{Results}
+\label{sec:res}
+\subsection{Performance of the Full Model}
+On the 529-grain held-out test set, the full model (hierarchical ResNet-18 with four-phase staged training, 15$\times$ oversampling, and inference-time augmentation) achieves 83.5\% balanced accuracy and 92.1\% overall accuracy. Per-class recall is 93.7\% for peloids (431/460), 85.7\% for ooids (36/42), 83.3\% for broken ooids (5/6), and 71.4\% for intraclasts (15/21). Per-class precision, calculated from Table~\ref{tab:confusion}, is 98.6\% for peloids, 73.5\% for ooids, 55.6\% for broken ooids, and 44.1\% for intraclasts. A flat ResNet-18 baseline reaches a higher balanced accuracy on this split; this comparison is reported in Section~\ref{sec:results_baselines}.
+
+Table~\ref{tab:confusion} shows the confusion matrix for the full model. Figure~\ref{fig:pr_curves} shows per-class Precision-Recall curves evaluated on the test set using continuous probability scores. Consistent with the class-level recall values, the dominant source of confusion involves peloid and intraclast predictions, whereas broken ooids are identified correctly in five of the six test instances.
+
+\begin{table}
+\centering
+\caption{Confusion matrix for the full model: hierarchical ResNet-18 with four-phase staged training, 15$\times$ oversampling, and inference-time augmentation. Rows are true classes; columns are predicted classes.}
+\label{tab:confusion}
+\begin{tabular}%{\tblwidth}
+{@{}lcccc@{}}
+\toprule
+\textbf{Actual $\backslash$ Predicted} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} \\
+\midrule
+\textbf{Peloid}       & 431 & 11 & 0 & 18 \\
+\textbf{Ooid}         &   3 & 36 & 3 &  0 \\
+\textbf{Broken ooid}  &   0 &  0 & 5 &  1 \\
+\textbf{Intraclast}   &   3 &  2 & 1 & 15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig4_pr_curves.pdf}
+\caption{Per-class Precision-Recall curves for the full model on the 529-grain test set. Each subplot shows the curve for one class against the random-classifier baseline (dashed line, equal to class prevalence in the test set). AP denotes Average Precision (area under the curve). The narrow curves for broken ooid and intraclast reflect the small number of positive test instances for those classes.}
+\label{fig:pr_curves}
+\end{figure*}
+
+\subsection{Ablation Experiments}
+\label{sec:results_ablation}
+
+To identify the contribution of each design choice, the proposed framework was evaluated through a sequential ablation study in which components were added one at a time. Table~\ref{tab:ablation} summarises the effect of progressively adding each component to the hierarchical base architecture.
+
+\begin{table*}[t]
+\centering
+\caption{Per-class recall on the 529-grain held-out test set as pipeline components are added sequentially. Balanced Accuracy (BA) is the arithmetic mean of the four per-class recall values. Overall Accuracy (OA) is included for reference. Bold entries indicate the best result among hierarchical configurations in each column. $^\dag$The flat baseline's 100\% broken ooid recall rests on 6 out of 6 test instances; the 95\% Wilson confidence interval is [61\%--100\%].}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model} & \textbf{Peloid (N=460)} & \textbf{Ooid (N=42)} & \textbf{Broken ooid (N=6)} & \textbf{Intraclast (N=21)} & \textbf{BA} & \textbf{OA} \\
+\midrule
+Flat ResNet-18, cross-entropy (baseline)$^\dag$ & 449 (97.6\%) & 37 (88.1\%) & 6 (100\%)  & 13 (61.9\%)  & 86.9\%       & 95.5\% \\
+Hierarchical ResNet-18, no oversampling         & 442 (96.1\%) & 33 (78.6\%) & 1 (16.7\%) & 13 (61.9\%)  & 63.3\%       & 92.4\% \\
++ 15$\times$ oversampling                        & \textbf{454 (98.7\%)} & 35 (83.3\%) & 4 (66.7\%) & 13 (61.9\%) & 77.7\%       & 95.7\% \\
++ 15$\times$ oversampling + TTA                  & \textbf{454 (98.7\%)} & \textbf{37 (88.1\%)} & 4 (66.7\%) & 14 (66.7\%) & 80.0\%       & \textbf{96.2\%} \\
++ Staged training + oversampling + TTA \textbf{(full model)} & 431 (93.7\%) & 36 (85.7\%) & \textbf{5 (83.3\%)} & \textbf{15 (71.4\%)} & \textbf{83.5\%}  & 92.1\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+The hierarchical network without oversampling recovers only 16.7\% of broken ooid instances (one grain out of six), despite having the same branching structure, stage-wise Focal Loss, and pre-trained backbone as the full model. Adding 15$\times$ targeted oversampling raises broken ooid recall to 66.7\% in a single step and lifts balanced accuracy from 63.3\% to 77.7\%.
+
+
+Adding inference-time augmentation on top of oversampling improves ooid recall from 83.3\% to 88.1\% and intraclast recall from 61.9\% to 66.7\%, raising balanced accuracy to 80.0\%. While the gains from inference-time augmentation are modest, further improvements are obtained once the staged training curriculum is introduced. The full model, which adds the four-phase staged training curriculum, achieves 83.5\% balanced accuracy. Peloid recall drops from 98.7\% to 93.7\% relative to the oversampling-only configuration, while broken ooid recall rises from 66.7\% to 83.3\% and intraclast recall from 66.7\% to 71.4\%.
+
+\subsection{Comparison with Baselines}
+\label{sec:results_baselines}
+To assess the effectiveness of the proposed hierarchical framework, its performance was compared with two baseline approaches representing conventional machine-learning and standard deep-learning pipelines. 
+
+The first baseline is the SAM-based pilot introduced in the Introduction. It combines the Segment Anything Model~\cite{kirillov2023sam} for zero-shot grain segmentation with an XGBoost classifier~\cite{chen2016xgboost} trained on 65 hand-crafted geometric, textural, and colorimetric features extracted from the resulting masks. Evaluated on a separate image-level hold-out split, it achieves 80.9\% balanced accuracy, with ooid precision 48.7\% and intraclast precision 24.7\%. Because this evaluation used a different data split from the annotation-level split used for all deep learning experiments, per-class recall figures are not directly comparable and are omitted from Table~\ref{tab:ablation}; the 80.9\% figure is reported here for context only.
+
+While the SAM+XGBoost pipeline provides historical context for the development of the proposed framework, a more direct comparison is obtained using a conventional flat ResNet-18 trained on the same annotation-level split as the hierarchical model. Table~\ref{tab:ablation} summarises the performance of the flat baseline together with the successive hierarchical configurations evaluated in the ablation study.
+
+The second baseline is a flat ResNet-18 with a four-class softmax output trained with standard cross-entropy loss, without hierarchical structure, oversampling, or Focal Loss. On the test set it achieves 86.9\% balanced accuracy and 95.5\% overall accuracy, with per-class recall of 97.6\% for peloids, 88.1\% for ooids, 100\% (6/6) for broken ooids, and 61.9\% for intraclasts. The 100\% broken ooid recall should be interpreted cautiously because it is based on only six test instances, and the 95\% Wilson confidence interval for 6/6 spans [61\%--100\%]. This result does not by itself show that the flat model has learned a stable broken-ooid representation. The flat model's intraclast recall of 61.9\% is lower than that achieved by the full hierarchical model (71.4\%). To test whether this ranking holds beyond a single split, both models were retrained and evaluated on 10 repeated stratified splits. Across these splits the flat baseline reached 72.83\% $\pm$ 7.96\% balanced accuracy and the hierarchical model with inference-time augmentation 75.51\% $\pm$ 6.00\%. The flat model's broken-ooid recall ranged from 16.7\% to 100\%, so its 6/6 result on the original split reflects a favourable draw rather than a stable property.
+
+%%=============================================================

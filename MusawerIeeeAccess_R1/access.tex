@@ -1,0 +1,111 @@
+\documentclass{ieeeaccess}
+%Adjusted 05/13/2026 at the byline author names
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{comment}
+\usepackage{subcaption}
+\usepackage{booktabs}
+
+
+
+\usepackage{bm}
+\makeatletter
+\AtBeginDocument{\DeclareMathVersion{bold}
+\SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
+\SetSymbolFont{NewLetters}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathrm}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathit}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathbf}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathtt}{bold}{OT1}{pcr}{b}{n}
+\SetSymbolFont{symbols}{bold}{OMS}{cmsy}{b}{n}
+\renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
+\makeatother
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+%Your document starts from here ___________________________________________________
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2024.0429000}
+
+\title{Hierarchical Deep Learning for Carbonate Grain Classification in Petrographic Thin Sections Under Severe Class Imbalance}
+\author{\uppercase{Musawer Muradi}\authorrefmark{1}, %\IEEEmembership{Fellow, IEEE},
+\uppercase{Arnaud Gallois}\authorrefmark{2}, AND \uppercase{Alev Mutlu}
+\authorrefmark{3}
+%\IEEEmembership{Member, IEEE}
+}
+
+\address[1]{Department of Computer Engineering, Graduate School of Natural and Applied Sciences, Kocaeli University, Kocaeli, Turkiye (e-mail: 245112075@kocaeli.edu.tr)}
+\address[2]{Department of Geological Engineering, Kocaeli University, Kocaeli, Türkiye (arnaud.gallois@kocaeli.edu.tr)}
+\address[3]{Department of Computer Engineering, Kocaeli University, Kocaeli, Türkiye (e-mail: alev.mutlu@kocaeli.edu.tr)}
+\tfootnote{This work has been supported by Kocaeli University Scientific Research Projects Coordination Unit under grant number FBA-2026-5507}
+
+\markboth
+{M. Muradi \headeretal: Hierarchical Deep Learning for Carbonate Grain Classification}
+{M. Muradi \headeretal: Hierarchical Deep Learning for Carbonate Grain Classification}
+
+\corresp{Corresponding author: Alev Mutlu (e-mail: alev.mutlu@kocaeli.edu.tr).}
+
+
+\begin{abstract}
+Accurate classification of carbonate grains in petrographic thin-section images is challenging due to morphological similarities, subtle textural differences, limited annotated data, and severe class imbalance. This study proposes a hierarchical deep learning framework for classifying four carbonate grain types: peloids, ooids, intraclasts, and broken ooids. The proposed framework employs an ImageNet-pretrained ResNet-18 backbone with three binary classification heads organized according to geological grain taxonomy. To address data scarcity and class imbalance, stage-specific Focal Loss, targeted minority-class oversampling, a four-phase training curriculum, and inference-time augmentation are integrated into the classification pipeline. Experiments were conducted using 2,642 annotated grains extracted from 18 petrographic micrographs, with peloids representing 87.1\% of the dataset and broken ooids only 1.1\%. On a held-out test set of 529 grains, the complete framework achieved 83.5\% balanced accuracy and 92.1\% overall accuracy. Ablation experiments demonstrated that targeted oversampling increased broken ooid recall from 16.7\% to 66.7\%, while the complete framework further improved it to 83.3\%. Although a conventional flat ResNet-18 achieved higher balanced accuracy on the initial test split, the hierarchical framework improved intraclast recall from 61.9\% to 71.4\% and achieved higher mean balanced accuracy across ten repeated stratified splits (75.51\% versus 72.83\%). These findings highlight the potential of combining geological taxonomy with imbalance-aware training strategies to support carbonate grain classification under limited and highly imbalanced data conditions.
+\end{abstract}
+
+\begin{keywords}
+Carbonate Microfacies, Deep Learning, Class Imbalance, Hierarchical Classification, Focal Loss.
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+\input{_intro}
+\input{_background}
+\input{_method}
+\input{_results}
+\input{_dis}
+\input{_conclusion}
+
+\section*{DATA AVAILABILITY STATEMENT} The dataset used in this study is available from the
+corresponding author upon reasonable request.
+
+\section*{CREDIT AUTHORSHIP CONTRIBUTION STATEMENT} Data curation, formal analysis, writing –
+original draft, methodology, software, visualization: Musawer Muradi; data curation, conceptualization, writing – review
+and editing, methodology, funding acquisition, resources,
+supervision: Arnaud Gallois; and conceptualization,
+writing – review and editing, methodology, supervision,
+validation: Alev Mutlu
+
+\section*{DECLARATION OF COMPETING INTEREST} The authors declare that they have no known competing
+financial interests or personal relationships that could have
+appeared to influence the work reported in this paper.
+
+\section*{DECLARATION OF GENERATIVE AI AND AI-ASSISTED
+TECHNOLOGIES}
+During the preparation of this manuscript, the authors
+used AI-assisted tools for language editing and translation
+purposes. These tools were employed to improve clarity,
+grammar, and readability of the text. After using these
+tools/services, the authors carefully reviewed and edited the manuscript and took full responsibility for the accuracy,
+originality, and integrity of the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,references}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{MM.png}}]{Musawer Muradi} received the B.Sc. degree in Software Engineering from Kabul University, Kabul, Afghanistan. He also spent one year at Adam Mickiewicz University in Poznań, Poland, as part of his academic studies. He is currently pursuing the M.Sc. degree in Computer Engineering at Kocaeli University, Kocaeli, Türkiye. His research interests include deep learning, computer vision, and the application of machine learning techniques to interdisciplinary domains.
+\end{IEEEbiography}
+
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{AG.jpeg}}]{Arnaud Gallois} is is an assistant professor in the Department of Geological Engineering at Kocaeli University, specialising in carbonate sedimentology and petrographic analysis of lacustrine and shallow-marine carbonate successions. 
+\end{IEEEbiography}
+
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{AM.png}}]{Alev Mutlu} received the B.Sc. degree in Computer Engineering from Kocaeli University, Kocaeli, Türkiye, in 2002, and the Ph.D. degree in Computer Engineering from Middle East Technical University, Ankara, Türkiye, in 2013. He is currently an Associate Professor with the Department of Computer Engineering, Kocaeli University, Türkiye. His research interests include artificial intelligence, machine learning, deep learning, data mining, knowledge discovery, and natural language processing, particularly keyword extraction. His current research focuses on developing and applying deep learning techniques to interdisciplinary problems, with an emphasis on medical image analysis, dentistry, and earth sciences.
+\end{IEEEbiography}
+
+\EOD
+
+\end{document}
