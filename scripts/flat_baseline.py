@@ -89,7 +89,7 @@ def evaluate(model, loader, device):
 
 def main(args):
     set_seed(args.seed)
-    device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    device = 'cuda' if torch.cuda.is_available() else ('mps' if torch.backends.mps.is_available() else 'cpu')
     print(f'Device: {device}')
     print(f'Seed: {args.seed}')
     print(f'Split dir: {args.split_dir}')
