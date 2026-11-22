@@ -110,9 +110,9 @@ def main(args):
     device = get_device()
     print(f'variant={args.variant} {cfg} seed={args.seed} split={args.split_dir} device={device}')
 
-    train_ds = GrainDatasetNew(split='train', split_dir=args.split_dir)
-    val_ds = GrainDatasetNew(split='val', split_dir=args.split_dir)
-    test_ds = GrainDatasetNew(split='test', split_dir=args.split_dir)
+    train_ds = GrainDatasetNew(split='train', split_dir=args.split_dir, patches_dir=args.patches_dir)
+    val_ds = GrainDatasetNew(split='val', split_dir=args.split_dir, patches_dir=args.patches_dir)
+    test_ds = GrainDatasetNew(split='test', split_dir=args.split_dir, patches_dir=args.patches_dir)
     train_loader = make_train_loader(train_ds, args.batch_size, cfg['sampler'], args.oversample)
 
     weights, train_counts = class_weights(train_ds)
@@ -167,6 +167,7 @@ if __name__ == '__main__':
     ap.add_argument('--variant', required=True, choices=sorted(VARIANTS))
     ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--split_dir', default='data/processed')
+    ap.add_argument('--patches_dir', default='data/processed/patches')
     ap.add_argument('--epochs', type=int, default=50)
     ap.add_argument('--batch_size', type=int, default=32)
     ap.add_argument('--oversample', type=int, default=15)
