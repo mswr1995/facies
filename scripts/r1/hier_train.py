@@ -135,6 +135,7 @@ def main(args):
     final, final_logits = evaluate_all(model, sets, device)
     model.load_state_dict(torch.load(ckpt_dir / 'best_model.pth', map_location=device))
     best, best_logits = evaluate_all(model, sets, device)
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(Path(args.output).with_suffix('.logits.npz'),
                         **{f'{w}_{s}_{k}': v for w, L in (('best', best_logits), ('final', final_logits))
                            for s, (y, p, t) in L.items() if s != 'train'
