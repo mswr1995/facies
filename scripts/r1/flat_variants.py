@@ -148,6 +148,7 @@ def main(args):
            'class_weights': dict(zip(CLASS_NAMES, weights.tolist())) if cfg['loss'] == 'wce' else None,
            'best_val_ba': best_ba, 'best_epoch': best_epoch,
            'batches_per_epoch': len(train_loader), 'history': history}
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     for split, ds in (('val', val_ds), ('test', test_ds)):
         y, plain, tta = predict(model, ds, device)
         out[split] = {'no_tta': summarize(y, plain.argmax(1)), 'tta': summarize(y, tta.argmax(1))}

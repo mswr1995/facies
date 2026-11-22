@@ -96,6 +96,7 @@ def main(args):
            'train_class_counts': dict(zip(CLASS_NAMES, counts)),
            'best_val_ba': best_ba, 'best_epoch': best_epoch,
            'batches_per_epoch': len(loader), 'history': history}
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     for split, ds in (('val', val_ds), ('test', test_ds)):
         y, plain, tta = head_logits(model, ds, device)
         out[split] = {'no_tta': summarize(y, route(plain, .5, .5, .5)),
