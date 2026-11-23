@@ -1,7 +1,7 @@
 # Revision change list (our part)
 
 What to change, where, and with what. Not the full revision; short draft text where it helps.
-Numbers marked **[E9]** come from the confirmation run on fresh splits 20–29 (running now).
+Numbers marked **[E9]** come from the pre-registered confirmation on fresh splits 20–29 (done 2026-11-23, `results/r1/summary/e9.json`): NEW 80.3 ± 5.7 BA vs PAPER 75.0 ± 6.3 (10/10 splits, p = 0.002); FLAT-NEW 79.8 ± 5.6 (p = 0.63); FLAT-PAPER 71.0 ± 6.0. Macro-F1 does NOT improve (66.8 vs 65.8, p = 0.70; flat CE 73.2): the gain is recall on rare classes, paid for with peloids predicted as intraclasts (~32 per split, intraclast precision ~35%). Say this openly.
 Other numbers come from the 10 repeated splits 0–9 (experiments E2–E8).
 
 Style for all new text: plain words, short sentences, say what we did and what we found, no selling.
@@ -14,7 +14,7 @@ Old paper: hierarchy + focal loss + 15× oversampling + 4-phase curriculum + TTA
 New paper: we repeated everything over 10 splits, as the reviewers asked. Most single-split effects did not hold.
 The one change that clearly helped was cutting patches around the whole grain instead of a fixed 96 px window.
 New main model = hierarchical ResNet-18, whole-grain patches, weighted loss, plain joint training, TTA.
-It is simpler and scores about 84% BA on average vs 76% for the old recipe on the same splits **[E9 to confirm]**.
+It is simpler and scores 80.3 ± 5.7% BA vs 75.0 ± 6.3% for the old recipe on ten fresh splits chosen before the run (better on all 10, p = 0.002) **[E9]**.
 
 ---
 
@@ -28,7 +28,7 @@ It is simpler and scores about 84% BA on average vs 76% for the old recipe on th
 
 Draft abstract (≈200 words):
 
-> Classifying carbonate grains in thin-section images is hard because grain types look alike and the rare types are very rare. We study four grain types (peloid, ooid, intraclast, broken ooid) in 2,642 grains from 18 micrographs of the Mupe Member (Purbeck Limestone Group, Dorset, UK), where peloids make up 87.1% and broken ooids 1.1% of the data. We use a ResNet-18 with three binary heads that follow the geological grain taxonomy, and we evaluate every design choice over ten repeated stratified splits with paired tests. Three findings stand out. First, cutting each patch around the whole grain, instead of a fixed window around its centre, raised balanced accuracy by about 3 points, mainly through better ooid and broken-ooid recall. Second, several popular imbalance remedies (focal loss, the oversampling factor, a staged training curriculum) gave no measurable gain over a class-weighted loss with plain training. Third, the hierarchical model performed on par with a flat classifier trained the same way, while making its errors easier to trace to a single decision. The final model reached [E9] balanced accuracy over ten new splits. Broken-ooid recall remains uncertain ([E9] ± SD) because only 29 broken ooids exist. The main remaining error is large peloids predicted as intraclasts.
+> Classifying carbonate grains in thin-section images is hard because grain types look alike and the rare types are very rare. We study four grain types (peloid, ooid, intraclast, broken ooid) in 2,642 grains from 18 micrographs of the Mupe Member (Purbeck Limestone Group, Dorset, UK), where peloids make up 87.1% and broken ooids 1.1% of the data. We use a ResNet-18 with three binary heads that follow the geological grain taxonomy, and we evaluate every design choice over ten repeated stratified splits with paired tests. Three findings stand out. First, cutting each patch around the whole grain, instead of a fixed window around its centre, raised balanced accuracy by about 3 points, mainly through better ooid and broken-ooid recall. Second, several popular imbalance remedies (focal loss, the oversampling factor, a staged training curriculum) gave no measurable gain over a class-weighted loss with plain training. Third, the hierarchical model performed on par with a flat classifier trained the same way, while making its errors easier to trace to a single decision. On ten new splits fixed before the final run, the model reached 80.3 ± 5.7% balanced accuracy, against 75.0 ± 6.3% for the original training recipe (better on all ten splits). Macro-F1 did not improve, because higher recall on the rare classes came with more peloids labelled as intraclasts. Broken-ooid recall remains uncertain (60 ± 27%) because only 29 broken ooids exist. The main remaining error is large peloids predicted as intraclasts.
 
 ---
 
@@ -110,7 +110,7 @@ Remove: "75.51 vs 72.83" paragraph (L70) — replaced by 4.3.
 | new §, remote sensing | — | 1 paragraph (see §3) | R1.6 |
 | Table 6 comparison | "This study: hierarchical + staged training + TTA, 83.5/92.1" | new model, **[E9]** mean ± SD | — |
 | Limitations L73 | dataset scope | keep; expand with Arnaud (cross-formation is the next step) | R1.1, R2.1 |
-| Limitations L75 broken ooids | 6 test grains, CI | add: over 20 splits broken-ooid recall is [E9] ± SD; no model is reliable on this class | R1.2, R2.2 |
+| Limitations L75 broken ooids | 6 test grains, CI | add: over 20 splits broken-ooid recall is 60 ± 27% (E9; range by split in summary); no model is reliable on this class | R1.2, R2.2 |
 | Limitations L77 peloid trade-off | about curriculum | delete (curriculum gone) | — |
 | Limitations L79 thresholds | "should be evaluated in future work" | delete (done in 4.6) | R1.3 |
 | Limitations new | — | random grain-level splits: grains from the same micrograph can be in train and test; results describe this formation | (keep short; user decision: no extra experiment) |
