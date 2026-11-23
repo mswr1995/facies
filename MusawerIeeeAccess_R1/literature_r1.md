@@ -1,6 +1,6 @@
 # R1 literature notes (R1.10, R1.6)
 
-All entries verified (Crossref DOI or official proceedings page), 2026-11-22. BibTeX: `references_r1_additions.bib`.
+All entries verified (Crossref DOI or official proceedings page), 2026-11-22. BibTeX: merged into `references.bib` (2026-11-23).
 
 ## What the manuscript already cites (Related Work)
 Geology/carbonate side is reasonably covered: Ho et al. 2023 (hierarchical multi-label skeletal grains, Sedimentary Geology), SHN (Zhang 2024, hierarchical rock images), Basso 2025 (pre-salt, 3 granularity levels), Li 2026 (carbonate benchmark), Koeshidayatullah 2020, Faria 2025, Dawson 2023, Yan 2015 (HD-CNN), Lin 2017 (focal), Johnson 2019 (imbalance survey), Chawla 2002 (SMOTE).
