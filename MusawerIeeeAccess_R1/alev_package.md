@@ -10,7 +10,7 @@ This document covers the reviewer points that Claude and I took on: R1.2 to R1.8
 2. The decisions I need from you before I change the manuscript.
 3. Draft answers to the reviewers for these points.
 
-I have not changed anything in Overleaf yet. The results change the paper more than I expected, so I would like your agreement on the direction first. Once you agree, I will make the edits in Overleaf as tracked suggestions so you can accept or reject each one. A detailed list of the edits, section by section, is in `revision_changes.md`.
+I have not changed the manuscript yet, neither in Overleaf nor locally. All experiments described below are finished. The results change the paper more than I expected, so I would like your agreement on the direction first. Once you agree, I will make the edits in Overleaf as tracked suggestions so you can accept or reject each one. A detailed list of the edits, section by section, is in `revision_changes.md`.
 
 ---
 
@@ -132,6 +132,8 @@ We are still waiting on Arnaud for the following:
 
 ## 3. Draft answers to the reviewers (our points)
 
+**Please note:** the answers are written as they would appear in the final letter, so they describe the manuscript changes in the past tense ("removed", "added", "rewritten"). These manuscript changes have not been made yet; they are what I plan to do after your agreement. The experiments and numbers, however, are finished. Each "Action (planned)" line lists the manuscript change for that point.
+
 The answers follow the IEEE template: the reviewer's concern, our response, and the action taken in the manuscript. Section, table and figure numbers are marked [X] and will be filled in after the Overleaf edits. Points that depend on Arnaud are marked as such.
 
 ### Opening paragraph
@@ -153,7 +155,7 @@ The answers follow the IEEE template: the reviewer's concern, our response, and 
 
 *Response.* We agree that six test grains are not enough to estimate recall for this class. In the revised paper, all results are reported as mean ± standard deviation over ten repeated stratified splits. The final model is evaluated on ten further splits that were not used while developing it. On these splits its broken-ooid recall is 60 ± 27%. The other models we tested reach 53% to 63%, and on individual splits the recall ranges from 17% to 100%. With only 29 broken ooids in the dataset, none of the models detects this class reliably, and the revised paper states this.
 
-*Action.*
+*Action (planned).*
 - New Table [X] reports per-class recall as mean ± standard deviation for all models.
 - Broken ooids are discussed in a separate subsection, Section [X].
 - The single-split broken-ooid percentages have been removed from the abstract, the contributions and the conclusion (see also R2.2).
@@ -166,7 +168,7 @@ The answers follow the IEEE template: the reviewer's concern, our response, and 
 
 However, the selected thresholds varied widely between splits, from 0.45 to 0.85 for the first head and from 0.45 to 0.95 for the third. On the original split, tuning reduced test balanced accuracy from 83.5% to 75.5%. Each validation set contains only about 20 intraclasts and 6 broken ooids, so the tuned thresholds depend heavily on these few grains. For this reason we keep 0.5 as the default and report threshold tuning as an additional analysis. In the future-work section we mention logit adjustment (Menon et al., 2021), which sets the decision rule from class frequencies rather than searching for it on a small validation set.
 
-*Action.*
+*Action (planned).*
 - New Section [X] and Table [X] show the selected thresholds for each split and balanced accuracy with and without tuning.
 - The limitation about untuned thresholds has been removed.
 - Logit adjustment has been added to the future-work section (see R1.11).
@@ -190,7 +192,7 @@ The class-weighted flat model was better than the submitted hierarchical model (
 
 In the revised paper we present the hierarchy for what it does provide. Each error can be traced to one of the three binary decisions, which makes the errors easier to analyse. This is in line with Bertinetto et al. (2020), who discuss class hierarchies as a way to control which mistakes a model makes.
 
-*Action.*
+*Action (planned).*
 - New Table [X] lists all baselines with mean ± standard deviation and paired Wilcoxon p-values.
 - Section [X] in the Methods describes each baseline.
 - The comparison between the flat and hierarchical models in the Discussion, Section [X], has been rewritten.
@@ -204,7 +206,7 @@ In the revised paper we present the hierarchy for what it does provide. Each err
 
 We then trained the model with K = 1, 5, 10, 15, 20 and 30 on the ten splits. To make sure that differences came from K and not from the length of the epoch, we also ran every factor with a fixed epoch length of 27 batches. With the fixed epoch length, balanced accuracy was between 74.6% and 77.8% for all factors, with no trend. The highest value, at K = 30, was not significant once the number of factors compared is taken into account. The gap between training and validation balanced accuracy was between 5 and 11 points for every factor, so higher factors did not lead to more overfitting. This agrees with Buda et al. (2018), who found that oversampling does not cause overfitting in convolutional networks. Because the factor made no measurable difference, the final model uses class weights in the loss instead of oversampling.
 
-*Action.*
+*Action (planned).*
 - The sampler is now described correctly in Section [X].
 - New Table [X] gives balanced accuracy, broken-ooid recall and the training–validation gap for each factor.
 - Oversampling is now presented as one of the alternatives we tested.
@@ -219,7 +221,7 @@ We then trained the model with K = 1, 5, 10, 15, 20 and 30 on the ten splits. To
 - Bai et al. (2022) used a calibrated focal loss for imbalanced semantic labelling of aerial images.
 - Bhat et al. (2021) used curriculum training for remote-sensing image classification.
 
-*Action.* New paragraph in Section [X], with three references.
+*Action (planned).* New paragraph in Section [X], with three references.
 
 ---
 
@@ -240,7 +242,7 @@ Training all heads together was better than the full schedule on 8 of the 10 spl
 
 We note that training on the Apple GPU is not exactly repeatable: two runs with the same settings can differ by about 2 points of balanced accuracy. This is why we compare averages over the ten splits rather than single runs. Since the curriculum did not improve the results, the final model trains all heads together.
 
-*Action.*
+*Action (planned).*
 - New Table [X] gives every schedule with mean ± standard deviation, p-values and the phase in which the best checkpoint was found.
 - The curriculum is now presented as one of the alternatives we tested.
 - Figure 3 (training curve over the four phases) has been removed.
@@ -253,7 +255,7 @@ We note that training on the Apple GPU is not exactly repeatable: two runs with 
 
 The most common error is a peloid predicted as an intraclast, and these peloids are unusually large. Their median area is 8,256 pixels, compared with 1,345 pixels for correctly classified peloids and 7,344 pixels for intraclasts. Peloids smaller than 4,000 pixels were almost never misclassified, while 61% of peloids larger than 8,000 pixels were. We first thought the errors might come from the fixed crop cutting off large grains. However, the whole-grain patches did not reduce them. This suggests that in this dataset the model relies strongly on grain size, and that large peloids resemble intraclasts in size. Because of this, we no longer present micritisation as the main cause of the peloid–intraclast confusion (see also R1.9 and R2.2).
 
-*Action.*
+*Action (planned).*
 - New Figure [X] shows Grad-CAM heatmaps for correct and misclassified grains of each class.
 - New Section [X] presents the error analysis by grain size.
 - The caption of Figure 6 no longer states that micritisation caused each error.
@@ -287,7 +289,7 @@ We now state the novelty of the paper explicitly. Hierarchical classifiers, foca
 - the effect of how the grain patches are cropped;
 - an analysis of the remaining errors.
 
-*Action.*
+*Action (planned).*
 - Related Work, Section [X], extended with eight references, each checked by DOI.
 - A sentence on novelty added to the Introduction, and the list of contributions rewritten.
 
@@ -316,7 +318,7 @@ Regarding micritisation, the Grad-CAM and grain-size analysis (R1.8) show that m
 
 Both changes are explained in the opening paragraph of this letter.
 
-*Action.* Sections [X] and [X] of the Discussion rewritten.
+*Action (planned).* Sections [X] and [X] of the Discussion rewritten.
 
 ---
 
@@ -333,7 +335,7 @@ Both changes are explained in the opening paragraph of this letter.
 - **Ten-split result added.** The paper now reports broken-ooid recall over ten splits (60 ± 27% for the final model) and states that none of the models we tested detects this class reliably.
 - **Hierarchy claim removed.** We have also removed the claim that the hierarchy helps with broken ooids by separating the training signal of each head. A flat model with oversampling reached the same broken-ooid recall (61.7% compared with 60.0%).
 
-*Action.* Fourteen statements were changed, in the abstract, the contributions, the Results, the Discussion (Sections 5.1, 5.2 and Limitations) and the Conclusion. The full list is in `claims_audit_r22.md`.
+*Action (planned).* Fourteen statements were changed, in the abstract, the contributions, the Results, the Discussion (Sections 5.1, 5.2 and Limitations) and the Conclusion. The full list is in `claims_audit_r22.md`.
 
 ---
 
