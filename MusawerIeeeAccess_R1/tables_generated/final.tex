@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Test results on ten splits that were not used during model development (mean $\pm$ standard deviation over the splits; inference-time augmentation for all models). BA: balanced accuracy; OA: overall accuracy; per-class values are recall. $p$: paired Wilcoxon signed-rank test of BA against the final model.}
+\label{tab:final}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllccccccccc}
+\toprule
+\textbf{Model} & \textbf{Patches} & \textbf{Loss and training} & \textbf{BA} & \textbf{OA} & \textbf{Macro-F1} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} & $\boldsymbol{p}$ \\
+\midrule
+Hierarchical (final model) & Whole grain & Class-weighted BCE & 80.3 $\pm$ 5.7 & 88.9 $\pm$ 3.8 & 66.8 $\pm$ 4.6 & 89.4 $\pm$ 4.4 & 92.4 $\pm$ 5.9 & 60.0 $\pm$ 27.4 & 79.5 $\pm$ 7.1 & -- \\
+Flat & Whole grain & Class-weighted CE & 79.8 $\pm$ 5.6 & 89.5 $\pm$ 5.3 & 68.8 $\pm$ 7.3 & 90.5 $\pm$ 6.4 & 89.0 $\pm$ 5.2 & 63.3 $\pm$ 23.3 & 76.2 $\pm$ 9.0 & 0.62 \\
+Hierarchical & Centroid & Focal + 15$\times$ oversampling + curriculum & 75.0 $\pm$ 6.3 & 88.5 $\pm$ 5.2 & 65.8 $\pm$ 7.0 & 90.2 $\pm$ 6.1 & 82.4 $\pm$ 7.5 & 53.3 $\pm$ 23.3 & 74.3 $\pm$ 15.4 & 0.002 \\
+Flat & Centroid & Cross-entropy & 71.0 $\pm$ 6.0 & 94.4 $\pm$ 0.9 & 73.2 $\pm$ 4.6 & 98.0 $\pm$ 1.1 & 84.5 $\pm$ 5.3 & 53.3 $\pm$ 24.6 & 48.1 $\pm$ 15.5 & 0.002 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Confusion matrix of the final model, summed over the ten test sets of Table~\ref{tab:final}. Rows are true classes; columns are predicted classes. The last row gives the precision of each predicted class.}
+\label{tab:confusion}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Actual $\backslash$ Predicted} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} \\
+\midrule
+\textbf{Peloid} & 4{,}113 & 124 & 39 & 324 \\
+\textbf{Ooid} & 8 & 388 & 16 & 8 \\
+\textbf{Broken ooid} & 0 & 20 & 36 & 4 \\
+\textbf{Intraclast} & 19 & 18 & 6 & 167 \\
+\midrule
+\textit{Precision (\%)} & 99.3 & 70.5 & 37.1 & 33.2 \\
+\bottomrule
+\end{tabular}
+\end{table}

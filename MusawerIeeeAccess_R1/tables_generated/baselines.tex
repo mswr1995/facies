@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Flat baselines and the hierarchical model with centroid patches. Mean $\pm$ standard deviation over the ten development splits. $p$: paired Wilcoxon test of BA against the hierarchical model trained with focal loss, oversampling and the curriculum.}
+\label{tab:baselines}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Model} & \textbf{Loss and training} & \textbf{BA} & \textbf{Macro-F1} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} & $\boldsymbol{p}$ \\
+\midrule
+Flat & Cross-entropy & 73.8 $\pm$ 9.4 & 74.7 $\pm$ 8.3 & 98.0 $\pm$ 1.0 & 83.1 $\pm$ 7.2 & 58.3 $\pm$ 26.4 & 55.7 $\pm$ 12.9 & 0.19 \\
+Flat & Class-weighted cross-entropy & 80.5 $\pm$ 4.7 & 66.8 $\pm$ 8.3 & 89.3 $\pm$ 5.1 & 82.9 $\pm$ 7.9 & 70.0 $\pm$ 15.3 & 80.0 $\pm$ 7.0 & 0.037 \\
+Flat & Focal loss & 71.1 $\pm$ 8.8 & 72.7 $\pm$ 7.3 & 98.1 $\pm$ 0.8 & 82.1 $\pm$ 8.9 & 55.0 $\pm$ 27.3 & 49.0 $\pm$ 14.4 & 0.027 \\
+Flat & Cross-entropy + oversampling & 77.4 $\pm$ 6.2 & 71.2 $\pm$ 6.9 & 94.4 $\pm$ 2.9 & 80.0 $\pm$ 10.5 & 61.7 $\pm$ 13.7 & 73.3 $\pm$ 20.0 & 0.70 \\
+Flat & Focal loss + oversampling & 75.4 $\pm$ 7.1 & 66.7 $\pm$ 7.1 & 91.9 $\pm$ 3.8 & 77.9 $\pm$ 11.7 & 61.7 $\pm$ 23.6 & 70.0 $\pm$ 11.2 & 0.70 \\
+Flat & SMOTE on features + logistic regression & 72.8 $\pm$ 7.2 & 74.7 $\pm$ 6.0 & 97.9 $\pm$ 0.8 & 85.7 $\pm$ 5.3 & 58.3 $\pm$ 18.0 & 49.0 $\pm$ 16.7 & 0.11 \\
+Hierarchical & Focal + 15$\times$ oversampling + curriculum & 76.2 $\pm$ 4.8 & 67.5 $\pm$ 5.1 & 92.1 $\pm$ 2.9 & 80.5 $\pm$ 10.5 & 60.0 $\pm$ 17.9 & 72.4 $\pm$ 10.5 & -- \\
+Hierarchical & Class-weighted BCE & 80.7 $\pm$ 5.1 & 68.9 $\pm$ 5.7 & 90.6 $\pm$ 3.3 & 86.9 $\pm$ 6.0 & 68.3 $\pm$ 18.3 & 77.1 $\pm$ 9.7 & 0.049 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

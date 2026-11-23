@@ -1,0 +1,71 @@
+{
+ "fig1c": {
+  "Peloid": 1732,
+  "Ooid": 1580,
+  "Broken ooid": 1585,
+  "Intraclast": 1748
+ },
+ "fig2": null,
+ "comparison": [
+  [
+   "Intraclast",
+   1024
+  ],
+  [
+   "Ooid",
+   1061
+  ],
+  [
+   "Broken ooid",
+   2598
+  ]
+ ],
+ "pr": {
+  "Peloid": {
+   "ap_pooled": 0.9971112433798424,
+   "ap_mean": 0.9971838350284232,
+   "ap_sd": 0.0012075114308928057,
+   "n": 4600
+  },
+  "Ooid": {
+   "ap_pooled": 0.913618907302817,
+   "ap_mean": 0.9255603930860408,
+   "ap_sd": 0.03245112679016744,
+   "n": 420
+  },
+  "Broken ooid": {
+   "ap_pooled": 0.5683794961035191,
+   "ap_mean": 0.6375988332886948,
+   "ap_sd": 0.2119063533175122,
+   "n": 60
+  },
+  "Intraclast": {
+   "ap_pooled": 0.6310998349000649,
+   "ap_mean": 0.6620761785070822,
+   "ap_sd": 0.07894316386464452,
+   "n": 210
+  }
+ },
+ "misclass": [
+  [
+   "Peloid predicted as intraclast",
+   [
+    947,
+    1247,
+    1521,
+    986
+   ],
+   "#4C72B0"
+  ],
+  [
+   "Intraclast predicted as peloid",
+   [
+    2498,
+    1716,
+    352,
+    2022
+   ],
+   "#C44E52"
+  ]
+ ]
+}

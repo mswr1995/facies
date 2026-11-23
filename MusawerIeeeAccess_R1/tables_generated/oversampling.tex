@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Hierarchical model (focal loss, curriculum, centroid patches) with each broken ooid repeated $K$ times. Mean $\pm$ standard deviation over the ten development splits. The natural epoch length grows with $K$; the fixed length is 27 batches for every $K$. Gap: training minus validation BA. $p$: paired Wilcoxon test of BA (fixed length) against $K=15$.}
+\label{tab:oversampling}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{cccccccc}
+\toprule
+$\boldsymbol{K}$ & \textbf{Batches} & \textbf{BA, natural} & \textbf{BA, fixed} & \textbf{Broken ooid} & \textbf{Gap} & $\boldsymbol{p}$ \\
+\midrule
+1 & 12 & 73.9 $\pm$ 6.1 & 76.1 $\pm$ 6.6 & 53.3 $\pm$ 15.3 & 11.3 & 0.56 \\
+5 & 17 & 79.2 $\pm$ 6.9 & 75.7 $\pm$ 5.1 & 55.0 $\pm$ 15.8 & 8.9 & 0.70 \\
+10 & 22 & 78.1 $\pm$ 4.8 & 76.5 $\pm$ 8.3 & 56.7 $\pm$ 28.5 & 10.4 & 0.49 \\
+15 & 27 & 74.6 $\pm$ 5.0 & 74.6 $\pm$ 5.0 & 53.3 $\pm$ 17.2 & 8.9 & -- \\
+20 & 33 & 75.4 $\pm$ 6.4 & 76.5 $\pm$ 4.8 & 68.3 $\pm$ 24.2 & 7.8 & 0.77 \\
+30 & 43 & 75.5 $\pm$ 7.4 & 77.8 $\pm$ 4.6 & 63.3 $\pm$ 17.2 & 8.4 & 0.049 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

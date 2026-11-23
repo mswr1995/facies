@@ -33,11 +33,11 @@ Based on these established petrographic criteria, four grain classes were consid
 \hfill
 \begin{subfigure}[t]{0.32\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{figs/1c_scale.png}
+    \includegraphics[width=\textwidth]{figs/1c_wholegrain.png}
     \caption{}
     \label{fig:c}
 \end{subfigure}
-\caption{Data preparation pipeline. \textbf{(a)}~A representative crop from a micrograph in plain polarised light (PPL). \textbf{(b)}~The same crop with LabelMe polygon annotations overlaid. \textbf{(c)}~Representative masked grain patches extracted from each class.%; all pixels outside the annotated polygon are set to zero before the patch is passed to the network. Scale bars indicate 500~$\mu$m in (a) and (b) and 50~$\mu$m in (c).
+\caption{Data preparation pipeline. \textbf{(a)}~A representative crop from a micrograph in plain polarised light (PPL). \textbf{(b)}~The same crop with LabelMe polygon annotations overlaid. \textbf{(c)}~Masked whole-grain patches, one for each class.%; all pixels outside the annotated polygon are set to zero before the patch is passed to the network. Scale bars indicate 500~$\mu$m in (a) and (b) and 50~$\mu$m in (c).
 }
 \label{fig:pipeline}
 \end{figure*}
@@ -90,19 +90,26 @@ Broken ooid  &    29   &  1.1 \\
 
 
 
-Figure~\ref{fig:pipeline} illustrates the data preparation pipeline from raw micrograph to labelled grain patch. Each grain is represented as a 96$\times$96 pixel RGB patch, cropped from the full thin-section image and centred on the grain's annotated centroid. Before the patch is passed to the network, a binary mask derived from the LabelMe polygon is applied: all pixels outside the grain boundary are set to zero. This restricts the input to the grain interior and boundary, excluding the surrounding cement or matrix. Because every input contains only the pixels interior to a single grain's polygon, two adjacent grains from the same source image share no pixel-level information. %Grains from the same micrograph may nonetheless share imaging conditions and preparation artefacts, so annotation-level results should be understood as within-dataset performance rather than a fully independent validation.
+Figure~\ref{fig:pipeline} illustrates the data preparation pipeline from raw micrograph to labelled grain patch. For each grain, a square region is cropped around the bounding box of its annotated polygon, with a side 10\% longer than the longest side of the box, so that the whole grain is included. The crop is resized to 96$\times$96 pixels. Pixels outside the grain polygon are set to zero, which removes the surrounding cement or matrix, and crops that extend beyond the image edge are padded with zeros. An earlier version of the pipeline cut a fixed 96$\times$96 pixel window around the grain centroid without resizing. Because many grains are larger than this window, the fixed window cut off part of 90\% of the intraclasts, 62\% of the ooids and 13\% of the peloids (Fig.~\ref{fig:patch_comparison}). Both cropping methods are compared in Section~\ref{sec:res_patches}. Since every patch is resized to the same size, the absolute size of a grain is not directly visible to the network. The micrographs were also taken at different resolutions, from 0.28 to 1.54 pixels per $\mu$m, so a grain of a given size covers a different number of pixels in different micrographs.
 
-The 2,642 grains were divided into training (60\%), validation (20\%), and test (20\%) subsets using stratified random sampling with a fixed random seed of 42, ensuring that class proportions are preserved in each subset. The test set of 529 grains (Peloid: 460, Ooid: 42, Broken ooid: 6, Intraclast: 21) was held out completely during all model development and component selection.
+The 2,642 grains were divided into training (60\%), validation (20\%) and test (20\%) subsets by stratified random sampling, so that class proportions are preserved in each subset. Each test set contains 529 grains (460 peloids, 42 ooids, 21 intraclasts and 6 broken ooids). Because a single split gives very uncertain estimates for the rare classes, this procedure was repeated with ten different random seeds, and all comparisons in Section~\ref{sec:res} are made over these ten development splits. The final model was then evaluated once on ten further splits, generated in the same way, that had not been used before. A single split made with random seed 42 was used in preliminary experiments and is referred to as the seed-42 split. In every run, the checkpoint was selected by validation balanced accuracy, and the test set was used only for the final evaluation. The splits are made at the level of grains, so grains from the same micrograph can appear in both the training and the test set.
 
 Figure~\ref{fig:patches} shows representative grain patches for each class. The visual similarity between peloids and the more diagenetically altered ooid and intraclast examples is apparent even from brief inspection. These processed grain patches constitute the inputs to the hierarchical classification framework described in the following section.
 
 \begin{figure}[h!]
 \centering
 %\includegraphics[width=0.75\textwidth]{figs/fig2_sample_patches.png}
-\includegraphics[height = 10cm]{figs/fig2_sample_patches.png}
-\caption{Representative 96$\times$96 pixel masked grain patches for each of the four classes (three examples per class): \textbf{(A)}~Peloid, \textbf{(B)}~Ooid, \textbf{(C)}~Broken ooid, \textbf{(D)}~Intraclast. %All pixels outside the annotated grain polygon are set to zero. The morphological overlap between peloids and heavily diagenetically altered ooids is visible: both classes show largely structureless, rounded grains with no distinctive internal features. Broken ooids are distinguished by their fractured cortex; intraclasts by remnant angular boundaries or reworked internal fabric. White scale bars indicate 50~$\mu$m.
+\includegraphics[height = 10cm]{figs/fig2_patches_wholegrain.png}
+\caption{Representative masked grain patches, cropped around the whole grain and resized to 96$\times$96 pixels, for each of the four classes (three examples per class): \textbf{(A)}~Peloid, \textbf{(B)}~Ooid, \textbf{(C)}~Broken ooid, \textbf{(D)}~Intraclast. White scale bars indicate 50~$\mu$m; because each patch is resized, the length of the bar differs between patches. %All pixels outside the annotated grain polygon are set to zero. The morphological overlap between peloids and heavily diagenetically altered ooids is visible: both classes show largely structureless, rounded grains with no distinctive internal features. Broken ooids are distinguished by their fractured cortex; intraclasts by remnant angular boundaries or reworked internal fabric. White scale bars indicate 50~$\mu$m.
 }
 \label{fig:patches}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_patch_comparison.png}
+\caption{The same three grains cut with a fixed 96$\times$96 pixel window around the centroid (top) and cropped around the whole grain and resized to 96$\times$96 pixels (bottom). The fixed window cuts off the outline of large grains. White scale bars indicate 50~$\mu$m.}
+\label{fig:patch_comparison}
 \end{figure}
 
 
@@ -125,7 +132,7 @@ Applying the chain rule, the probability that a grain is an intraclast is:
 P(\text{Intraclast}) = \bigl(1 - P(\text{Peloid})\bigr) \times \bigl(1 - P(\text{Ooid-like})\bigr)
 \end{equation}
 
-In this formulation, the Stage 3 head, responsible for the hardest and rarest distinction, does not receive gradient updates from the approximately 1,380 peloid training samples.
+In this formulation, the Stage 3 head, responsible for the hardest and rarest distinction, does not receive gradient updates from the approximately 1,380 peloid training samples. This separation was the motivation for the hierarchical design; whether it improves the recognition of rare classes is tested in Section~\ref{sec:res_baselines}.
 
 \subsubsection{Network Structure}
 The backbone is ResNet-18 \cite{he2016resnet} initialised with ImageNet pre-trained weights \cite{russakovsky2015imagenet}, which provides a starting point for low-level texture and edge detection without requiring these features to be learned from scratch on a small dataset. The final fully-connected classification layer is removed, leaving a backbone $f_\theta$ that maps each input patch to a 512-dimensional feature vector:
@@ -138,7 +145,7 @@ This feature vector is passed independently into three binary classification hea
 p_i^{(s)} = \sigma\!\left(MLP^{(s)}(h_i)\right), \quad s \in \{1,2,3\}
 \end{equation}
 
-Figure~\ref{fig:architecture} shows the complete architecture. While the hierarchical architecture defines how information flows through the network, effective learning under severe class imbalance also requires a training procedure specifically designed to preserve minority-class signal.
+Figure~\ref{fig:architecture} shows the complete architecture.
 
 
 
@@ -152,59 +159,23 @@ Figure~\ref{fig:architecture} shows the complete architecture. While the hierarc
 
 
 \subsection{Training Strategy}
-The training strategy combines stage-specific loss weighting, targeted oversampling, a staged optimisation curriculum, and inference-time augmentation (TTA) to improve learning of the minority classes while maintaining robust overall performance. The following subsections describe each component of the training procedure.
 
-\subsubsection{Stage-Wise Focal Loss}
-Under standard binary cross-entropy, gradient contributions are dominated by the majority class even when the
-network is already confident on those examples. Focal Loss \cite{lin2017focal} addresses this by introducing a
-modulating factor that down-weights easy, well-classified examples. The Focal Loss function is defined in~(\ref{eq:fc}), where $p_t$ is the predicted probability for the correct class, $\gamma$ controls the
-strength of the down-weighting, and $\alpha_t$ provides explicit per-class balancing.
-
+\subsubsection{Class-Weighted Loss}
+Each grain is weighted by the inverse frequency of its class in the training set, $w_c = N / (4\,n_c)$, where $N$ is the number of training grains and $n_c$ the number of training grains of class $c$. Each head is trained with binary cross-entropy on the grains that reach it: Stage~1 on all grains, Stage~2 on non-peloid grains and Stage~3 on ooid-like grains. The loss of a head is the weighted mean over these grains,
 \begin{equation}
-\mathcal{L}_{FL}(p_t) = -\alpha_t\,(1 - p_t)^{\gamma}\,\log(p_t)
-\label{eq:fc}
+\mathcal{L}^{(s)} = \frac{\sum_{i} w_{c_i}\, \ell_{\mathrm{BCE}}\bigl(p_i^{(s)}, y_i^{(s)}\bigr)}{\sum_{i} w_{c_i}},
 \end{equation}
+and the three head losses are summed with equal weight. All heads and the backbone are trained together from the first epoch, with batches drawn by shuffling the training set.
 
-%%%%%%%%We set $\gamma = 2.0$ throughout. 
-The key design choice is that $\alpha$ is not shared across heads but set separately for each binary decision:
-\begin{itemize}
-  \item \textbf{Stage 1} (Peloid vs.\ Non-Peloid): $\alpha = 0.25$. This head faces the most extreme imbalance (87\% peloid), so the minority class receives a strong weighting correction.
-  \item \textbf{Stage 2} (Ooid-like vs.\ Intraclast): $\alpha = 0.50$. Within the non-peloid sub-population, the imbalance is less severe, so a symmetric weighting is appropriate.
-  \item \textbf{Stage 3} (Whole Ooid vs.\ Broken Ooid): $\alpha = 0.75$, applied to the intact-ooid class. Broken ooids are not up-weighted by the loss at this stage; their scarcity is addressed by targeted oversampling. %(Section~\ref{sec:oversampling}).
-\end{itemize}
+\subsubsection{Alternative Training Strategies}
+\label{sec:alternatives}
+Three further strategies were tested and compared with the class-weighted loss in Section~\ref{sec:res}.
 
-\subsubsection{Targeted Oversampling}
-\label{sec:oversampling}
+\textit{Stage-wise focal loss.} Focal Loss \cite{lin2017focal}, $\mathcal{L}_{FL}(p_t) = -\alpha_t (1-p_t)^{\gamma} \log(p_t)$, down-weights well-classified examples. We used $\gamma = 2$ and a separate $\alpha$ for each head: 0.25 for Stage~1, 0.50 for Stage~2 and 0.75 for Stage~3, applied to the intact-ooid class.
 
-Reweighting the loss function addresses imbalance at the gradient level, but it does not increase the number of minority-class examples observed during training. Even with Focal Loss, having fewer than 20 training examples of a class means gradient updates from that class are sparse. Broken ooid grains are therefore oversampled at 15 times their natural frequency: each broken ooid in the training set appears 15 times per epoch, while batch composition is arranged so that each mini-batch contains 50\% peloid and 50\% non-peloid samples.
+\textit{Batch-level oversampling.} Each batch of 32 grains was composed of 16 peloids, 8 intraclasts and 8 ooid-like grains, and each broken ooid was repeated $K$ times within the ooid-like pool. Intraclasts are therefore also oversampled: they make up 25\% of each batch but 3.9\% of the data. The number of batches per epoch follows from the pool sizes and grows with $K$ (12 batches for $K=1$, 27 for $K=15$ and 43 for $K=30$). We tested $K = 1, 5, 10, 15, 20$ and $30$, both with this natural epoch length and with a fixed length of 27 batches per epoch, so that the effect of $K$ can be separated from the number of training steps.
 
-The oversampling uses real grain patches repeated with standard training augmentations (random 90° rotation, horizontal and vertical flip, modest brightness and contrast adjustment). This differs from synthetic augmentation methods such as SMOTE \cite{chawla2002smote}: the network sees the same grains from slightly different perspectives, not interpolated synthetic grains.
-
-\subsubsection{Four-Phase Staged Training Curriculum}
-\label{sec:staged_training}
-
-Although oversampling increases minority-class exposure, it does not prevent the shared backbone from becoming dominated by the easiest and most frequent decision task. A common failure mode in multi-head architectures trained on imbalanced data is backbone monopolisation. Because Stage 1 is both the most gradient-heavy decision and the most easily solved, it tends to steer the shared backbone's weights toward peloid-relevant features during joint training. When Stage 2 and Stage 3 heads then receive features from a backbone oriented primarily toward peloid detection, they are working with representations less suited to fine-grained distinctions.
-
-Training proceeds in four sequential phases to address this:
-
-\begin{enumerate}
-  \item \textbf{Phase 1: Head initialisation} (10 epochs, lr $= 1\times10^{-3}$): The backbone is frozen with its ImageNet weights. All three heads are trained simultaneously. This establishes reasonable head weights before any backbone adaptation.
-
-  \item \textbf{Phase 2: Backbone tuning for Stage 1} (15 epochs, lr $= 1\times10^{-4}$): The backbone is unfrozen. Only the Stage 1 head receives gradient updates; Stages 2 and 3 are frozen. The backbone adapts specifically for peloid detection.
-
-  \item \textbf{Phase 3: Minority-class head optimisation} (15 epochs, lr $= 1\times10^{-4}$): Stage 1 is frozen. Stages 2 and 3 are trained on oversampled batches, and the backbone continues to be updated by their losses. With the backbone already tuned for the first split, the later heads train on more relevant features.
-
-  \item \textbf{Phase 4: Full fine-tuning} (10 epochs, lr $= 1\times10^{-5}$): All parameters are unfrozen and trained jointly at a low learning rate, allowing the network to settle without disrupting Phase 3 gains.
-\end{enumerate}
-
-The best checkpoint across all 50 epochs is selected based on validation Balanced Accuracy. Figure~\ref{fig:training_curve} shows how validation Balanced Accuracy evolves across the four phases.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{figs/fig3_training_curve.pdf}
-\caption{Validation Balanced Accuracy across all 50 training epochs, with vertical dashed lines separating the four training phases. The best checkpoint is selected at the peak Balanced Accuracy within Phase 3, at which point minority-class head optimisation on an already-adapted backbone produces the best overall class balance.}
-\label{fig:training_curve}
-\end{figure*}
+\textit{Four-phase curriculum.} Training was divided into four phases: (1) 10 epochs with the backbone frozen and all heads trained (learning rate $10^{-3}$); (2) 15 epochs training the backbone and the Stage~1 head ($10^{-4}$); (3) 15 epochs training the backbone and the Stage~2 and Stage~3 heads ($10^{-4}$); (4) 10 epochs training all parameters ($10^{-5}$). We compared the full schedule with joint training and with four schedules that each leave out one phase.
 
 \subsubsection{Inference-Time Augmentation}
 \label{sec:tta}
@@ -217,11 +188,17 @@ where $z(\cdot\,;\theta)$ is the logit produced by a head and $\sigma$ is the si
 
 Orientation averaging is reasonable here because grain images do not have a canonical upright direction.
 
+\subsubsection{Baselines}
+Flat ResNet-18 models with a single four-class output were trained with the same backbone, augmentations and optimiser, using (a) cross-entropy, (b) class-weighted cross-entropy with the weights $w_c$ above, (c) focal loss, (d) cross-entropy with the batch-level oversampling described above, and (e) focal loss with oversampling. SMOTE \cite{chawla2002smote} creates synthetic examples by interpolating between neighbouring examples, which is not meaningful for raw image pixels. It was therefore applied to the 512-dimensional features of the trained flat model, followed by a logistic-regression classifier.
+
+\subsubsection{Grad-CAM}
+To see which parts of a grain the model uses, Grad-CAM \cite{selvaraju2017gradcam} maps were computed at the third residual block of the backbone ($6\times6$ grid, upsampled to $96\times96$) for the logit of the head that made the deciding call for each grain.
+
 \subsubsection{Implementation Details}
 
-All models were implemented in PyTorch \cite{paszke2019pytorch}. Training was performed on a Google Colab environment using an NVIDIA GPU. The AdamW optimiser \cite{loshchilov2019adamw} was used with a weight decay of $1\times10^{-4}$. Each classification head comprises two linear layers (512$\to$128 and 128$\to$1) with biases, totalling 65,793 parameters per head. The full model contains approximately 11.4 million parameters, including the 11.2 million-parameter shared ResNet-18 backbone.
+All models were implemented in PyTorch \cite{paszke2019pytorch}. Training was performed on an Apple M4 computer using the PyTorch MPS backend. Training on this backend is not exactly repeatable: two runs with the same settings can differ by about two points of balanced accuracy, which is one reason why results are reported as means over splits. The AdamW optimiser \cite{loshchilov2019adamw} was used with a learning rate of $1\times10^{-4}$ and a weight decay of $1\times10^{-4}$; the learning rate was halved when the validation balanced accuracy had not improved for five epochs. Models were trained for 50 epochs. Each classification head comprises two linear layers (512$\to$128 and 128$\to$1) with biases, totalling 65,793 parameters per head. The full model contains approximately 11.4 million parameters, including the 11.2 million-parameter shared ResNet-18 backbone.
 
-Training used a batch size of 32. For each mini-batch, Stage 1 loss was computed on all grains, Stage 2 loss only on non-peloid grains, and Stage 3 loss only on ooid-like grains; the active stage losses were summed with equal weight. Final class assignment used hard hierarchical routing with fixed thresholds of 0.5 at all three heads. Thus, grains with $p^{(1)}>0.5$ were classified as peloid; among the remaining grains, those with $p^{(2)}<0.5$ were classified as intraclast; and among ooid-like grains, $p^{(3)}>0.5$ gave ooid while $p^{(3)}\leq0.5$ gave broken ooid. Training augmentations comprised random 90° rotations, horizontal and vertical flips, and modest brightness/contrast perturbations, followed by ImageNet normalisation.
+Training used a batch size of 32. Final class assignment used hard hierarchical routing with fixed thresholds of 0.5 at all three heads. Thus, grains with $p^{(1)}>0.5$ were classified as peloid; among the remaining grains, those with $p^{(2)}<0.5$ were classified as intraclast; and among ooid-like grains, $p^{(3)}>0.5$ gave ooid while $p^{(3)}\leq0.5$ gave broken ooid. Training augmentations comprised random 90° rotations and horizontal and vertical flips, followed, with probability 0.4, by either a brightness and contrast change (up to $\pm$15\%) or a hue, saturation and value shift (up to 8, 15 and 15 units), and ImageNet normalisation. Thresholds tuned on the validation set were tested as an alternative to the fixed value of 0.5 (Section~\ref{sec:res_thresholds}).
 
 \subsubsection{Evaluation Metrics}
 
@@ -230,5 +207,5 @@ Overall accuracy is misleading at this level of class imbalance: a model predict
 \text{Balanced Accuracy} = \frac{1}{4}\sum_{c=1}^{4} \frac{TP_c}{TP_c + FN_c}
 \end{equation}
 
-This gives equal weight to correctly identifying a broken ooid (6 test samples) and a peloid (460 test samples), which matches the scientific objective. Overall Accuracy is also reported for completeness. For class-level estimates based on very small sample counts, particularly the 6 broken ooid test instances, the 95\% Wilson confidence interval is wide: a recall of 5/6 spans [44\%--97\%]. Comparisons between models on this class alone are not statistically reliable.
+This gives equal weight to each class regardless of its size, which matches the aim of recognising the rare grain types. Overall accuracy and macro-F1, the mean of the per-class F1 scores, are also reported; unlike balanced accuracy, macro-F1 also penalises false positives of the rare classes. Results are given as mean $\pm$ standard deviation over the ten splits. Two models are compared with the paired Wilcoxon signed-rank test on their ten per-split values. For counts on a single test set, such as its six broken ooids, the 95\% Wilson confidence interval is given.
 

@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Centroid patches (fixed 96$\times$96 pixel window around the grain centre) and whole-grain patches (square around the whole grain, resized to 96$\times$96 pixels), both with the class-weighted loss. Mean $\pm$ standard deviation over the ten development splits. P$\to$I: peloids predicted as intraclasts per test set. $p$: paired Wilcoxon test of BA against the same model with centroid patches.}
+\label{tab:patches}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Model} & \textbf{Patches} & \textbf{BA} & \textbf{Macro-F1} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} & \textbf{P$\to$I} & $\boldsymbol{p}$ \\
+\midrule
+Flat & Centroid & 80.5 $\pm$ 4.7 & 66.8 $\pm$ 8.3 & 89.3 $\pm$ 5.1 & 82.9 $\pm$ 7.9 & 70.0 $\pm$ 15.3 & 80.0 $\pm$ 7.0 & 30.3 & -- \\
+Flat & Whole grain & 83.9 $\pm$ 3.7 & 68.0 $\pm$ 4.3 & 88.1 $\pm$ 2.8 & 91.9 $\pm$ 3.4 & 75.0 $\pm$ 14.2 & 80.5 $\pm$ 8.5 & 36.1 & 0.027 \\
+Hierarchical & Centroid & 80.7 $\pm$ 5.1 & 68.9 $\pm$ 5.7 & 90.6 $\pm$ 3.3 & 86.9 $\pm$ 6.0 & 68.3 $\pm$ 18.3 & 77.1 $\pm$ 9.7 & 27.5 & -- \\
+Hierarchical & Whole grain & 83.7 $\pm$ 4.0 & 70.4 $\pm$ 5.6 & 90.5 $\pm$ 4.6 & 93.3 $\pm$ 3.5 & 73.3 $\pm$ 14.1 & 77.6 $\pm$ 9.5 & 27.0 & 0.037 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

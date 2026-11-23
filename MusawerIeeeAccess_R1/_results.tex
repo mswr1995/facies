@@ -1,72 +1,208 @@
 
 \section{Results}
 \label{sec:res}
-\subsection{Performance of the Full Model}
-On the 529-grain held-out test set, the full model (hierarchical ResNet-18 with four-phase staged training, 15$\times$ oversampling, and inference-time augmentation) achieves 83.5\% balanced accuracy and 92.1\% overall accuracy. Per-class recall is 93.7\% for peloids (431/460), 85.7\% for ooids (36/42), 83.3\% for broken ooids (5/6), and 71.4\% for intraclasts (15/21). Per-class precision, calculated from Table~\ref{tab:confusion}, is 98.6\% for peloids, 73.5\% for ooids, 55.6\% for broken ooids, and 44.1\% for intraclasts. A flat ResNet-18 baseline reaches a higher balanced accuracy on this split; this comparison is reported in Section~\ref{sec:results_baselines}.
 
-Table~\ref{tab:confusion} shows the confusion matrix for the full model. Figure~\ref{fig:pr_curves} shows per-class Precision-Recall curves evaluated on the test set using continuous probability scores. Consistent with the class-level recall values, the dominant source of confusion involves peloid and intraclast predictions, whereas broken ooids are identified correctly in five of the six test instances.
+\subsection{Performance of the Final Model}
+\label{sec:res_final}
+Table~\ref{tab:final} reports the final model (whole-grain patches, class-weighted loss, joint training and inference-time augmentation) on ten splits that were not used during model development. It reaches 80.3 $\pm$ 5.7\% balanced accuracy and 88.9 $\pm$ 3.8\% overall accuracy. Per-class recall is 89.4 $\pm$ 4.4\% for peloids, 92.4 $\pm$ 5.9\% for ooids, 79.5 $\pm$ 7.1\% for intraclasts and 60.0 $\pm$ 27.4\% for broken ooids. The same network trained with focal loss, 15$\times$ oversampling and the four-phase curriculum on centroid patches reached 75.0 $\pm$ 6.3\%, and the final model was better on all ten splits ($p = 0.002$). A flat model trained in the same way as the final model reached 79.8 $\pm$ 5.6\% ($p = 0.62$).
 
-\begin{table}
+Macro-F1 was similar for the final model and the curriculum-trained network (66.8\% and 65.8\%) and highest for the flat model trained with plain cross-entropy (73.2\%). This flat model rarely predicts the rare classes: it misses about half of the intraclasts (recall 48.1\%), but it also produces few false alarms. Table~\ref{tab:confusion} gives the confusion matrix of the final model summed over the ten splits. The most frequent error is peloids predicted as intraclasts (32 per split on average), so only 33\% of the intraclast predictions are correct. Figure~\ref{fig:pr_curves} shows the precision--recall curves. The average precision over the ten splits is 1.00 for peloids, 0.93 $\pm$ 0.03 for ooids, 0.66 $\pm$ 0.08 for intraclasts and 0.64 $\pm$ 0.21 for broken ooids.
+
+\begin{table*}[t]
 \centering
-\caption{Confusion matrix for the full model: hierarchical ResNet-18 with four-phase staged training, 15$\times$ oversampling, and inference-time augmentation. Rows are true classes; columns are predicted classes.}
+\caption{Test results on ten splits that were not used during model development (mean $\pm$ standard deviation over the splits; inference-time augmentation for all models). BA: balanced accuracy; OA: overall accuracy; per-class values are recall. $p$: paired Wilcoxon signed-rank test of BA against the final model.}
+\label{tab:final}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllccccccccc}
+\toprule
+\textbf{Model} & \textbf{Patches} & \textbf{Loss and training} & \textbf{BA} & \textbf{OA} & \textbf{Macro-F1} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} & $\boldsymbol{p}$ \\
+\midrule
+Hierarchical (final model) & Whole grain & Class-weighted BCE & 80.3 $\pm$ 5.7 & 88.9 $\pm$ 3.8 & 66.8 $\pm$ 4.6 & 89.4 $\pm$ 4.4 & 92.4 $\pm$ 5.9 & 60.0 $\pm$ 27.4 & 79.5 $\pm$ 7.1 & -- \\
+Flat & Whole grain & Class-weighted CE & 79.8 $\pm$ 5.6 & 89.5 $\pm$ 5.3 & 68.8 $\pm$ 7.3 & 90.5 $\pm$ 6.4 & 89.0 $\pm$ 5.2 & 63.3 $\pm$ 23.3 & 76.2 $\pm$ 9.0 & 0.62 \\
+Hierarchical & Centroid & Focal + 15$\times$ oversampling + curriculum & 75.0 $\pm$ 6.3 & 88.5 $\pm$ 5.2 & 65.8 $\pm$ 7.0 & 90.2 $\pm$ 6.1 & 82.4 $\pm$ 7.5 & 53.3 $\pm$ 23.3 & 74.3 $\pm$ 15.4 & 0.002 \\
+Flat & Centroid & Cross-entropy & 71.0 $\pm$ 6.0 & 94.4 $\pm$ 0.9 & 73.2 $\pm$ 4.6 & 98.0 $\pm$ 1.1 & 84.5 $\pm$ 5.3 & 53.3 $\pm$ 24.6 & 48.1 $\pm$ 15.5 & 0.002 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Confusion matrix of the final model, summed over the ten test sets of Table~\ref{tab:final}. Rows are true classes; columns are predicted classes. The last row gives the precision of each predicted class.}
 \label{tab:confusion}
-\begin{tabular}%{\tblwidth}
-{@{}lcccc@{}}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Actual $\backslash$ Predicted} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} \\
 \midrule
-\textbf{Peloid}       & 431 & 11 & 0 & 18 \\
-\textbf{Ooid}         &   3 & 36 & 3 &  0 \\
-\textbf{Broken ooid}  &   0 &  0 & 5 &  1 \\
-\textbf{Intraclast}   &   3 &  2 & 1 & 15 \\
+\textbf{Peloid} & 4{,}113 & 124 & 39 & 324 \\
+\textbf{Ooid} & 8 & 388 & 16 & 8 \\
+\textbf{Broken ooid} & 0 & 20 & 36 & 4 \\
+\textbf{Intraclast} & 19 & 18 & 6 & 167 \\
+\midrule
+\textit{Precision (\%)} & 99.3 & 70.5 & 37.1 & 33.2 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figs/fig4_pr_curves.pdf}
-\caption{Per-class Precision-Recall curves for the full model on the 529-grain test set. Each subplot shows the curve for one class against the random-classifier baseline (dashed line, equal to class prevalence in the test set). AP denotes Average Precision (area under the curve). The narrow curves for broken ooid and intraclast reflect the small number of positive test instances for those classes.}
+\includegraphics[width=0.92\textwidth]{figs/fig4_pr_final.pdf}
+\caption{Per-class precision--recall curves of the final model, with the test sets of the ten final splits pooled. The dashed line is the class prevalence. AP: average precision, mean $\pm$ standard deviation over the ten splits.}
 \label{fig:pr_curves}
 \end{figure*}
 
-\subsection{Ablation Experiments}
-\label{sec:results_ablation}
-
-To identify the contribution of each design choice, the proposed framework was evaluated through a sequential ablation study in which components were added one at a time. Table~\ref{tab:ablation} summarises the effect of progressively adding each component to the hierarchical base architecture.
+\subsection{Whole-Grain and Centroid Patches}
+\label{sec:res_patches}
+Table~\ref{tab:patches} compares the two cropping methods on the ten development splits, with flat and hierarchical models trained with the class-weighted loss. Cropping around the whole grain raised balanced accuracy from 80.5 to 83.9\% for the flat model ($p = 0.027$) and from 80.7 to 83.7\% for the hierarchical model ($p = 0.037$). Most of the gain came from ooids, whose recall rose from 83--87\% to 92--93\%. The gain on the validation sets was smaller (0.1 to 3.0 points), so the test-set gain may be somewhat optimistic. The number of peloids predicted as intraclasts did not decrease.
 
 \begin{table*}[t]
 \centering
-\caption{Per-class recall on the 529-grain held-out test set as pipeline components are added sequentially. Balanced Accuracy (BA) is the arithmetic mean of the four per-class recall values. Overall Accuracy (OA) is included for reference. Bold entries indicate the best result among hierarchical configurations in each column. $^\dag$The flat baseline's 100\% broken ooid recall rests on 6 out of 6 test instances; the 95\% Wilson confidence interval is [61\%--100\%].}
-\label{tab:ablation}
+\caption{Centroid patches (fixed 96$\times$96 pixel window around the grain centre) and whole-grain patches (square around the whole grain, resized to 96$\times$96 pixels), both with the class-weighted loss. Mean $\pm$ standard deviation over the ten development splits. P$\to$I: peloids predicted as intraclasts per test set. $p$: paired Wilcoxon test of BA against the same model with centroid patches.}
+\label{tab:patches}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
+\begin{tabular}{llcccccccc}
 \toprule
-\textbf{Model} & \textbf{Peloid (N=460)} & \textbf{Ooid (N=42)} & \textbf{Broken ooid (N=6)} & \textbf{Intraclast (N=21)} & \textbf{BA} & \textbf{OA} \\
+\textbf{Model} & \textbf{Patches} & \textbf{BA} & \textbf{Macro-F1} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} & \textbf{P$\to$I} & $\boldsymbol{p}$ \\
 \midrule
-Flat ResNet-18, cross-entropy (baseline)$^\dag$ & 449 (97.6\%) & 37 (88.1\%) & 6 (100\%)  & 13 (61.9\%)  & 86.9\%       & 95.5\% \\
-Hierarchical ResNet-18, no oversampling         & 442 (96.1\%) & 33 (78.6\%) & 1 (16.7\%) & 13 (61.9\%)  & 63.3\%       & 92.4\% \\
-+ 15$\times$ oversampling                        & \textbf{454 (98.7\%)} & 35 (83.3\%) & 4 (66.7\%) & 13 (61.9\%) & 77.7\%       & 95.7\% \\
-+ 15$\times$ oversampling + TTA                  & \textbf{454 (98.7\%)} & \textbf{37 (88.1\%)} & 4 (66.7\%) & 14 (66.7\%) & 80.0\%       & \textbf{96.2\%} \\
-+ Staged training + oversampling + TTA \textbf{(full model)} & 431 (93.7\%) & 36 (85.7\%) & \textbf{5 (83.3\%)} & \textbf{15 (71.4\%)} & \textbf{83.5\%}  & 92.1\% \\
+Flat & Centroid & 80.5 $\pm$ 4.7 & 66.8 $\pm$ 8.3 & 89.3 $\pm$ 5.1 & 82.9 $\pm$ 7.9 & 70.0 $\pm$ 15.3 & 80.0 $\pm$ 7.0 & 30.3 & -- \\
+Flat & Whole grain & 83.9 $\pm$ 3.7 & 68.0 $\pm$ 4.3 & 88.1 $\pm$ 2.8 & 91.9 $\pm$ 3.4 & 75.0 $\pm$ 14.2 & 80.5 $\pm$ 8.5 & 36.1 & 0.027 \\
+Hierarchical & Centroid & 80.7 $\pm$ 5.1 & 68.9 $\pm$ 5.7 & 90.6 $\pm$ 3.3 & 86.9 $\pm$ 6.0 & 68.3 $\pm$ 18.3 & 77.1 $\pm$ 9.7 & 27.5 & -- \\
+Hierarchical & Whole grain & 83.7 $\pm$ 4.0 & 70.4 $\pm$ 5.6 & 90.5 $\pm$ 4.6 & 93.3 $\pm$ 3.5 & 73.3 $\pm$ 14.1 & 77.6 $\pm$ 9.5 & 27.0 & 0.037 \\
 \bottomrule
 \end{tabular}%
 }
 \end{table*}
 
-The hierarchical network without oversampling recovers only 16.7\% of broken ooid instances (one grain out of six), despite having the same branching structure, stage-wise Focal Loss, and pre-trained backbone as the full model. Adding 15$\times$ targeted oversampling raises broken ooid recall to 66.7\% in a single step and lifts balanced accuracy from 63.3\% to 77.7\%.
-
-
-Adding inference-time augmentation on top of oversampling improves ooid recall from 83.3\% to 88.1\% and intraclast recall from 61.9\% to 66.7\%, raising balanced accuracy to 80.0\%. While the gains from inference-time augmentation are modest, further improvements are obtained once the staged training curriculum is introduced. The full model, which adds the four-phase staged training curriculum, achieves 83.5\% balanced accuracy. Peloid recall drops from 98.7\% to 93.7\% relative to the oversampling-only configuration, while broken ooid recall rises from 66.7\% to 83.3\% and intraclast recall from 66.7\% to 71.4\%.
-
 \subsection{Comparison with Baselines}
-\label{sec:results_baselines}
-To assess the effectiveness of the proposed hierarchical framework, its performance was compared with two baseline approaches representing conventional machine-learning and standard deep-learning pipelines. 
+\label{sec:res_baselines}
+Table~\ref{tab:baselines} compares flat models trained with common remedies for class imbalance with the hierarchical model, all with centroid patches on the ten development splits. The hierarchical model trained with focal loss, oversampling and the curriculum reached 76.2 $\pm$ 4.8\%. A flat model with class-weighted cross-entropy reached 80.5 $\pm$ 4.7\% and was better ($p = 0.037$), while focal loss alone gave the lowest result (71.1 $\pm$ 8.8\%). When the hierarchical model was trained with the same class-weighted loss, it reached 80.7 $\pm$ 5.1\%, the same as the flat model. The difference between the models therefore comes from the training method and not from the hierarchy. The SAM and XGBoost pilot study described in the Introduction reached 80.9\% balanced accuracy on a different, image-level split and is not directly comparable.
 
-The first baseline is the SAM-based pilot introduced in the Introduction. It combines the Segment Anything Model~\cite{kirillov2023sam} for zero-shot grain segmentation with an XGBoost classifier~\cite{chen2016xgboost} trained on 65 hand-crafted geometric, textural, and colorimetric features extracted from the resulting masks. Evaluated on a separate image-level hold-out split, it achieves 80.9\% balanced accuracy, with ooid precision 48.7\% and intraclast precision 24.7\%. Because this evaluation used a different data split from the annotation-level split used for all deep learning experiments, per-class recall figures are not directly comparable and are omitted from Table~\ref{tab:ablation}; the 80.9\% figure is reported here for context only.
+\begin{table*}[t]
+\centering
+\caption{Flat baselines and the hierarchical model with centroid patches. Mean $\pm$ standard deviation over the ten development splits. $p$: paired Wilcoxon test of BA against the hierarchical model trained with focal loss, oversampling and the curriculum.}
+\label{tab:baselines}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Model} & \textbf{Loss and training} & \textbf{BA} & \textbf{Macro-F1} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} & $\boldsymbol{p}$ \\
+\midrule
+Flat & Cross-entropy & 73.8 $\pm$ 9.4 & 74.7 $\pm$ 8.3 & 98.0 $\pm$ 1.0 & 83.1 $\pm$ 7.2 & 58.3 $\pm$ 26.4 & 55.7 $\pm$ 12.9 & 0.19 \\
+Flat & Class-weighted cross-entropy & 80.5 $\pm$ 4.7 & 66.8 $\pm$ 8.3 & 89.3 $\pm$ 5.1 & 82.9 $\pm$ 7.9 & 70.0 $\pm$ 15.3 & 80.0 $\pm$ 7.0 & 0.037 \\
+Flat & Focal loss & 71.1 $\pm$ 8.8 & 72.7 $\pm$ 7.3 & 98.1 $\pm$ 0.8 & 82.1 $\pm$ 8.9 & 55.0 $\pm$ 27.3 & 49.0 $\pm$ 14.4 & 0.027 \\
+Flat & Cross-entropy + oversampling & 77.4 $\pm$ 6.2 & 71.2 $\pm$ 6.9 & 94.4 $\pm$ 2.9 & 80.0 $\pm$ 10.5 & 61.7 $\pm$ 13.7 & 73.3 $\pm$ 20.0 & 0.70 \\
+Flat & Focal loss + oversampling & 75.4 $\pm$ 7.1 & 66.7 $\pm$ 7.1 & 91.9 $\pm$ 3.8 & 77.9 $\pm$ 11.7 & 61.7 $\pm$ 23.6 & 70.0 $\pm$ 11.2 & 0.70 \\
+Flat & SMOTE on features + logistic regression & 72.8 $\pm$ 7.2 & 74.7 $\pm$ 6.0 & 97.9 $\pm$ 0.8 & 85.7 $\pm$ 5.3 & 58.3 $\pm$ 18.0 & 49.0 $\pm$ 16.7 & 0.11 \\
+Hierarchical & Focal + 15$\times$ oversampling + curriculum & 76.2 $\pm$ 4.8 & 67.5 $\pm$ 5.1 & 92.1 $\pm$ 2.9 & 80.5 $\pm$ 10.5 & 60.0 $\pm$ 17.9 & 72.4 $\pm$ 10.5 & -- \\
+Hierarchical & Class-weighted BCE & 80.7 $\pm$ 5.1 & 68.9 $\pm$ 5.7 & 90.6 $\pm$ 3.3 & 86.9 $\pm$ 6.0 & 68.3 $\pm$ 18.3 & 77.1 $\pm$ 9.7 & 0.049 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
 
-While the SAM+XGBoost pipeline provides historical context for the development of the proposed framework, a more direct comparison is obtained using a conventional flat ResNet-18 trained on the same annotation-level split as the hierarchical model. Table~\ref{tab:ablation} summarises the performance of the flat baseline together with the successive hierarchical configurations evaluated in the ablation study.
+\subsection{Oversampling Factor}
+\label{sec:res_oversampling}
+Table~\ref{tab:oversampling} shows the hierarchical model with each broken ooid repeated $K$ times. With a fixed epoch length of 27 batches, balanced accuracy ranged from 74.6\% ($K=15$) to 77.8\% ($K=30$) without a trend. The difference between $K=30$ and $K=15$ ($p = 0.049$) is not significant once the five comparisons are taken into account. With the natural epoch length the range was 73.9--79.2\%, again without a trend. Broken-ooid recall varied between 53\% and 68\% with standard deviations of 15 to 29 points. The gap between training and validation balanced accuracy was between 8 and 11 points for all factors, so higher factors did not increase overfitting.
 
-The second baseline is a flat ResNet-18 with a four-class softmax output trained with standard cross-entropy loss, without hierarchical structure, oversampling, or Focal Loss. On the test set it achieves 86.9\% balanced accuracy and 95.5\% overall accuracy, with per-class recall of 97.6\% for peloids, 88.1\% for ooids, 100\% (6/6) for broken ooids, and 61.9\% for intraclasts. The 100\% broken ooid recall should be interpreted cautiously because it is based on only six test instances, and the 95\% Wilson confidence interval for 6/6 spans [61\%--100\%]. This result does not by itself show that the flat model has learned a stable broken-ooid representation. The flat model's intraclast recall of 61.9\% is lower than that achieved by the full hierarchical model (71.4\%). To test whether this ranking holds beyond a single split, both models were retrained and evaluated on 10 repeated stratified splits. Across these splits the flat baseline reached 72.83\% $\pm$ 7.96\% balanced accuracy and the hierarchical model with inference-time augmentation 75.51\% $\pm$ 6.00\%. The flat model's broken-ooid recall ranged from 16.7\% to 100\%, so its 6/6 result on the original split reflects a favourable draw rather than a stable property.
+\begin{table}[t]
+\centering
+\caption{Hierarchical model (focal loss, curriculum, centroid patches) with each broken ooid repeated $K$ times. Mean $\pm$ standard deviation over the ten development splits. The natural epoch length grows with $K$; the fixed length is 27 batches for every $K$. Gap: training minus validation BA. $p$: paired Wilcoxon test of BA (fixed length) against $K=15$.}
+\label{tab:oversampling}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{cccccccc}
+\toprule
+$\boldsymbol{K}$ & \textbf{Batches} & \textbf{BA, natural} & \textbf{BA, fixed} & \textbf{Broken ooid} & \textbf{Gap} & $\boldsymbol{p}$ \\
+\midrule
+1 & 12 & 73.9 $\pm$ 6.1 & 76.1 $\pm$ 6.6 & 53.3 $\pm$ 15.3 & 11.3 & 0.56 \\
+5 & 17 & 79.2 $\pm$ 6.9 & 75.7 $\pm$ 5.1 & 55.0 $\pm$ 15.8 & 8.9 & 0.70 \\
+10 & 22 & 78.1 $\pm$ 4.8 & 76.5 $\pm$ 8.3 & 56.7 $\pm$ 28.5 & 10.4 & 0.49 \\
+15 & 27 & 74.6 $\pm$ 5.0 & 74.6 $\pm$ 5.0 & 53.3 $\pm$ 17.2 & 8.9 & -- \\
+20 & 33 & 75.4 $\pm$ 6.4 & 76.5 $\pm$ 4.8 & 68.3 $\pm$ 24.2 & 7.8 & 0.77 \\
+30 & 43 & 75.5 $\pm$ 7.4 & 77.8 $\pm$ 4.6 & 63.3 $\pm$ 17.2 & 8.4 & 0.049 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
-%%=============================================================
+\subsection{Training Schedule}
+\label{sec:res_curriculum}
+Table~\ref{tab:curriculum} compares the four-phase curriculum with joint training and with schedules that leave out one phase. Joint training reached 78.2 $\pm$ 6.1\%, against 74.6 $\pm$ 5.0\% for the full curriculum, and was better on 8 of the 10 splits, although the difference was not significant ($p = 0.064$). Leaving out a single phase did not lower balanced accuracy consistently. With the full schedule, the checkpoint with the best validation balanced accuracy came from Phase~4 on five splits, from Phase~3 on three splits and from Phases~1 and~2 on one split each.
+
+\begin{table*}[t]
+\centering
+\caption{Training schedules for the hierarchical model (focal loss, 15$\times$ oversampling, centroid patches). Mean $\pm$ standard deviation over the ten development splits. Better on: number of splits on which the schedule reached a higher BA than the four-phase schedule; $p$: paired Wilcoxon test against the four-phase schedule. Best checkpoint: phase in which the checkpoint with the highest validation BA was found, with the number of splits in brackets.}
+\label{tab:curriculum}
+\begin{tabular}{lccccl}
+\toprule
+\textbf{Schedule} & \textbf{BA} & \textbf{Broken ooid} & \textbf{Better on} & $\boldsymbol{p}$ & \textbf{Best checkpoint} \\
+\midrule
+Four phases (1--4) & 74.6 $\pm$ 5.0 & 53.3 $\pm$ 17.2 & -- & -- & 1 (1), 2 (1), 3 (3), 4 (5) \\
+Joint training, no phases & 78.2 $\pm$ 6.1 & 60.0 $\pm$ 21.1 & 8/10 & 0.064 & -- \\
+Without phase 1 & 79.3 $\pm$ 6.6 & 70.0 $\pm$ 13.1 & 7/10 & 0.064 & 3 (8), 4 (2) \\
+Without phase 2 & 75.3 $\pm$ 7.9 & 53.3 $\pm$ 24.6 & 7/10 & 0.70 & 1 (2), 3 (3), 4 (5) \\
+Without phase 3 & 74.3 $\pm$ 7.9 & 51.7 $\pm$ 24.2 & 5/10 & 0.77 & 1 (3), 2 (4), 4 (3) \\
+Without phase 4 & 77.7 $\pm$ 5.8 & 65.0 $\pm$ 20.0 & 7/10 & 0.16 & 2 (4), 3 (6) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Decision Thresholds}
+\label{sec:res_thresholds}
+For each development split, the thresholds of the three heads were searched on the validation set (0.05 to 0.95 in steps of 0.05) and applied once to the test set (Table~\ref{tab:thresholds}). Tuning raised balanced accuracy from 76.2 to 79.0\% on average and was better on 7 of the 10 splits ($p = 0.049$). The selected thresholds varied widely between splits (0.45--0.85 for Stage~1, 0.30--0.80 for Stage~2 and 0.45--0.95 for Stage~3), because each validation set contains only about 20 intraclasts and 6 broken ooids. On the seed-42 split, tuning lowered test balanced accuracy from 83.5 to 75.5\%. We therefore keep the fixed threshold of 0.5.
+
+\begin{table}[t]
+\centering
+\caption{Thresholds of the three heads selected on the validation set of each development split, and test BA with the fixed threshold of 0.5 and with the selected thresholds (hierarchical model with focal loss, oversampling and the curriculum). $t_1$, $t_2$, $t_3$: thresholds of Stages 1, 2 and 3.}
+\label{tab:thresholds}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Split} & $\boldsymbol{t_1}$ & $\boldsymbol{t_2}$ & $\boldsymbol{t_3}$ & \textbf{BA, 0.5} & \textbf{BA, tuned} \\
+\midrule
+1 & 0.65 & 0.50 & 0.70 & 83.7 & 84.5 \\
+2 & 0.50 & 0.80 & 0.90 & 75.3 & 73.5 \\
+3 & 0.45 & 0.45 & 0.75 & 72.0 & 80.8 \\
+4 & 0.60 & 0.50 & 0.50 & 77.3 & 79.3 \\
+5 & 0.55 & 0.65 & 0.95 & 75.3 & 81.5 \\
+6 & 0.65 & 0.30 & 0.95 & 68.2 & 75.6 \\
+7 & 0.70 & 0.50 & 0.50 & 80.6 & 80.1 \\
+8 & 0.55 & 0.45 & 0.60 & 80.0 & 79.5 \\
+9 & 0.85 & 0.50 & 0.45 & 71.1 & 75.2 \\
+10 & 0.65 & 0.65 & 0.50 & 78.9 & 79.5 \\
+\midrule
+\multicolumn{4}{l}{Mean $\pm$ SD} & 76.2 $\pm$ 4.8 & 79.0 $\pm$ 3.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Broken Ooids}
+\label{sec:res_broken}
+With six broken ooids per test set, one grain changes recall by 16.7 points. Over the ten final splits, broken-ooid recall of the final model was 60.0 $\pm$ 27.4\%, ranging from 16.7\% to 100\% between splits. The other models in Table~\ref{tab:final} reached 53--63\% on average, with standard deviations of 23 to 27 points. None of the models we tested recognises broken ooids reliably with the 29 examples available.
+
+\subsection{Error Analysis}
+\label{sec:res_errors}
+Table~\ref{tab:errors} groups the peloids predicted as intraclasts by the resolution of the micrograph they come from. In the five micrographs taken at 0.28 pixels per $\mu$m, 2.0\% of the peloids were predicted as intraclasts; in the six micrographs taken at 1.54 pixels per $\mu$m, 44.5\% were. These six micrographs contain no intraclasts at all. They provide 5\% of the test peloids but 34\% of the peloid-to-intraclast errors. Within each resolution group, the larger peloids were misclassified much more often than the smaller ones. In physical size, the misclassified peloids (median equivalent diameter 139~$\mu$m) are only slightly larger than the correctly classified ones (114~$\mu$m) and much smaller than the intraclasts (258~$\mu$m). The errors therefore follow the number of pixels a grain covers in the micrograph, which depends on both its size and the image resolution.
+
+\begin{table}[t]
+\centering
+\caption{Peloids predicted as intraclasts by the final model, grouped by the resolution of the source micrograph (ten final splits pooled). Intraclasts: number of intraclasts in the whole dataset from these micrographs. Peloids: test peloids per split. P$\to$I: percentage of peloids predicted as intraclasts, for all peloids and for the smaller and larger half of the peloids in each group (split at the median equivalent diameter). Share: percentage of all peloid-to-intraclast errors.}
+\label{tab:errors}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{px/$\mu$m} & \textbf{Images} & \textbf{Intraclasts} & \textbf{Peloids} & \textbf{P$\to$I} & \textbf{Smaller} & \textbf{Larger} & \textbf{Share} \\
+\midrule
+0.28 & 5 & 41 & 275 & 2.0 & 0.0 & 4.0 & 17 \\
+0.55--0.58 & 7 & 62 & 160 & 9.9 & 0.8 & 19.1 & 49 \\
+1.54 & 6 & 0 & 25 & 44.5 & 33.3 & 55.6 & 34 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Figure~\ref{fig:gradcam} shows Grad-CAM maps of the final model for correctly and incorrectly classified peloids and intraclasts from one of the final splits. The maps are coarse and do not show a consistent pattern. In several grains the strongest response lies on or just outside the grain outline. For the deciding head, 56--60\% of the map lies inside the grain on average, both for correct predictions and for peloids predicted as intraclasts, while the grain covers 42--49\% of the patch. The maps do not point to a specific internal feature that leads the model to call a peloid an intraclast.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/fig_gradcam_final.pdf}
+\caption{Grad-CAM maps of the final model (one of the final splits) for correctly classified peloids and intraclasts and for the two directions of the peloid--intraclast error. Each pair shows the patch and the map of the head that made the deciding call (S1: Stage~1; S2: Stage~2). White line: grain outline. In-grain: share of the map inside the outline.}
+\label{fig:gradcam}
+\end{figure*}
