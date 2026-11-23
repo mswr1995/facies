@@ -305,7 +305,7 @@ With six broken ooids per test set, one grain changes recall by 16.7 points. Ove
 Figure~\ref{fig:gradcam} shows Grad-CAM maps for correctly and incorrectly classified grains of each class. Peloids predicted as intraclasts are large: their median area is ⟨8,256⟩ pixels, compared with ⟨1,345⟩ pixels for correctly classified peloids and ⟨7,344⟩ pixels for intraclasts. Peloids smaller than ⟨4,000⟩ pixels were almost never misclassified, whereas ⟨61\%⟩ of peloids larger than ⟨8,000⟩ pixels were predicted as intraclasts.
 ```
 
-The numbers in ⟨…⟩ come from the submitted seed-42 model and will be recomputed for the final model.
+The numbers in ⟨…⟩ come from the submitted seed-42 model (centroid patches, where size was visible to the network) and will be recomputed for the final model. If the size pattern does not hold for the final model, paragraph 6.4 will be rewritten.
 
 Deleted from Results:
 - the old Table 3 (ablation 16.7 → 66.7 → 83.3) and its two paragraphs;
@@ -332,7 +332,7 @@ When both were trained with the class-weighted loss, the hierarchical and flat m
 
 **6.4 Lines 32–38 — peloid–intraclast confusion. Keep the first paragraph (line 34, with the counts updated) and the second paragraph (line 36). Replace the third paragraph (line 38) with:**
 ```latex
-Grain size explains a large part of these errors. The misclassified peloids are much larger than typical peloids and similar in size to intraclasts (Section~\ref{sec:res_errors}). Cropping around the whole grain did not reduce these errors, so they are not caused by cutting the grain outline. The model appears to rely strongly on size, which separates most peloids from intraclasts in this dataset but fails for large peloids. Micritisation may contribute as well; to test this, the misclassified grains were scored for the degree of micritisation [Arnaud, R1.9].
+Most of these errors involve large peloids, which are similar in size to intraclasts (Section~\ref{sec:res_errors}). Cropping around the whole grain did not reduce them, so they are not caused by cutting the grain outline. Because every patch is resized to the same size, the network does not see absolute grain size directly; large peloids are, however, shrunk more strongly, which changes how their internal texture appears, and they may also differ from small peloids in outline and internal fabric. Micritisation may contribute as well; to test this, the misclassified grains were scored for the degree of micritisation [Arnaud, R1.9].
 ```
 
 **6.5 Line 43 — Figure 6 caption.** Delete "In each case, advanced micritisation has obscured the textural features that would allow confident assignment to one class." The figure is regenerated for the final model.
