@@ -71,7 +71,7 @@ Page targets are rough, about 100–120 pages in total.
 
 2.8 TTA
 
-2.9 Grad-CAM and t-SNE
+2.9 Grad-CAM
 
 2.10 Evaluation:
 - confusion matrix, BA, OA, precision/recall, macro-F1, PR/AP
@@ -146,7 +146,7 @@ Based on IEEE `_background.tex` + `literature_r1.md`, expanded.
 
 5.4 Phase D: the final model on unseen splits (main table, confusion matrix, PR curves); broken-ooid uncertainty
 
-5.5 Error analysis: resolution, grain size, Grad-CAM, misclassified examples, t-SNE
+5.5 Error analysis: resolution, grain size, Grad-CAM, misclassified examples
 
 5.6 Discussion
 - 5.6.1 Which phase-B findings held and which did not: a table of hypothesis → verdict
@@ -172,6 +172,8 @@ Answers to RQ1–3, plus the six future steps:
 - **Ek-D** The 18 micrographs with annotation overlays
 
 ## 3. Rules for numbers
+
+- Aligned with the IEEE final (checked 2026-12-01). No t-SNE (not in IEEE). Use the name TTA, and mention the IEEE wording "inference-time augmentation" once.
 
 - **Scope = the article, not the review.** The thesis follows the content of the IEEE article. Material written only to answer reviewers (remote sensing, R1.x response wording) stays out.
 
