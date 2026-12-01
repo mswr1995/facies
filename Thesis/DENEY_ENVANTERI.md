@@ -42,13 +42,41 @@ The test set was looked at repeatedly, so every number here is exploratory.
 | B11 | **Combined: staged + 15× + stage-wise focal + TTA (UBMK model)** | `exp_combined.py` | — | 83,3 | 71,4 | — | **83,5** | UBMK paper, `checkpoints/exp_combined` | text. The model is the UBMK paper's; use the paper's ablation (16,7 → 66,7 → 83,3). |
 | B12 | 7 classes (incl. ostracod, bivalve, quartz), flat, ± TTA | `exp_all_classes_tta.py` | | | | | 69,6 / 69,6 | `results/all_classes_tta_results.json` (538 test grains) | ek |
 | B13 | 7 classes, hierarchical, ± TTA | `exp_all_classes_hierarchical_tta.py` | | | | | 68,5 / 64,9 | `results/all_classes_hierarchical_tta_results.json` | ek. **Not** comparable with 4-class macro-F1 (the UBMK error). |
+| B15 | `checkpoints/improved` | ? | | | | | 99,0 | origin unknown | **drop** (test leakage, see re-evaluation) |
 | B14 | 5-fold CV (`train.py`, `cv_splits/`) | `train.py` | ? | | | | ? | no results file | **not**. Early setup, abandoned. |
 
 \* BA computed from per-class recall (mean of the four recalls). Rows "flagged" come from count tables only; their checkpoint is lost.
 
-**Remaining tasks for phase B:**
-1. Re-evaluate the existing checkpoints with one script: `exp7_fresh`, `exp7_staged`, `exp8_fresh`, `exp_combined`, `flat_baseline`, `improved`. Use the seed-42 test set, ± TTA, and record per-class counts plus macro-F1. This gives the phase-B table one consistent source.
-2. `checkpoints/improved` — origin unknown; find out what it is.
+### B re-evaluation (2026-12-01)
+
+All surviving checkpoints were run through one script: `scripts/thesis_phase_b_eval.py`, output `results/thesis/phase_b_seed42.json`. Settings: CPU, seed-42 test set (529 grains), thresholds 0,5 / argmax, without and with 6-view TTA.
+
+The checkpoint names map to the rows above as follows:
+- `exp7_staged` → B8 (`exp7_staged_training.py`)
+- `exp7_fresh` → B8′
+- `exp8_fresh` → B9 (`exp8_heavy_oversample.py`)
+- `exp_combined` → B11
+
+| Checkpoint | TTA | BA | OA | Macro-F1 | Peloid | Ooid | Broken | Intraclast | Matches earlier source? |
+|---|---|---|---|---|---|---|---|---|---|
+| flat_baseline (B0) | no | 86,9 | 95,5 | 82,9 | 97,6 | 88,1 | 100 | 61,9 | yes (`flat_baseline_results.json`) |
+| flat_baseline | yes | 85,3 | 96,4 | 83,5 | 98,3 | 92,9 | 83,3 | 66,7 | — |
+| exp7_staged (B8) | no | 78,2 | 93,8 | 78,8 | 96,1 | 88,1 | 66,7 | 61,9 | **no:** `COMPARISON_TABLE` row gives 77,9 with other counts |
+| exp7_staged | yes | 84,6 | 96,2 | 85,2 | 97,8 | 100 | 83,3 | 57,1 | — |
+| exp7_fresh (B8′) | no | 63,3 | 92,4 | 62,4 | 96,1 | 78,6 | 16,7 | 61,9 | yes (`exp9_tta_results.json`) |
+| exp7_fresh | yes | 60,5 | 93,6 | 57,7 | 97,0 | 88,1 | 0 | 57,1 | yes |
+| exp8_fresh (B9) | no | 77,7 | 95,7 | 82,7 | 98,7 | 83,3 | 66,7 | 61,9 | **no:** `COMPARISON_TABLE` gives 86,4, so that came from a different, lost run |
+| exp8_fresh | yes | 80,0 | 96,2 | 84,1 | 98,7 | 88,1 | 66,7 | 66,7 | — |
+| exp_combined (B11, UBMK) | no | 79,3 | 90,7 | 69,0 | 93,5 | 73,8 | 83,3 | 66,7 | — |
+| exp_combined | yes | **83,5** | **92,1** | 74,1 | 93,7 | 85,7 | 83,3 | 71,4 | yes (UBMK / CLAUDE.md: 83,5 / 92,1 / macro-F1 74,1) |
+| improved | yes | 99,0 | 96,4 | 92,1 | 95,9 | 100 | 100 | 100 | **drop** (see below) |
+
+**Decision for Ch. 5.2:**
+- Where a checkpoint survives (B0, B8, B8′, B9, B11), use the re-evaluated numbers.
+- B3–B6 and B10 have no checkpoint. They stay flagged as "from count tables".
+- B8 and B9 show that the same recipe gives different numbers on different runs. Present that as part of the finding, not as noise to hide.
+
+**`checkpoints/improved` is dropped.** The checkpoint says epoch 3 with validation BA 81,2. But on the seed-42 splits it scores train 89,3, val 91,9 and test 99,0. A test score above the train score means it was trained on a split that contained these test grains. No script or commit explains where it came from (file dated 2026-04-18). It is never reported.
 
 ## Phase C — Confirmation over 10 repeated splits
 
