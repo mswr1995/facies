@@ -1,0 +1,76 @@
+%% =====================================================================
+%%  KOU Fen Bilimleri Enstitusu - Yuksek Lisans Tezi (LaTeX sablonu)
+%%  Derleyici: XeLaTeX  |  Kaynakca: biber
+%%  Overleaf: Menu > Compiler > XeLaTeX  (latexmkrc dosyasi da bunu ayarlar)
+%% =====================================================================
+\documentclass{kouftez}
+
+\addbibresource{kaynaklar.bib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage{pdfpages}
+% Enstitü formları (KAPAK Sayfası.pdf ve T_onay_say_5_Juri.pdf) Adobe Reader ile doldurulup
+% PDF olarak yazdırıldığında onkisim/enstitu_kapak.pdf ve onkisim/enstitu_onay.pdf adıyla
+% kaydedilirse aşağıdaki komutlar bu sayfaları kullanır; dosya yoksa sınıfın ürettiği sayfa basılır.
+\newcommand{\enstitusayfasi}[2]{\IfFileExists{#1}{\begingroup\pagenumbering{Alph}\includepdf[pages=1]{#1}\endgroup}{#2}}
+
+%% ---------------- Tez bilgileri ----------------
+\anabilimdali{BİLGİSAYAR MÜHENDİSLİĞİ\\ANABİLİM DALI}
+\tezturu{YÜKSEK LİSANS TEZİ}
+% TODO: Türkçe başlık sonra belirlenecek; şimdilik İngilizce çalışma başlığı
+\tezbasligi{HIERARCHICAL DEEP LEARNING FOR CARBONATE GRAIN CLASSIFICATION\\IN PETROGRAPHIC THIN SECTIONS UNDER SEVERE CLASS IMBALANCE}
+\tezbasligien{HIERARCHICAL DEEP LEARNING FOR CARBONATE GRAIN CLASSIFICATION\\IN PETROGRAPHIC THIN SECTIONS UNDER SEVERE CLASS IMBALANCE}
+\yazar{MUSAWER MURADI}
+\tezyili{2026}
+\savunmatarihi{GG.AA.2026}
+\onsoztarihi{Ay – 2026}
+\onsozimza{Musawer MURADI}
+\yazarimza{Musawer MURADI}
+\bibyazarsoyadi{Muradi}             % Kişisel Yayın ve Eserler'de kalın yazılacak soyadı (bib'deki gibi)
+\kisiselkaynaklar{muradi2026ubmk}       % kendi yayınlarınızın bib anahtarları (virgülle)
+
+% Jüri (Ek-1b, enstitünün 5 jürili onay formu): 5 üye
+% TODO: unvanlar ve jüri üyeleri kesinleşince güncellenecek
+\juri{[Unvan] Alev MUTLU}{Danışman, Kocaeli Üniv.}
+\juri{Dr. Arnaud GALLOIS}{İkinci Danışman, [Kurum]}
+\juri{Prof.Dr./Doç.Dr./Dr. Öğr. Üyesi Adı SOYADI}{Jüri Üyesi, ............ Üniv.}
+\juri{Prof.Dr./Doç.Dr./Dr. Öğr. Üyesi Adı SOYADI}{Jüri Üyesi, ............ Üniv.}
+\juri{Prof.Dr./Doç.Dr./Dr. Öğr. Üyesi Adı SOYADI}{Jüri Üyesi, ............ Üniv.}
+
+\begin{document}
+
+%% ---------------- Kapak ve onay (sayfa numarası yok) ----------------
+\enstitusayfasi{onkisim/enstitu_kapak.pdf}{\diskapak}
+\enstitusayfasi{onkisim/enstitu_onay.pdf}{\onaysayfasi}
+
+%% ---------------- Başlangıç kısmı (i, ii, iii, ...) ----------------
+\onkisim
+% Etik beyan: 1. argüman 0=işaretsiz, 1=destek yok, 2=destek var; 2-3: kurum ve proje no
+\etikbeyan{1}{}{}
+% Yayımlama hakları: 0=işaretsiz, 1=2 yıl erteleme, 2=6 ay erteleme, 3=gizlilik kararı yok
+\yayimlamahaklari{3}
+\input{onkisim/onsoz}
+\icindekiler
+\sekillerdizini
+\tablolardizini
+\input{onkisim/simgeler}
+\input{onkisim/ozet}
+\input{onkisim/abstract}
+
+%% ---------------- Metin kısmı (1, 2, 3, ...) ----------------
+\metinkismi
+\input{bolumler/giris}
+\input{bolumler/genel_bilgiler}
+\input{bolumler/literatur_taramasi}
+\input{bolumler/malzeme_yontem}
+\input{bolumler/bulgular_tartisma}
+\input{bolumler/sonuclar_oneriler}
+
+%% ---------------- Tamamlayıcı kısım ----------------
+\kaynaklar
+\ekler
+\input{ekler/ek_a}
+\kisiselyayinlar
+\input{sonkisim/ozgecmis}
+
+\end{document}

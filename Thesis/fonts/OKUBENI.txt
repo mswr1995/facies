@@ -1,0 +1,14 @@
+Bu klasore Times New Roman (ve istege bagli olarak Cambria Math) yazi tipi dosyalarini koyun.
+
+Gerekli dosyalar (Windows'ta C:\Windows\Fonts klasorunde bulunur):
+  times.ttf     (Times New Roman)
+  timesbd.ttf   (Times New Roman Kalin)
+  timesi.ttf    (Times New Roman Italik)
+  timesbi.ttf   (Times New Roman Kalin Italik)
+  cambria.ttc   (istege bagli: denklemler Cambria Math ile yazilir)
+
+Overleaf: Proje panelinde bu "fonts" klasorunu secip "Upload" ile yukleyin.
+
+Dosyalar yoksa sablon, Times New Roman ile ayni olculere sahip TeX Gyre Termes
+yazi tipini kullanir; sayfa duzeni degismez, ancak PDF'teki yazi tipi adi
+"Times New Roman" olmaz. Kilavuza tam uyum icin dosyalari yukleyin.
