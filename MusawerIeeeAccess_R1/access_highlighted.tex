@@ -1,0 +1,1010 @@
+\documentclass{ieeeaccess}
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL /private/tmp/claude-501/-Users-mswr-dev-facies/aec02e6d-cc57-4a40-a329-b3a53bf7f7ba/scratchpad/src/old/MusawerIeeeAccess_R1/access.tex   Thu Nov 19 14:36:11 2026
+%DIF ADD access.tex                                                                                                                               Mon Nov 23 12:13:57 2026
+%Adjusted 05/13/2026 at the byline author names
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{comment}
+\usepackage{subcaption}
+\usepackage{booktabs}
+
+
+
+\usepackage{bm}
+\makeatletter
+\AtBeginDocument{\DeclareMathVersion{bold}
+\SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
+\SetSymbolFont{NewLetters}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathrm}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathit}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathbf}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathtt}{bold}{OT1}{pcr}{b}{n}
+\SetSymbolFont{symbols}{bold}{OMS}{cmsy}{b}{n}
+\renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
+\makeatother
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+%Your document starts from here ___________________________________________________
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF CFONT PREAMBLE %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf} %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{{\protect\color{blue} \sf #1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{{\protect\color{red} \scriptsize #1}} %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+\providecommand{\DIFscaledelfig}{0.5}
+%DIF HIGHLIGHTGRAPHICS PREAMBLE %DIF PREAMBLE
+\RequirePackage{settobox} %DIF PREAMBLE
+\RequirePackage{letltxmacro} %DIF PREAMBLE
+\newsavebox{\DIFdelgraphicsbox} %DIF PREAMBLE
+\newlength{\DIFdelgraphicswidth} %DIF PREAMBLE
+\newlength{\DIFdelgraphicsheight} %DIF PREAMBLE
+% store original definition of \includegraphics %DIF PREAMBLE
+\LetLtxMacro{\DIFOincludegraphics}{\includegraphics} %DIF PREAMBLE
+\providecommand{\DIFaddincludegraphics}[2][]{{\color{blue}\fbox{\DIFOincludegraphics[#1]{#2}}}} %DIF PREAMBLE
+\providecommand{\DIFdelincludegraphics}[2][]{% %DIF PREAMBLE
+\sbox{\DIFdelgraphicsbox}{\DIFOincludegraphics[#1]{#2}}% %DIF PREAMBLE
+\settoboxwidth{\DIFdelgraphicswidth}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\settoboxtotalheight{\DIFdelgraphicsheight}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\scalebox{\DIFscaledelfig}{% %DIF PREAMBLE
+\parbox[b]{\DIFdelgraphicswidth}{\usebox{\DIFdelgraphicsbox}\\[-\baselineskip] \rule{\DIFdelgraphicswidth}{0em}}\llap{\resizebox{\DIFdelgraphicswidth}{\DIFdelgraphicsheight}{% %DIF PREAMBLE
+\setlength{\unitlength}{\DIFdelgraphicswidth}% %DIF PREAMBLE
+\begin{picture}(1,1)% %DIF PREAMBLE
+\thicklines\linethickness{2pt} %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\framebox(1,1){}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\line( 1,1){1}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,1){\line(1,-1){1}}}% %DIF PREAMBLE
+\end{picture}% %DIF PREAMBLE
+}\hspace*{3pt}}} %DIF PREAMBLE
+} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbegin}{\DIFaddbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddend}{\DIFaddend} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelend}{\DIFdelend} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2024.0429000}
+
+\title{Hierarchical Deep Learning for Carbonate Grain Classification in Petrographic Thin Sections Under Severe Class Imbalance}
+\author{\uppercase{Musawer Muradi}\authorrefmark{1}, %\IEEEmembership{Fellow, IEEE},
+\uppercase{Arnaud Gallois}\authorrefmark{2}, AND \uppercase{Alev Mutlu}
+\authorrefmark{3}
+%\IEEEmembership{Member, IEEE}
+}
+
+\address[1]{Department of Computer Engineering, Graduate School of Natural and Applied Sciences, Kocaeli University, Kocaeli, Turkiye (e-mail: 245112075@kocaeli.edu.tr)}
+\address[2]{Department of Geological Engineering, Kocaeli University, Kocaeli, Türkiye (arnaud.gallois@kocaeli.edu.tr)}
+\address[3]{Department of Computer Engineering, Kocaeli University, Kocaeli, Türkiye (e-mail: alev.mutlu@kocaeli.edu.tr)}
+\tfootnote{This work has been supported by Kocaeli University Scientific Research Projects Coordination Unit under grant number FBA-2026-5507}
+
+\markboth
+{M. Muradi \headeretal: Hierarchical Deep Learning for Carbonate Grain Classification}
+{M. Muradi \headeretal: Hierarchical Deep Learning for Carbonate Grain Classification}
+
+\corresp{Corresponding author: Alev Mutlu (e-mail: alev.mutlu@kocaeli.edu.tr).}
+
+
+\begin{abstract}
+Accurate classification of carbonate grains in petrographic thin-section images is \DIFdelbegin \DIFdel{challenging due to morphological similarities, subtle textural differences, limited annotated data , and severe class imbalance}\DIFdelend \DIFaddbegin \DIFadd{difficult because grain types look alike, annotated data are scarce and the classes are severely imbalanced}\DIFaddend . This study \DIFdelbegin \DIFdel{proposes a hierarchical deep learning framework for classifying }\DIFdelend \DIFaddbegin \DIFadd{classifies }\DIFaddend four carbonate grain types \DIFdelbegin \DIFdel{: }\DIFdelend \DIFaddbegin \DIFadd{(}\DIFaddend peloids, ooids, intraclasts \DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{and broken ooids) in 2,642 annotated grains from 18 micrographs of the Mupe Member (Purbeck Limestone Group, Dorset, UK), where peloids make up 87.1\% of the grains }\DIFaddend and broken ooids \DIFdelbegin \DIFdel{. The proposed framework employs }\DIFdelend \DIFaddbegin \DIFadd{only 1.1\%. The model is }\DIFaddend an ImageNet-pretrained ResNet-18 \DIFdelbegin \DIFdel{backbone }\DIFdelend with three binary classification heads \DIFdelbegin \DIFdel{organized according to }\DIFdelend \DIFaddbegin \DIFadd{arranged according to the }\DIFaddend geological grain taxonomy. \DIFdelbegin \DIFdel{To address data scarcity and }\DIFdelend \DIFaddbegin \DIFadd{Every design choice was evaluated over ten repeated stratified splits with paired statistical tests. Cropping each grain patch around the whole grain, instead of a fixed window around its centre, increased balanced accuracy by two to three points. Common remedies for }\DIFaddend class imbalance, \DIFdelbegin \DIFdel{stage-specific Focal Loss, targeted minority-class oversampling , a four-phase }\DIFdelend \DIFaddbegin \DIFadd{namely focal loss, different oversampling factors and a staged }\DIFaddend training curriculum, \DIFdelbegin \DIFdel{and inference-time augmentation are integrated into the classification pipeline. Experiments were conducted using 2,642 annotated grains extracted from 18 petrographic micrographs, with peloids representing 87.1\% of the dataset and broken ooids only 1.1\%. On a held-out test set of 529 grains, the complete framework achieved 83.5}\DIFdelend \DIFaddbegin \DIFadd{gave no measurable gain over a class-weighted loss with joint training. The hierarchical model performed as well as a flat classifier trained in the same way, and its errors can be traced to a single decision. On ten further splits that were not used during development, the model reached 80.3 $\pm$ 5.7}\DIFaddend \% balanced accuracy\DIFdelbegin \DIFdel{and 92.1\% overall accuracy. Ablation experiments demonstrated that targeted oversampling increased broken ooid recall from 16.7\% to 66.7\%, while the complete framework further improved it to 83.3\%. Although a conventional flat ResNet-18 achieved higher balanced accuracy on the initial test split, the hierarchical framework improved intraclast recall from 61.9\% to 71.4\% and achieved higher mean balanced accuracy across ten repeated stratified splits (75.51\%versus 72.83\%). These findings highlight the potential of combining geological taxonomy with imbalance-aware training strategies to support carbonate grain classification under limited and highly imbalanced data conditions.
+}\DIFdelend \DIFaddbegin \DIFadd{, compared with 75.0 $\pm$ 6.3\% for the same network trained with focal loss, oversampling and a staged curriculum. Macro-F1 did not improve, because the higher recall of the rare classes came with more peloids predicted as intraclasts. These errors were concentrated in the micrographs taken at the highest resolution. Broken-ooid recall remained uncertain (60 $\pm$ 27\%), as only 29 broken ooids are available.
+}\DIFaddend \end{abstract}
+
+\begin{keywords}
+Carbonate Microfacies, Deep Learning, Class Imbalance, Hierarchical Classification, \DIFdelbegin \DIFdel{Focal Loss}\DIFdelend \DIFaddbegin \DIFadd{Model Evaluation}\DIFaddend .
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+\section{Introduction}
+\label{sec:introduction}
+Carbonate sediments and rocks are widespread in both ancient and modern depositional systems. Their constituent grains and grain assemblages preserve information about depositional energy, palaeoenvironmental conditions, and the subsequent diagenetic history. These records form the basis for many sedimentological interpretations~\cite{flugel2010}. Identifying grain types from thin sections is a foundational step in sedimentological analysis that can be laborious, requires considerable expertise, and is difficult to reproduce consistently between sedimentologists. Two experts examining the same thin section may disagree on its identification, particularly on grains where diagenesis has hidden the primary texture \cite{flugel2010}. The most relevant diagenetic alteration for this study consists of a replacement of the original carbonate grain by microscopic calcite crystals (less than 4~$\mu$m across) forming a micrite through a process called micritisation \cite{bathurst1971,flugel2010}. If the micritisation is advanced enough, it can lead to the transformation of the original grain into a peloid \cite{bathurst1971,flugel2010}.
+
+These interpretative difficulties have motivated increasing interest in automated image-analysis methods capable of assisting sedimentologists during petrographic classification. The potential for deep learning to assist or partially automate this process has attracted growing interest \cite{koeshidayatullah2020, pireslima2020, liu2020, wang2023fasterrcnn, faria2025carbonatic, li2026deepcarbonate}. In many geological imaging tasks such as rock-type classification and lithological image recognition, convolutional networks trained on ImageNet-pretrained weights perform well because the visual differences between target classes are large~\cite{houshmand2022rock,xu2021deep}. This is not the case for carbonate microfacies. The four grain types studied here (peloid, ooid, intraclast, and broken ooid) share broadly similar circular or sub-circular geometries, and the distinctions between them depend on subtle internal textures that may be partly or entirely erased by diagenesis.
+
+While morphological similarity complicates discrimination between carbonate grain types, the limited availability of annotated data and severe class imbalance pose additional challenges for automated classification. The natural abundance of different grain types can vary considerably, resulting in datasets dominated by common grains and containing relatively few examples of less frequent categories. Such imbalances can bias deep learning models toward majority classes, potentially yielding high overall accuracy while compromising minority-class recognition~\cite{johnson2019imbalance}. This challenge is particularly pronounced in the dataset investigated in this study, where peloids account for approximately 87\% of the annotated grains, whereas broken ooids represent only 1%DIF < .
+\DIFaddbegin \DIFadd{\%.
+}\DIFaddend 
+
+%While morphological similarity complicates discrimination between grain types, an equally important challenge arises from the highly uneven distribution of classes within carbonate datasets. Class imbalance is a major obstacle. In the dataset used here, peloids account for 87\% of annotated grains. Broken ooids represent approximately 1\%. A network trained on this distribution without modification will tend to predict peloid for most inputs, yielding high overall accuracy but poor minority-class performance \cite{johnson2019imbalance}.
+
+To better understand these limitations, we first explored a conventional machine-learning pipeline based on automated segmentation and handcrafted feature extraction. An initial approach used the Segment Anything Model \cite{kirillov2023sam} for zero-shot grain segmentation, extracting 65 hand-crafted geometric, textural (LBP, GLCM), and colorimetric features per grain and classifying them with a Focal Loss XGBoost ensemble. Despite focal loss calibration to address the class imbalance, the system achieved 80.9\% balanced accuracy, with ooid precision of 48.7\% and intraclast precision of 24.7\%. Hand-crafted descriptors failed to resolve subtle diagenetic texture differences between classes. Reliable zero-shot segmentation masks were also difficult to obtain from petrographic imagery. %These limitations motivated a shift to an end-to-end deep learning framework.%The failure of hand-crafted descriptors to resolve subtle diagenetic texture differences between classes, combined with the difficulty of obtaining reliable zero-shot segmentation masks on petrographic imagery, motivated a shift to an end-to-end deep learning framework that learns discriminative representations directly from masked grain patches.
+
+
+Beyond feature representation, the organization of the classification task itself offers another opportunity for improvement. In this study, we formulate carbonate grain classification as a hierarchy of binary decisions informed by established petrographic criteria ~\cite{flugel2010,bathurst1971}. Specifically, peloids are first distinguished from other grain types, followed by the separation of ooid-like grains from intraclasts. Finally, ooid-like grains are classified as either intact or broken ooids. This hierarchical organization is incorporated into a neural network by replacing a conventional four-class classification head with three binary classification heads that share a common feature extractor.
+
+%%Beyond feature representation, the structure of the classification task itself offers another opportunity for improvement. Carbonate grain classification can also be framed as a hierarchy of binary decisions. Geologists first separate peloids from all other grain types; then, among non-peloids, distinguish ooid-like grains from intraclasts; and finally, among ooid-like grains, separate intact from broken ooids. This hierarchical logic can be embedded into a neural network by replacing a single four-class output head with three successive binary decision heads.
+
+Building on these observations, the present study investigates whether a hierarchy-aware deep learning \DIFdelbegin \DIFdel{framework can improve minority-class recovery in carbonate grain classification}\DIFdelend \DIFaddbegin \DIFadd{model can recognise all four grain types, and which design choices matter when they are tested over repeated data splits}\DIFaddend . The aims of this study are:
+\begin{itemize}
+    \item[1)] To develop a classification \DIFdelbegin \DIFdel{framework that recovers }\DIFdelend \DIFaddbegin \DIFadd{model that recognises }\DIFaddend all four carbonate grain types, including the rarest, from masked thin-section patches;
+    \item[2)] To \DIFdelbegin \DIFdel{demonstrate through a systematic ablation study which components of the pipeline are necessary for minority-class recovery and which provide incremental improvement}\DIFdelend \DIFaddbegin \DIFadd{test each design choice (patch cropping, loss function, oversampling, training schedule, decision thresholds and the hierarchy itself) over ten repeated data splits with paired statistical tests, rather than on a single split}\DIFaddend .
+\end{itemize}
+
+\DIFaddbegin \DIFadd{This study investigates the application of hierarchical classification, focal loss, and oversampling strategies to carbonate grain classification under severe class imbalance. Through a systematic experimental evaluation, we examine the effectiveness of these approaches and identify the factors influencing classification performance on a limited, highly imbalanced petrographic dataset. The main contributions of this study are summarized as follows:}\DIFaddend
+\begin{itemize}
+\item First, we construct an expert-annotated carbonate grain dataset comprising 2,642 grains extracted from 18 petrographic thin-section micrographs. Each grain is delineated using polygon annotations and classified into one of four categories: peloid, ooid, intraclast, or broken ooid. The dataset provides a basis for investigating carbonate grain classification under limited and severely imbalanced data conditions.
+\item Second, we \DIFdelbegin \DIFdel{introduce a hierarchical ResNet-18 architecture that represents carbonate grain classification as a sequence of three binary decisions, ensuring that each classification head is trained only on the grain sub-population relevant to its decision task}\DIFdelend \DIFaddbegin \DIFadd{show that the way grain patches are cropped matters: a fixed window around the grain centre cuts off most large grains, and cropping around the whole grain improves balanced accuracy by two to three points}\DIFaddend .
+\item Third, we \DIFdelbegin \DIFdel{develop a stage-wise Focal Loss strategy in which the class-balancing weight is set separately for each decision node.
+}%DIFDELCMD < \item %%%
+\item%DIFAUXCMD
+\DIFdel{Fourth, we propose a four-phase }\DIFdelend \DIFaddbegin \DIFadd{compare common remedies for class imbalance (class-weighted loss, focal loss, oversampling with different factors, SMOTE, a }\DIFaddend staged training curriculum \DIFdelbegin \DIFdel{that reduces early dominance by the majority-class decision task and promotes learning of minority-class distinctions within the shared feature backbone}\DIFdelend \DIFaddbegin \DIFadd{and tuned decision thresholds) in flat and hierarchical models over ten repeated splits}\DIFaddend .
+\item \DIFdelbegin \DIFdel{Fifth, we provide a systematic ablation study demonstrating the relative importance of each pipeline component and showing that targeted oversampling is the critical intervention for minority-class recovery, increasing broken-ooid recall from 16.7\% in the hierarchical base model to 83.3\% in the full framework}\DIFdelend \DIFaddbegin \DIFadd{Fourth, we analyse the remaining errors with Grad-CAM, grain size and image resolution, and show where the peloid--intraclast confusion comes from}\DIFaddend .
+\end{itemize}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:back} reviews related work on automated carbonate petrography, hierarchical classification, and approaches to class imbalance. Section~\ref{sec:mm} describes the geological samples, dataset construction, proposed hierarchical architecture, and training strategies. Section~\ref{sec:res} presents the experimental results, including \DIFdelbegin \DIFdel{ablation experiments and comparisons with baseline methods}\DIFdelend \DIFaddbegin \DIFadd{the comparison of patch cropping methods, baselines, oversampling factors, training schedules and decision thresholds}\DIFaddend . Section~\ref{sec:dis} discusses the findings, their geological implications, and the limitations of the \DIFdelbegin \DIFdel{proposed framework}\DIFdelend \DIFaddbegin \DIFadd{study}\DIFaddend . Finally, Section~\ref{sec:conc} concludes the paper and outlines directions for future research.
+\section{Related Work}
+\label{sec:back}
+\DIFdelbegin %DIFDELCMD < }
+%DIFDELCMD < %%%
+\DIFdelend \begin{comment}
+\subsection{Challenges in Carbonate Microfacies Classification}
+A persistent challenge in computational geosciences is the acquisition of labelled data at sufficient scale. Unlike natural image datasets, where non-expert annotators can label thousands of images per day, petrographic labelling requires a trained sedimentologist who can interpret grain boundaries and textures under a microscope~\cite{koeshidayatullah2020}. Furthermore, the relative abundance of carbonate components varies across geological samples, potentially resulting in highly imbalanced datasets in which certain categories are substantially underrepresented~\cite{li2026deepcarbonate,basso2025presalt}.
+\cite{dalhat2025} showed that even across 3,179 microscopic images spanning 40 mineral types, per-class accuracy varied substantially, with discriminative signal concentrated in fine-grained textural cues at grain boundaries rather than gross morphological shape. In carbonate microfacies, the morphological overlap between classes is more severe still: a heavily micritised ooid and a structureless peloid may be visually indistinguishable to a network that has not seen enough examples of each.
+The practical consequences of data scarcity and class imbalance become clearer when carbonate microfacies classification is compared with more conventional geological image-classification tasks. Most reported successes in geological image classification involve macroscopic rock typing, where class differences are visually obvious and pretrained convolutional backbones transfer well.~\cite{chen2023} reported 99.1\% accuracy using ResNet-34 on seven macroscopic rock types, a result that reflects the separability of the task rather than the method.
+Carbonate microfacies classification presents a markedly different challenge. The distinction between an intact ooid and a broken one depends on the presence of a jagged fracture plane through the ooid, a feature that may occupy only a small fraction of the grain boundary at the scale of a 96-pixel crop. The distinction between a peloid and a micritised ooid may rest on a faint residual trace of concentric lamination~\cite{flugel2010}. These discriminative signals must be learned from a small and heavily imbalanced dataset; they cannot be transferred directly from natural-image pre-training.
+\end{comment}
+
+
+\subsection{Automated Carbonate Petrography}
+\label{sec:lit_taxonnet}
+
+
+
+Automated carbonate petrography faces challenges arising from the limited availability of expert-annotated data, uneven class distributions, and morphological similarities between grain types. Petrographic annotation requires specialized geological expertise to identify grain boundaries and interpret internal textures~\cite{koeshidayatullah2020}, while differences in the abundance of carbonate components may result in severe class imbalance~\cite{li2026deepcarbonate,basso2025presalt}.~\cite{dalhat2025} reported substantial variations in per-class classification performance across 40 mineral types, highlighting the challenges of distinguishing visually similar geological materials. In contrast,~\cite{chen2023} achieved 99.1\% accuracy using ResNet-34 on seven macroscopic rock types. These studies illustrate the different classification challenges encountered across geological imaging tasks and motivate the development of approaches tailored to fine-grained carbonate petrographic analysis.
+
+Previous studies have successfully applied deep learning to carbonate thin-section classification. \cite{dong2025carbonate} demonstrated that object-detection architectures can identify multiple carbonate components simultaneously; \cite{basso2025presalt} applied CNNs to the lacustrine carbonates of the Brazilian pre-salt under more balanced class distributions; and \cite{dawson2023dataset} showed that models trained on fewer than 5,000 carbonate images show a strong tendency to overfit even with transfer learning. \DIFaddbegin \DIFadd{Convolutional networks have also been applied to the automated classification of mineral images \cite{kim2025minerals}.
+}\DIFaddend 
+
+The cross-domain brittleness of flat classifiers was documented by~\cite{pireslima2020}, who achieved above 90\% accuracy on microfacies from the Sycamore Formation within a single laboratory, but saw accuracy fall to approximately 40\% when the same model was evaluated on material from a different laboratory. This collapse illustrates how fragile flat convolutional architectures can be when deployed outside their training distribution, a problem that is compounded when the training distribution is dominated by a single class. \cite{xie2025} addressed this combination directly, using an adversarial domain adaptation network to improve cross-domain lithology classification under class imbalance.
+
+\cite{liu2020} partially circumvented the data scarcity problem by assembling more than 30,000 images across 22 grain categories. Their Inception ResNet v2 model achieved 95\% top-one accuracy overall, but precision dropped to 0.88 for morphologically similar pairs, compared to above 0.99 for visually distinct categories. This suggests that inter-class morphological overlap creates a performance ceiling that data volume alone cannot overcome.
+
+Beyond increasing dataset size, several studies have explored architectural strategies designed to better capture the hierarchical relationships present in carbonate classifications. The architecturally closest precedent to this work is TaxonNet~\cite{ho2023}, a multi-head convolutional network with hierarchical branching for carbonate skeletal grain classification. TaxonNet achieves approximately 95\% accuracy across three skeletal fossil categories. However, it classifies taxonomically distinct organism groups (algae, mollusks, and corals) whose macroscopic morphologies differ substantially. The classes in this study are defined by subtle intra-class variation within a single broad morphological family, under a class imbalance ratio approaching 79:1.
+
+The motivation for hierarchical architectures is supported not only by carbonate-specific studies but also by a broader literature on hierarchical visual recognition. The theoretical case for hierarchical visual classification was established by \cite{yan2015hdcnn}, who showed that decomposing a flat multi-class problem into a tree of binary decisions improves performance when inter-class confusion concentrates among semantically related subgroups. \cite{zhang2024shn} extended this to rock image classification, showing that a hierarchical residual network outperforms flat ResNet baselines on datasets with overlapping textures. This study applies the same principle to carbonate grain taxonomy, where the branching structure follows the classification system used in practice by sedimentologists.
+
+\DIFaddbegin \DIFadd{Hierarchies do not necessarily reduce the number of errors. \cite{bertinetto2020mistakes} showed that class hierarchies mainly change which mistakes a model makes, making them less severe, rather than how many it makes. In remote sensing, \cite{sen2022hierarchical} found that a two-level cascaded classifier did not outperform a flat model, because errors made at the first level could not be corrected at the second.
+}
+
+\DIFaddend \cite{liudunham2023} provide a directly comparable recent benchmark, applying DenseNet121 to Dunham textures from the Hanifa Formation and achieving 89\% accuracy, with primary confusion between packstone and wackestone. This packstone--wackestone boundary is structurally analogous to the peloid--intraclast boundary in this study: both involve adjacent classes that share enough visual features to confound flat classifiers without explicit gradient management.
+
+\subsection{Loss Functions and Structural Approaches to Class Imbalance}
+
+While hierarchical architectures address how classes are organised within a model, a complementary line of research focuses on modifying the learning process itself to better handle class imbalance. Focal Loss~\cite{lin2017focal} addresses class imbalance by down-weighting the gradient contribution of easy, well-classified examples and concentrating gradient updates on hard cases near the decision boundary. In geological imaging, \cite{dong2025} showed that Focal Loss integrated into a SENet-ConvNeXt architecture improved classification under class imbalance in rock thin sections. \cite{singh2023} demonstrated across medical imaging tasks that combining batch-balanced sampling with Focal Loss outperforms either strategy alone.
+
+\DIFaddbegin \DIFadd{A large body of work addresses learning from imbalanced classes; \cite{zhang2023longtail} group the methods into class re-balancing, information augmentation and module improvement. \cite{buda2018imbalance} compared remedies for convolutional networks and found that oversampling did not cause overfitting. Class-balanced loss \cite{cui2019classbalanced} weights each class by its effective number of samples, and LDAM \cite{cao2019ldam} enlarges the margin of rare classes and applies re-weighting only in a later training stage. \cite{kang2020decoupling} showed that representation learning and classifier balancing can be separated, and that re-balancing the classifier alone can match more complex methods. Logit adjustment \cite{menon2021logit} corrects the decision rule using the class frequencies, either after training or within the loss.
+}
+
+\DIFaddend Hierarchical and multi-task classification schemes have also been proposed to prevent majority-class gradient domination in structured learning problems. The two lines of work can be combined by applying a stage-specific Focal Loss at each node of a branching network, with $\alpha$ set independently for each head.
+\section{Materials and Methods}
+\label{sec:mm}
+%%=============================================================
+
+\subsection{Geological Setting and Grain Classification Criteria}
+
+The dataset used in this study comprises 18 micrographs derived from thin sections of nine carbonate samples described in~\cite{gallois2016}. The samples originate from the lacustrine carbonates of the Mupe Member of the Purbeck Limestone Group (Upper Jurassic--Lower Cretaceous) in Dorset, southern UK. The selected thin sections were chosen to represent a range of carbonate grain types commonly encountered in sedimentological studies. Carbonate textures are described following~\cite{dunham1962}, supplemented by the modifications of~\cite{embry1971}, while grain classification follows the criteria of~\cite{bathurst1971} and~\cite{flugel2010}. All micrographs were acquired under plain polarised light (PPL).
+% The micrographs were obtained from~\cite{gallois2016} and~\cite{gallois2018}. 
+
+
+%\subsection{Grain Classification Criteria}
+
+
+Based on these established petrographic criteria, four grain classes were considered in this study: peloids, intraclasts, ooids, and broken ooids. Their principal morphological and textural characteristics are described below, followed by the grain types excluded from the analysis.
+
+%The grain classes used in this study were defined according to standard carbonate petrographic criteria following \cite{bathurst1971} and \cite{flugel2010}. The four target classes are described below, followed by the grain types excluded from the analysis.
+
+\begin{figure*}[h!]
+\centering
+\begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figs/1a_scale.png}
+    \caption{}
+    \label{fig:a}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figs/1b_scale.png}
+    \caption{}
+    \label{fig:b}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \DIFdelbeginFL %DIFDELCMD < \includegraphics[width=\textwidth]{figs/1c_scale.png}
+%DIFDELCMD <     %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=\textwidth]{figs/1c_wholegrain.png}
+    \DIFaddendFL \caption{}
+    \label{fig:c}
+\end{subfigure}
+\caption{Data preparation pipeline. \textbf{(a)}~A representative crop from a micrograph in plain polarised light (PPL). \textbf{(b)}~The same crop with LabelMe polygon annotations overlaid. \textbf{(c)}~\DIFdelbeginFL \DIFdelFL{Representative masked grain }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Masked whole-grain }\DIFaddendFL patches\DIFdelbeginFL \DIFdelFL{extracted from }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{, one for }\DIFaddendFL each class.%; all pixels outside the annotated polygon are set to zero before the patch is passed to the network. Scale bars indicate 500~$\mu$m in (a) and (b) and 50~$\mu$m in (c).
+}
+\label{fig:pipeline}
+\end{figure*}
+
+\begin{itemize}
+\item \textbf{Peloid} is a micritic carbonate grain, appearing black to dark grey to dark brown in PPL. Peloids range from approximately 100~$\mu$m to 1~mm in diameter and are rounded to sub-rounded to angular. They typically result from advanced alteration, physical or chemical, of any other carbonate grain type, which makes them morphologically ambiguous when diagenesis is advanced.
+
+\item \textbf{Intraclast} is a carbonate grain reworked from a nearby source of the same lithology as the host rock. Sizes range from approximately 200~$\mu$m to several centimetres. Intraclasts are usually sub-rounded to angular and may retain remnant sedimentary fabric or angular boundaries that distinguish them from peloids.
+
+\item \textbf{Ooid} is a grain between approximately 200~$\mu$m and 2~mm in diameter, composed of a nucleus coated by a cortex that is typically yellow to orange and finely laminated in PPL. The concentric cortical lamination is the primary diagnostic feature.
+
+\item \textbf{Broken ooid} is an ooid that has been mechanically fractured, leaving only a portion of the original cortex observable. The fractured edge is the key diagnostic feature and may be difficult to detect when it occupies only a small fraction of the grain boundary.
+\end{itemize}
+
+%%%Ostracod fragments, bivalve fragments, and quartz grains were excluded from the classification task because they were sparsely represented in the dataset used in this study.
+
+
+
+\subsection{Dataset Construction and Splitting}
+
+%Once the classification criteria had been established, individual grains were annotated and extracted to construct the dataset used for model training and evaluation. %Rock samples were vacuum-impregnated with blue epoxy resin to highlight connected porosity, then cut and ground to a standard petrographic thickness of 30~$\mu$m. The resulting thin sections were digitised at high resolution using optical microscopy.
+
+Grain boundaries were delineated using the LabelMe polygon annotation tool~\cite{labelme}, with all annotations performed by a single expert sedimentologist (A.G.). %Using a single annotator removes inter-annotator variability, though it also means the labels reflect one expert's interpretation of genuinely ambiguous grains. 
+As indicated in Table~\ref{tab:class_distribution}, the annotated dataset comprises 2,642 grains distributed across four classes, with a pronounced class imbalance: peloids account for 87.1\% of all instances, whereas broken ooids represent only 1.1\%.
+
+%%%%%%%%%%%%%%%
+
+
+\begin{table}[h]
+\centering
+\caption{Class distribution across 18 micrographs from 9 thin sections.}
+\label{tab:class_distribution}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Class} & \textbf{Count} & \textbf{\%} \\
+\midrule
+Peloid       & 2{,}300 & 87.1 \\
+Ooid         &   210   &  7.9 \\
+Intraclast   &   103   &  3.9 \\
+Broken ooid  &    29   &  1.1 \\
+\midrule
+\textbf{Total} & \textbf{2{,}642} & \\
+%\midrule
+%\textit{Excluded: Ostracod}     & \textit{32} & \\
+%\textit{Excluded: Bivalve}      & \textit{4}  & \\
+%\textit{Excluded: Quartz grain} & \textit{9}  & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+Figure~\ref{fig:pipeline} illustrates the data preparation pipeline from raw micrograph to labelled grain patch. \DIFdelbegin \DIFdel{Each grainis represented as a }\DIFdelend \DIFaddbegin \DIFadd{For each grain, a square region is cropped around the bounding box of its annotated polygon, with a side 10\% longer than the longest side of the box, so that the whole grain is included. The crop is resized to }\DIFaddend 96$\times$\DIFdelbegin \DIFdel{96 pixel RGB patch, cropped from the full thin-section image and centred on the grain's annotated centroid. Before the patch is passed to the network, a binary mask derived from the LabelMe polygon is applied: all pixels}\DIFdelend \DIFaddbegin \DIFadd{96 pixels. Pixels }\DIFaddend outside the grain \DIFdelbegin \DIFdel{boundary }\DIFdelend \DIFaddbegin \DIFadd{polygon }\DIFaddend are set to zero\DIFdelbegin \DIFdel{. This restricts the input to the grain interior and boundary, excluding }\DIFdelend \DIFaddbegin \DIFadd{, which removes }\DIFaddend the surrounding cement or matrix\DIFdelbegin \DIFdel{. Because every input contains only the pixels interior to a single grain 's polygon, two adjacent grains from the same source image share no pixel-level information.
+%DIF < Grains from the same micrograph may nonetheless share imaging conditions and preparation artefacts, so annotation-level results should be understood as within-dataset performance rather than a fully independent validation.
+}\DIFdelend \DIFaddbegin \DIFadd{, and crops that extend beyond the image edge are padded with zeros. 
+
+
+For comparison, a centroid-based cropping strategy was also evaluated, in which a fixed 96×96-pixel window was extracted around each grain centroid without resizing. As seen in Figure~\ref{fig:patch_comparison}, this approach resulted in partial truncation of 90\% of the intraclasts, 62\% of the ooids, and 13\% of the peloids. The performance of both cropping strategies is compared in Section IV-B. In the whole-grain cropping approach, each extracted patch is resized to 96×96 pixels, meaning that the absolute grain dimensions are not explicitly preserved in the network input. Furthermore, the source micrographs were acquired at different spatial resolutions, ranging from 0.28 to 1.54 pixels per $\mu$m. Consequently, grains of the same physical size may occupy different numbers of pixels in the original micrographs.}\DIFaddend 
+
+The 2,642 grains were divided into training (60\%), validation (20\%) \DIFdelbegin \DIFdel{, }\DIFdelend and test (20\%) subsets \DIFdelbegin \DIFdel{using }\DIFdelend \DIFaddbegin \DIFadd{by }\DIFaddend stratified random sampling\DIFdelbegin \DIFdel{with a fixed random seed of 42, ensuring }\DIFdelend \DIFaddbegin \DIFadd{, so }\DIFaddend that class proportions are preserved in each subset. \DIFdelbegin \DIFdel{The test set of }\DIFdelend \DIFaddbegin \DIFadd{Each test set contains }\DIFaddend 529 grains (\DIFdelbegin \DIFdel{Peloid: }\DIFdelend 460 \DIFdelbegin \DIFdel{, Ooid: }\DIFdelend \DIFaddbegin \DIFadd{peloids, }\DIFaddend 42 \DIFdelbegin \DIFdel{, Broken ooid: 6, Intraclast: }\DIFdelend \DIFaddbegin \DIFadd{ooids, }\DIFaddend 21 \DIFdelbegin \DIFdel{) was held out completely during all model development and component selection. }\DIFdelend \DIFaddbegin \DIFadd{intraclasts and 6 broken ooids). Because a single split gives very uncertain estimates for the rare classes, this procedure was repeated with ten different random seeds, and all comparisons in Section~\ref{sec:res} are made over these ten development splits. The final model was then evaluated once on ten further splits, generated in the same way, that had not been used before. A single split made with random seed 42 was used in preliminary experiments and is referred to as the seed-42 split. In every run, the checkpoint was selected by validation balanced accuracy, and the test set was used only for the final evaluation.
+}\DIFaddend 
+
+Figure~\ref{fig:patches} shows representative grain patches for each class. The visual similarity between peloids and the more diagenetically altered ooid and intraclast examples is apparent even from brief inspection. These processed grain patches constitute the inputs to the hierarchical classification framework described in the following section.
+
+
+\DIFaddbegin \begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_patch_comparison.png}
+\caption{\DIFaddFL{The same three grains cut with a fixed 96$\times$96 pixel window around the centroid (top) and cropped around the whole grain and resized to 96$\times$96 pixels (bottom). The fixed window cuts off the outline of large grains. White scale bars indicate 50~$\mu$m.}}
+\label{fig:patch_comparison}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+%\includegraphics[width=0.75\textwidth]{figs/fig2_sample_patches.png}
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[height = 10cm]{figs/fig2_sample_patches.png}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[height = 10cm]{figs/fig2_patches_wholegrain.png}
+\DIFaddendFL \caption{Representative \DIFdelbeginFL \DIFdelFL{96$\times$96 pixel }\DIFdelendFL masked grain patches\DIFaddbeginFL \DIFaddFL{, cropped around the whole grain and resized to 96$\times$96 pixels, }\DIFaddendFL for each of the four classes (three examples per class): \textbf{(A)}~Peloid, \textbf{(B)}~Ooid, \textbf{(C)}~Broken ooid, \textbf{(D)}~Intraclast. \DIFaddbeginFL \DIFaddFL{White scale bars indicate 50~$\mu$m; because each patch is resized, the length of the bar differs between patches. }\DIFaddendFL %All pixels outside the annotated grain polygon are set to zero. The morphological overlap between peloids and heavily diagenetically altered ooids is visible: both classes show largely structureless, rounded grains with no distinctive internal features. Broken ooids are distinguished by their fractured cortex; intraclasts by remnant angular boundaries or reworked internal fabric. White scale bars indicate 50~$\mu$m.
+}
+\label{fig:patches}
+\end{figure}
+
+
+
+
+\DIFaddend \subsection{Model Architecture}
+The proposed model combines a hierarchical classification strategy with a shared deep feature extractor. This section first describes the hierarchical decomposition of the four-class problem into a sequence of binary decisions and then presents the network architecture used to implement this decision process.
+\subsubsection{Hierarchical Decomposition}
+%A standard deep learning approach maps each input directly to one of four classes via a softmax layer. Under extreme class imbalance, this produces a network whose loss-minimising strategy is to predict peloid for the vast majority of inputs, giving an 87\% overall accuracy that is uninformative for the minority classes.
+
+The proposed approach decomposes the four-class classification problem into a sequence of binary decisions informed by carbonate grain taxonomy. First, a grain is classified as either a peloid or a non-peloid. For non-peloid grains, the second decision distinguishes ooid-like grains from intraclasts based on their characteristic morphological and textural features. Finally, ooid-like grains are classified as either intact or broken ooids according to the preservation of the cortex.
+
+This three-step branching logic is formulated as a sequence of conditional probabilities:
+\begin{enumerate}
+  \item \textbf{Stage 1:} $P(\text{Peloid} \mid x)$
+  \item \textbf{Stage 2:} $P(\text{Ooid-like} \mid x,\ \neg\text{Peloid})$
+  \item \textbf{Stage 3:} $P(\text{Intact} \mid x,\ \text{Ooid-like})$
+\end{enumerate}
+
+Applying the chain rule, the probability that a grain is an intraclast is:
+\begin{equation}
+P(\text{Intraclast}) = \bigl(1 - P(\text{Peloid})\bigr) \times \bigl(1 - P(\text{Ooid-like})\bigr)
+\end{equation}
+
+In this formulation, the Stage 3 head, responsible for the hardest and rarest distinction, does not receive gradient updates from the approximately 1,380 peloid training samples. %\DIFaddbegin \DIFadd{This separation was the motivation for the hierarchical design; whether it improves the recognition of rare classes is tested in Section~\ref{sec:res_baselines}.}\DIFaddend 
+
+\subsubsection{Network Structure}
+Figure~\ref{fig:architecture} shows the complete architecture. The backbone is ResNet-18 \cite{he2016resnet} initialised with ImageNet pre-trained weights \cite{russakovsky2015imagenet}, which provides a starting point for low-level texture and edge detection without requiring these features to be learned from scratch on a small dataset. The final fully-connected classification layer is removed, leaving a backbone $f_\theta$ that maps each input patch to a 512-dimensional feature vector:
+\begin{equation}
+h_i = f_\theta(x_i), \quad h_i \in \mathbb{R}^{512}
+\end{equation}
+
+This feature vector is passed independently into three binary classification heads, each a compact Multi-Layer Perceptron: Linear(512$\to$128) $\to$ ReLU $\to$ Dropout(0.3) \cite{srivastava2014dropout} $\to$ Linear(128$\to$1). Each head produces a scalar logit, converted to a probability via sigmoid:
+\begin{equation}
+p_i^{(s)} = \sigma\!\left(MLP^{(s)}(h_i)\right), \quad s \in \{1,2,3\}
+\end{equation}
+
+\DIFdelbegin \DIFdel{While the hierarchical architecture defines how information flows through the network, effective learning under severe class imbalance also requires a training procedure specifically designed to preserve minority-class signal.
+}\DIFdelend 
+
+
+
+
+\begin{figure}[t]
+    \centering    \DIFdelbeginFL %DIFDELCMD < \includegraphics[height = 10cm]{figs/architecture_corrected.pdf}
+%DIFDELCMD <     %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[height = 10cm]{figs/architecture_final.pdf}
+    \DIFaddendFL \caption{The hierarchical ResNet-18 architecture.% A shared backbone extracts a 512-dimensional feature vector from each masked grain patch. Three independent binary classification heads decompose the four-class problem into a sequence of decisions aligned with the geological grain taxonomy. The Focal Loss weighting parameter $\alpha$ is set independently at each head.
+    }
+    \label{fig:architecture}
+\end{figure}
+
+
+\subsection{Training Strategy}
+\DIFdelbegin \DIFdel{The training strategy combines stage-specific loss weighting, targeted oversampling, a staged optimisation curriculum, and inference-time augmentation (TTA) to improve learning of the minority classes while maintaining robust overall performance. The following subsections describe each component of the training procedure. }\DIFdelend 
+
+\DIFdelbegin %DIFDELCMD < \subsubsection{Stage-Wise Focal Loss}
+%DIFDELCMD < %%%
+\DIFdel{Under standard }\DIFdelend \DIFaddbegin \subsubsection{Class-Weighted Loss}
+\DIFadd{Each grain is weighted by the inverse frequency of its class in the training set, $w_c = N / (4\,n_c)$, where $N$ is the number of training grains and $n_c$ the number of training grains of class $c$. Each head is trained with }\DIFaddend binary cross-entropy \DIFdelbegin \DIFdel{, gradient contributions are dominated by the majority class even when the
+network is already confident on those examples. Focal Loss \cite{lin2017focal} addresses this by introducing a
+modulating factor that down-weights easy, well-classified examples. The Focal Loss function is defined in~(\ref{eq:fc}), where $p_t$ is the predicted probability for the correct class,
+$\gamma$ controls the
+strength of the down-weighting, and $\alpha_t$ provides explicit per-class balancing. }\DIFdelend \DIFaddbegin \DIFadd{on the grains that reach it: Stage~1 on all grains, Stage~2 on non-peloid grains and Stage~3 on ooid-like grains. The loss of a head is the weighted mean over these grains,
+}\begin{equation}
+\DIFadd{\mathcal{L}^{(s)} = \frac{\sum_{i} w_{c_i}\, \ell_{\mathrm{BCE}}\bigl(p_i^{(s)}, y_i^{(s)}\bigr)}{\sum_{i} w_{c_i}},
+}\end{equation}
+\DIFadd{and the three head losses are summed with equal weight. All heads and the backbone are trained together from the first epoch, with batches drawn by shuffling the training set.
+}\DIFaddend 
+
+\DIFdelbegin \begin{displaymath}
+\DIFdel{\mathcal{L}_{FL}(p_t) = -\alpha_t\,(1 - p_t)^{\gamma}\,\log(p_t)
+%DIFDELCMD < \label{eq:fc}%%%
+}\end{displaymath}%DIFAUXCMD
+\DIFdelend \DIFaddbegin \subsubsection{Alternative Training Strategies}
+\label{sec:alternatives}
+\DIFadd{Three further strategies were tested and compared with the class-weighted loss in Section~\ref{sec:res}.
+}\DIFaddend 
+
+%DIF < %%%%%%%We set $\gamma = 2.0$ throughout. 
+\DIFdelbegin \DIFdel{The key design choice is that }\DIFdelend \DIFaddbegin \DIFadd{\textit{Stage-wise focal loss.} Focal Loss \cite{lin2017focal}, $\mathcal{L}_{FL}(p_t) = -\alpha_t (1-p_t)^{\gamma} \log(p_t)$, down-weights well-classified examples. We used $\gamma = 2$ and a separate }\DIFaddend $\alpha$ \DIFdelbegin \DIFdel{is not shared across heads but set separately for each binary decision:
+}%DIFDELCMD < \begin{itemize}
+%DIFDELCMD <   \item %%%
+\DIFdel{\textbf{Stage 1} (Peloid vs.\ Non-Peloid): $\alpha = 0.25$. This head faces the most extreme imbalance (87\% peloid), so the minority class receives a strong weighting correction.
+}%DIFDELCMD < \item %%%
+\DIFdel{\textbf{Stage 2} (Ooid-like vs.\ Intraclast): $\alpha = 0.50$. Within the non-peloid sub-population, the imbalance is less severe, so a symmetric weighting is appropriate. }%DIFDELCMD < \item %%%
+\DIFdel{\textbf{Stage 3} (Whole Ooid vs.\ Broken Ooid): $\alpha = 0.75$, }\DIFdelend \DIFaddbegin \DIFadd{for each head: 0.25 for Stage~1, 0.50 for Stage~2 and 0.75 for Stage~3, }\DIFaddend applied to the intact-ooid class.
+\DIFdelbegin \DIFdel{Broken ooids are not up-weighted by the loss at this stage; their scarcity is addressed by targeted oversampling. %DIF < (Section~\ref{sec:oversampling}).
+}%DIFDELCMD < \end{itemize}
+%DIFDELCMD < %%%
+\DIFdelend 
+
+\DIFdelbegin %DIFDELCMD < \subsubsection{Targeted Oversampling}
+%DIFDELCMD < \label{sec:oversampling}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{\textit{Batch-level oversampling.} Each batch of 32 grains was composed of 16 peloids, 8 intraclasts and 8 ooid-like grains, and each broken ooid was repeated $K$ times within the ooid-like pool. Intraclasts are therefore also oversampled: they make up 25\% of each batch but 3.9\% of the data. The number of batches per epoch follows from the pool sizes and grows with $K$ (12 batches for $K=1$, 27 for $K=15$ and 43 for $K=30$). We tested $K = 1, 5, 10, 15, 20$ and $30$, both with this natural epoch length and with a fixed length of 27 batches per epoch, so that the effect of $K$ can be separated from the number of training steps.
+}\DIFaddend 
+
+\DIFdelbegin \DIFdel{Reweighting the loss function addresses imbalance at the gradient level, but it does not increase the number of minority-class examples observed during training. Even with Focal Loss, having fewer than 20 training examples of a class means gradient updates from that class are sparse. Broken ooid grains are therefore oversampled at 15 times their natural frequency: each broken ooid in the training set appears 15 times per epoch, while batch composition is arranged so that each mini-batch contains 50\% peloid and 50\% non-peloid samples. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The oversampling uses real grain patches repeated with standard training augmentations (random 90° rotation, horizontal and vertical flip, modest brightness and contrast adjustment). This differs from synthetic augmentation methods such as SMOTE \cite{chawla2002smote}: the network sees the same grains from slightly different perspectives, not interpolated synthetic grains.
+}%DIFDELCMD < 
+
+%DIFDELCMD < \subsubsection{Four-Phase Staged Training Curriculum}
+%DIFDELCMD < \label{sec:staged_training}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Although oversampling increases minority-class exposure, it does not prevent the shared backbone from becoming dominated by the easiest and most frequent decision task. A common failure mode in multi-head architectures trained on imbalanced data is backbone monopolisation. Because Stage }\DIFdelend \DIFaddbegin \DIFadd{\textit{Four-phase curriculum.} Training was divided into four phases: (}\DIFaddend 1\DIFdelbegin \DIFdel{is both the most gradient-heavy decision and the most easily solved, it tends to steer the shared backbone's weights toward peloid-relevant features during joint training . When Stage 2 and Stage 3 heads then receive features from a backbone oriented primarily toward peloid detection, they are working with representations less suited to fine-grained distinctions.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Training proceeds in four sequential phasesto address this: }%DIFDELCMD < 
+
+%DIFDELCMD < \begin{enumerate}
+%DIFDELCMD <   \item %%%
+\DIFdel{\textbf{Phase 1: Head initialisation} (}\DIFdelend \DIFaddbegin \DIFadd{) }\DIFaddend 10 epochs \DIFdelbegin \DIFdel{, lr $= 1\times10^{-3}$): The backbone is frozen with its ImageNet weights. All three heads are trained simultaneously. This establishes reasonable head weights before any backbone adaptation.
+}%DIFDELCMD < 
+
+%DIFDELCMD <   \item %%%
+\DIFdel{\textbf{Phase 2: Backbone tuning for Stage 1} (}\DIFdelend \DIFaddbegin \DIFadd{with the backbone frozen and all heads trained (learning rate $10^{-3}$); (2) }\DIFaddend 15 epochs \DIFdelbegin \DIFdel{, lr $= 1\times10^{-4}$): The backbone is unfrozen. Only the Stage}\DIFdelend \DIFaddbegin \DIFadd{training the backbone and the Stage~}\DIFaddend 1 head \DIFdelbegin \DIFdel{receives gradient updates; Stages 2 and }\DIFdelend \DIFaddbegin \DIFadd{($10^{-4}$); (}\DIFaddend 3\DIFdelbegin \DIFdel{are frozen. The backbone adapts specifically for peloid detection.
+}%DIFDELCMD < 
+
+%DIFDELCMD <   \item %%%
+\DIFdel{\textbf{Phase 3: Minority-class head optimisation} (}\DIFdelend \DIFaddbegin \DIFadd{) }\DIFaddend 15 epochs \DIFdelbegin \DIFdel{, lr $= 1\times10^{-4}$): Stage1 is frozen. Stages }\DIFdelend \DIFaddbegin \DIFadd{training the backbone and the Stage~}\DIFaddend 2 and \DIFaddbegin \DIFadd{Stage~}\DIFaddend 3 \DIFdelbegin \DIFdel{are trained on oversampled batches, and the backbone continues to be updated by their losses. With the backbone already tuned for the first split, the later heads train on more relevant features.
+}%DIFDELCMD < 
+
+%DIFDELCMD <   \item %%%
+\DIFdel{\textbf{Phase 4: Full fine-tuning} (}\DIFdelend \DIFaddbegin \DIFadd{heads ($10^{-4}$); (4) }\DIFaddend 10 epochs \DIFdelbegin \DIFdel{, lr $= 1\times10^{-5}$): All parameters are unfrozen and trained jointly at a low learning rate, allowing the network to settle without disrupting Phase 3 gains. }%DIFDELCMD < \end{enumerate}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The best checkpoint across all 50 epochs is selected based on validation Balanced Accuracy. Figure~\ref{fig:training_curve} shows how validation Balanced Accuracy evolves across the four phases}\DIFdelend \DIFaddbegin \DIFadd{training all parameters ($10^{-5}$). We compared the full schedule with joint training and with four schedules that each leave out one phase}\DIFaddend .
+
+\DIFdelbegin %DIFDELCMD < \begin{figure*}[t]
+%DIFDELCMD < \centering
+%DIFDELCMD < \includegraphics[width=0.92\textwidth]{figs/fig3_training_curve.pdf}
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Validation Balanced Accuracy across all 50 training epochs, with vertical dashed lines separating the four training phases. The best checkpoint is selected at the peak Balanced Accuracy within Phase 3, at which point minority-class head optimisation on an already-adapted backbone produces the best overall class balance.}}
+%DIFAUXCMD
+%DIFDELCMD < \label{fig:training_curve}
+%DIFDELCMD < \end{figure*}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \subsubsection{Inference-Time Augmentation}
+\label{sec:tta}
+
+Grains near a decision boundary can produce unstable predictions from a single deterministic forward pass \cite{shanmugam2021tta}. Each grain is therefore passed through the network six times under geometric transformations that preserve grain morphology: the original orientation, horizontal flip, vertical flip, and rotations by 90°, 180°, and 270°. The six sets of logits are averaged before the final decision:
+\begin{equation}
+\hat{p}_i = \sigma\!\left(\frac{1}{6}\sum_{k=1}^{6} z\!\left(T_k(x_i);\, \theta\right)\right)
+\end{equation}
+where $z(\cdot\,;\theta)$ is the logit produced by a head and $\sigma$ is the sigmoid function.
+
+Orientation averaging is reasonable here because grain images do not have a canonical upright direction.
+
+\DIFaddbegin \subsubsection{Baselines}
+\DIFadd{Flat ResNet-18 models with a single four-class output were trained with the same backbone, augmentations and optimiser, using (a) cross-entropy, (b) class-weighted cross-entropy with the weights $w_c$ above, (c) focal loss, (d) cross-entropy with the batch-level oversampling described above, and (e) focal loss with oversampling. SMOTE \cite{chawla2002smote} creates synthetic examples by interpolating between neighbouring examples, which is not meaningful for raw image pixels. It was therefore applied to the 512-dimensional features of the trained flat model, followed by a logistic-regression classifier.
+}
+
+\subsubsection{Grad-CAM}
+\DIFadd{To see which parts of a grain the model uses, Grad-CAM \cite{selvaraju2017gradcam} maps were computed at the third residual block of the backbone ($6\times6$ grid, upsampled to $96\times96$) for the logit of the head that made the deciding call for each grain.
+}
+
+\DIFaddend \subsubsection{Implementation Details}
+
+All models were implemented in PyTorch \cite{paszke2019pytorch}. Training was performed on \DIFdelbegin \DIFdel{a Google Colab environment using an NVIDIA GPU. }\DIFdelend \DIFaddbegin \DIFadd{an Apple M4 computer using the PyTorch MPS backend. Training on this backend is not exactly repeatable: two runs with the same settings can differ by about two points of balanced accuracy, which is one reason why results are reported as means over splits. }\DIFaddend The AdamW optimiser \cite{loshchilov2019adamw} was used with a \DIFaddbegin \DIFadd{learning rate of $1\times10^{-4}$ and a }\DIFaddend weight decay of $1\times10^{-4}$\DIFdelbegin \DIFdel{. }\DIFdelend \DIFaddbegin \DIFadd{; the learning rate was halved when the validation balanced accuracy had not improved for five epochs. Models were trained for 50 epochs. }\DIFaddend Each classification head comprises two linear layers (512$\to$128 and 128$\to$1) with biases, totalling 65,793 parameters per head. The full model contains approximately 11.4 million parameters, including the 11.2 million-parameter shared ResNet-18 backbone.
+
+Training used a batch size of 32. \DIFdelbegin \DIFdel{For each mini-batch, Stage 1 loss was computed on all grains, Stage 2 loss only on non-peloid grains, and Stage 3 loss only on ooid-like grains; the active stage losses were summed with equal weight. }\DIFdelend Final class assignment used hard hierarchical routing with fixed thresholds of 0.5 at all three heads. Thus, grains with $p^{(1)}>0.5$ were classified as peloid; among the remaining grains, those with $p^{(2)}<0.5$ were classified as intraclast; and among ooid-like grains, $p^{(3)}>0.5$ gave ooid while $p^{(3)}\leq0.5$ gave broken ooid. Training augmentations comprised random 90° rotations \DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{and }\DIFaddend horizontal and vertical flips, \DIFdelbegin \DIFdel{and modest brightness /contrast perturbations, followed by }\DIFdelend \DIFaddbegin \DIFadd{followed, with probability 0.4, by either a brightness and contrast change (up to $\pm$15\%) or a hue, saturation and value shift (up to 8, 15 and 15 units), and }\DIFaddend ImageNet normalisation. \DIFaddbegin \DIFadd{Thresholds tuned on the validation set were tested as an alternative to the fixed value of 0.5 (Section~\ref{sec:res_thresholds}).
+}\DIFaddend 
+
+\subsubsection{Evaluation Metrics}
+
+Overall accuracy is misleading at this level of class imbalance: a model predicting peloid for every grain achieves 87\% without learning anything useful. Balanced Accuracy \cite{brodersen2010balanced}, the arithmetic mean of per-class recall, is therefore used as the primary metric:
+\begin{equation}
+\text{Balanced Accuracy} = \frac{1}{4}\sum_{c=1}^{4} \frac{TP_c}{TP_c + FN_c}
+\end{equation}
+
+This gives equal weight to \DIFdelbegin \DIFdel{correctly identifying a broken ooid (6 test samples) and a peloid (460 test samples)}\DIFdelend \DIFaddbegin \DIFadd{each class regardless of its size}\DIFaddend , which matches the \DIFdelbegin \DIFdel{scientific objective. Overall Accuracy is also reportedfor completeness. For class-level estimates based on very small sample counts }\DIFdelend \DIFaddbegin \DIFadd{aim of recognising the rare grain types. Overall accuracy and macro-F1, the mean of the per-class F1 scores, are also reported; unlike balanced accuracy, macro-F1 also penalises false positives of the rare classes. Results are given as mean $\pm$ standard deviation over the ten splits. Two models are compared with the paired Wilcoxon signed-rank test on their ten per-split values. For counts on a single test set, such as its six broken ooids}\DIFaddend , \DIFdelbegin \DIFdel{particularly the 6 broken ooid test instances, }\DIFdelend the 95\% Wilson confidence interval is \DIFdelbegin \DIFdel{wide: a recall of 5/6 spans }%DIFDELCMD < [%%%
+\DIFdel{44\%--97\%}%DIFDELCMD < ]%%%
+\DIFdel{.
+Comparisons between models on this class alone are not statistically reliable.
+}\DIFdelend \DIFaddbegin \DIFadd{given.
+}\DIFaddend 
+
+
+
+\section{Results}
+\label{sec:res}
+\DIFdelbegin %DIFDELCMD < \subsection{Performance of the Full Model}
+%DIFDELCMD < %%%
+\DIFdel{On the 529-grain held-out test set, the full model (hierarchical ResNet-18 with four-phase staged training, 15$\times$ oversampling, }\DIFdelend \DIFaddbegin 
+
+\subsection{Performance of the Final Model}
+\label{sec:res_final}
+\DIFadd{Table~\ref{tab:final} reports the final model (whole-grain patches, class-weighted loss, joint training }\DIFaddend and inference-time augmentation) \DIFdelbegin \DIFdel{achieves 83.5}\DIFdelend \DIFaddbegin \DIFadd{on ten splits that were not used during model development. It reaches 80.3 $\pm$ 5.7}\DIFaddend \% balanced accuracy and \DIFdelbegin \DIFdel{92.1}\DIFdelend \DIFaddbegin \DIFadd{88.9 $\pm$ 3.8}\DIFaddend \% overall accuracy. Per-class recall is \DIFdelbegin \DIFdel{93.7}\DIFdelend \DIFaddbegin \DIFadd{89.4 $\pm$ 4.4}\DIFaddend \% for peloids\DIFdelbegin \DIFdel{(431/460), 85.7}\DIFdelend \DIFaddbegin \DIFadd{, 92.4 $\pm$ 5.9}\DIFaddend \% for ooids\DIFdelbegin \DIFdel{(36/42), 83.3\% for broken ooids (5/6), and 71.4\%for intraclasts (}\DIFdelend \DIFaddbegin \DIFadd{, 79.5 $\pm$ 7.1\% for intraclasts and 60.0 $\pm$ 27.4\% for broken ooids. The same network trained with focal loss, }\DIFaddend 15\DIFdelbegin \DIFdel{/21). Per-class precision, calculated from Table~\ref{tab:confusion}, is 98.6\% for peloids, 73.5\% for ooids, 55.6\% for broken ooids, and 44.1\%for intraclasts. A flat ResNet-18 baseline reaches a higher balanced accuracy on this split; this comparison is reported in Section~\ref{sec:results_baselines}. }\DIFdelend \DIFaddbegin \DIFadd{$\times$ oversampling and the four-phase curriculum on centroid patches reached 75.0 $\pm$ 6.3\%, and the final model was better on all ten splits ($p = 0.002$). A flat model trained in the same way as the final model reached 79.8 $\pm$ 5.6\% ($p = 0.62$).
+}\DIFaddend 
+
+\DIFaddbegin \DIFadd{Macro-F1 was similar for the final model and the curriculum-trained network (66.8\% and 65.8\%) and highest for the flat model trained with plain cross-entropy (73.2\%). This flat model rarely predicts the rare classes: it misses about half of the intraclasts (recall 48.1\%), but it also produces few false alarms. }\DIFaddend Table~\ref{tab:confusion} \DIFdelbegin \DIFdel{shows }\DIFdelend \DIFaddbegin \DIFadd{gives }\DIFaddend the confusion matrix \DIFdelbegin \DIFdel{for the full model . }\DIFdelend \DIFaddbegin \DIFadd{of the final model summed over the ten splits. The most frequent error is peloids predicted as intraclasts (32 per split on average), so only 33\% of the intraclast predictions are correct. }\DIFaddend Figure~\ref{fig:pr_curves} shows \DIFdelbegin \DIFdel{per-class Precision-Recall curves evaluated on the test set using continuous probability scores. Consistent with the class-level recall values, the dominant source of confusion involves peloid and intraclast predictions, whereas broken ooidsare identified correctly in five of the six test instances}\DIFdelend \DIFaddbegin \DIFadd{the precision--recall curves. The average precision over the ten splits is 1.00 for peloids, 0.93 $\pm$ 0.03 for ooids, 0.66 $\pm$ 0.08 for intraclasts and 0.64 $\pm$ 0.21 for broken ooids}\DIFaddend .
+
+\DIFdelbegin %DIFDELCMD < \begin{table}
+%DIFDELCMD < \centering
+%DIFDELCMD < \caption{Confusion matrix for the full model: hierarchical ResNet-18 with four-phase staged training, 15$\times$ oversampling, and inference-time augmentation. Rows are true classes; columns are predicted classes.}
+%DIFDELCMD < \label{tab:confusion}
+%DIFDELCMD < \begin{tabular}%{\tblwidth}
+%DIFDELCMD < {@{}lcccc@{}}
+%DIFDELCMD < \toprule
+%DIFDELCMD < \textbf{Actual $\backslash$ Predicted} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < \textbf{Peloid}       & 431 & 11 & 0 & 18 \\
+%DIFDELCMD < \textbf{Ooid}         &   3 & 36 & 3 &  0 \\
+%DIFDELCMD < \textbf{Broken ooid}  &   0 &  0 & 5 &  1 \\
+%DIFDELCMD < \textbf{Intraclast}   &   3 &  2 & 1 & 15 \\
+%DIFDELCMD < \bottomrule
+%DIFDELCMD < \end{tabular}
+%DIFDELCMD < \end{table}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \begin{table*}[t]
+\centering
+\caption{Test results on ten splits that were not used during model development (mean $\pm$ standard deviation over the splits; inference-time augmentation for all models). BA: balanced accuracy; OA: overall accuracy; per-class values are recall. $p$: paired Wilcoxon signed-rank test of BA against the final model.}
+\label{tab:final}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllccccccccc}
+\toprule
+\textbf{Model} & \textbf{Patches} & \textbf{Loss and training} & \textbf{BA} & \textbf{OA} & \textbf{Macro-F1} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} & $\boldsymbol{p}$ \\
+\midrule
+Hierarchical (final model) & Whole grain & Class-weighted BCE & 80.3 $\pm$ 5.7 & 88.9 $\pm$ 3.8 & 66.8 $\pm$ 4.6 & 89.4 $\pm$ 4.4 & 92.4 $\pm$ 5.9 & 60.0 $\pm$ 27.4 & 79.5 $\pm$ 7.1 & -- \\
+Flat & Whole grain & Class-weighted CE & 79.8 $\pm$ 5.6 & 89.5 $\pm$ 5.3 & 68.8 $\pm$ 7.3 & 90.5 $\pm$ 6.4 & 89.0 $\pm$ 5.2 & 63.3 $\pm$ 23.3 & 76.2 $\pm$ 9.0 & 0.62 \\
+Hierarchical & Centroid & Focal + 15$\times$ oversampling + curriculum & 75.0 $\pm$ 6.3 & 88.5 $\pm$ 5.2 & 65.8 $\pm$ 7.0 & 90.2 $\pm$ 6.1 & 82.4 $\pm$ 7.5 & 53.3 $\pm$ 23.3 & 74.3 $\pm$ 15.4 & 0.002 \\
+Flat & Centroid & Cross-entropy & 71.0 $\pm$ 6.0 & 94.4 $\pm$ 0.9 & 73.2 $\pm$ 4.6 & 98.0 $\pm$ 1.1 & 84.5 $\pm$ 5.3 & 53.3 $\pm$ 24.6 & 48.1 $\pm$ 15.5 & 0.002 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\DIFaddend 
+
+\DIFaddbegin \begin{table}[t]
+\centering
+\caption{Confusion matrix of the final model, summed over the ten test sets of Table~\ref{tab:final}. Rows are true classes; columns are predicted classes. The last row gives the precision of each predicted class.}
+\label{tab:confusion}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Actual $\backslash$ Predicted} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} \\
+\midrule
+\textbf{Peloid} & 4{,}113 & 124 & 39 & 324 \\
+\textbf{Ooid} & 8 & 388 & 16 & 8 \\
+\textbf{Broken ooid} & 0 & 20 & 36 & 4 \\
+\textbf{Intraclast} & 19 & 18 & 6 & 167 \\
+\midrule
+\textit{Precision (\%)} & 99.3 & 70.5 & 37.1 & 33.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DIFaddend \begin{figure*}[t]
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=0.92\textwidth]{figs/fig4_pr_curves.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=0.92\textwidth]{figs/fig4_pr_final.pdf}
+\DIFaddendFL \caption{Per-class \DIFdelbeginFL \DIFdelFL{Precision-Recall }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{precision--recall }\DIFaddendFL curves \DIFdelbeginFL \DIFdelFL{for }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{of }\DIFaddendFL the \DIFdelbeginFL \DIFdelFL{full }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{final }\DIFaddendFL model\DIFdelbeginFL \DIFdelFL{on }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{, with }\DIFaddendFL the \DIFdelbeginFL \DIFdelFL{529-grain }\DIFdelendFL test \DIFdelbeginFL \DIFdelFL{set. Each subplot shows }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{sets of }\DIFaddendFL the \DIFdelbeginFL \DIFdelFL{curve for one class against the random-classifier baseline (}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{ten final splits pooled. The }\DIFaddendFL dashed line \DIFdelbeginFL \DIFdelFL{, equal to }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{is the }\DIFaddendFL class prevalence\DIFdelbeginFL \DIFdelFL{in the test set)}\DIFdelendFL . AP\DIFdelbeginFL \DIFdelFL{denotes Average Precision (area under }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{: average precision, mean $\pm$ standard deviation over }\DIFaddendFL the \DIFdelbeginFL \DIFdelFL{curve)}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{ten splits}\DIFaddendFL .\DIFdelbeginFL \DIFdelFL{The narrow curves for broken ooid and intraclast reflect the small number of positive test instances for those classes.}\DIFdelendFL }
+\label{fig:pr_curves}
+\end{figure*}
+
+\DIFdelbegin %DIFDELCMD < \subsection{Ablation Experiments}
+%DIFDELCMD < \label{sec:results_ablation}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{To identify the contribution of each design choice, the proposed framework was evaluated through a sequential ablation study in which components were added one at a time. Table~\ref{tab:ablation} summarises the effect of progressively adding each component to the hierarchical base architecture.
+}%DIFDELCMD < 
+
+%DIFDELCMD < \begin{table*}[t]
+%DIFDELCMD < \centering
+%DIFDELCMD < \caption{Per-class recall on the 529-grain held-out test set as pipeline components are added sequentially. Balanced Accuracy (BA) is the arithmetic mean of the four per-class recall values. Overall Accuracy (OA) is included for reference. Bold entries indicate the best result among hierarchical configurations in each column. $^\dag$The flat baseline's 100\% broken ooid recall rests on 6 out of 6 test instances; the 95\% Wilson confidence interval is [61\%--100\%].}
+%DIFDELCMD < \label{tab:ablation}
+%DIFDELCMD < \resizebox{\textwidth}{!}{%
+%DIFDELCMD < \begin{tabular}{lcccccc}
+%DIFDELCMD < \toprule
+%DIFDELCMD < \textbf{Model} & \textbf{Peloid (N=460)} & \textbf{Ooid (N=42)} & \textbf{Broken ooid (N=6)} & \textbf{Intraclast (N=21)} & \textbf{BA} & \textbf{OA} \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < Flat ResNet-18, cross-entropy (baseline)$^\dag$ & 449 (97.6\%) & 37 (88.1\%) & 6 (100\%)  & 13 (61.9\%)  & 86.9\%       & 95.5\% \\
+%DIFDELCMD < Hierarchical ResNet-18, no oversampling         & 442 (96.1\%) & 33 (78.6\%) & 1 (16.7\%) & 13 (61.9\%)  & 63.3\%       & 92.4\% \\
+%DIFDELCMD < + 15$\times$ oversampling                        & \textbf{454 (98.7\%)} & 35 (83.3\%) & 4 (66.7\%) & 13 (61.9\%) & 77.7\%       & 95.7\% \\
+%DIFDELCMD < + 15$\times$ oversampling + TTA                  & \textbf{454 (98.7\%)} & \textbf{37 (88.1\%)} & 4 (66.7\%) & 14 (66.7\%) & 80.0\%       & \textbf{96.2\%} \\
+%DIFDELCMD < + Staged training + oversampling + TTA \textbf{(full model)} & 431 (93.7\%) & 36 (85.7\%) & \textbf{5 (83.3\%)} & \textbf{15 (71.4\%)} & \textbf{83.5\%}  & 92.1\% \\
+%DIFDELCMD < \bottomrule
+%DIFDELCMD < \end{tabular}%
+%DIFDELCMD < }
+%DIFDELCMD < \end{table*}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The hierarchical network without oversampling recovers only 16.7\% of broken ooid instances (one grain out of six), despite having the same branching structure, stage-wise Focal Loss, and pre-trained backbone as the full model. Adding 15$\times$ targeted oversampling raises broken ooid recall to 66.7\% in a single step and lifts }\DIFdelend \DIFaddbegin \subsection{Whole-Grain and Centroid Patches}
+\label{sec:res_patches}
+\DIFadd{Table~\ref{tab:patches} compares the two cropping methods on the ten development splits, with flat and hierarchical models trained with the class-weighted loss. Cropping around the whole grain raised }\DIFaddend balanced accuracy from \DIFdelbegin \DIFdel{63.3\% }\DIFdelend \DIFaddbegin \DIFadd{80.5 }\DIFaddend to \DIFdelbegin \DIFdel{77.7\% .
+}\DIFdelend \DIFaddbegin \DIFadd{83.9\% for the flat model ($p = 0.027$) and from 80.7 to 83.7\% for the hierarchical model ($p = 0.037$). Most of the gain came from ooids, whose recall rose from 83--87\% to 92--93\%. The gain on the validation sets was smaller (0.1 to 3.0 points), so the test-set gain may be somewhat optimistic. The number of peloids predicted as intraclasts did not decrease.
+}\DIFaddend 
+
+\DIFdelbegin \DIFdel{Adding inference-time augmentation on top of oversampling improves ooid recall from 83.3\% to 88.1\% and intraclast recall from 61.9\% to 66.7\%, raising balanced accuracy to 80.0\%. While the gains from inference-time augmentation are modest, further improvements are obtained once the staged training curriculum is introduced. The full model , which adds the four-phase staged training curriculum , achieves 83.5\%balanced accuracy. Peloid recall drops from 98.7\% to 93.7\% relative to the oversampling-only configuration, while broken ooid recall rises from 66.7\%to 83.3\% and intraclast recall from 66.7\% to 71.4\%. }\DIFdelend \DIFaddbegin \begin{table*}[t]
+\centering
+\caption{Centroid patches (fixed 96$\times$96 pixel window around the grain centre) and whole-grain patches (square around the whole grain, resized to 96$\times$96 pixels), both with the class-weighted loss. Mean $\pm$ standard deviation over the ten development splits. P$\to$I: peloids predicted as intraclasts per test set. $p$: paired Wilcoxon test of BA against the same model with centroid patches.}
+\label{tab:patches}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Model} & \textbf{Patches} & \textbf{BA} & \textbf{Macro-F1} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} & \textbf{P$\to$I} & $\boldsymbol{p}$ \\
+\midrule
+Flat & Centroid & 80.5 $\pm$ 4.7 & 66.8 $\pm$ 8.3 & 89.3 $\pm$ 5.1 & 82.9 $\pm$ 7.9 & 70.0 $\pm$ 15.3 & 80.0 $\pm$ 7.0 & 30.3 & -- \\
+Flat & Whole grain & 83.9 $\pm$ 3.7 & 68.0 $\pm$ 4.3 & 88.1 $\pm$ 2.8 & 91.9 $\pm$ 3.4 & 75.0 $\pm$ 14.2 & 80.5 $\pm$ 8.5 & 36.1 & 0.027 \\
+Hierarchical & Centroid & 80.7 $\pm$ 5.1 & 68.9 $\pm$ 5.7 & 90.6 $\pm$ 3.3 & 86.9 $\pm$ 6.0 & 68.3 $\pm$ 18.3 & 77.1 $\pm$ 9.7 & 27.5 & -- \\
+Hierarchical & Whole grain & 83.7 $\pm$ 4.0 & 70.4 $\pm$ 5.6 & 90.5 $\pm$ 4.6 & 93.3 $\pm$ 3.5 & 73.3 $\pm$ 14.1 & 77.6 $\pm$ 9.5 & 27.0 & 0.037 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\DIFaddend 
+
+\subsection{Comparison with Baselines}
+\DIFdelbegin %DIFDELCMD < \label{sec:results_baselines}
+%DIFDELCMD < %%%
+\DIFdel{To assess the effectiveness of the proposed hierarchical framework, its performance was compared with two baseline approaches representing conventional machine-learning and standard deep-learning pipelines. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The first baseline is the SAM-based pilot introduced }\DIFdelend \DIFaddbegin \label{sec:res_baselines}
+\DIFadd{Table~\ref{tab:baselines} compares flat models trained with common remedies for class imbalance with the hierarchical model, all with centroid patches on the ten development splits. The hierarchical model trained with focal loss, oversampling and the curriculum reached 76.2 $\pm$ 4.8\%. A flat model with class-weighted cross-entropy reached 80.5 $\pm$ 4.7\% and was better ($p = 0.037$), while focal loss alone gave the lowest result (71.1 $\pm$ 8.8\%). When the hierarchical model was trained with the same class-weighted loss, it reached 80.7 $\pm$ 5.1\%, the same as the flat model. The difference between the models therefore comes from the training method and not from the hierarchy. The SAM and XGBoost pilot study described }\DIFaddend in the Introduction \DIFdelbegin \DIFdel{. It combines the Segment Anything Model~\cite{kirillov2023sam} for zero-shot grain segmentation with an XGBoost classifier~\cite{chen2016xgboost} trained on 65 hand-crafted geometric, textural, and colorimetric features extracted from the resulting masks. Evaluated on a separate image-level hold-out split, it achieves }\DIFdelend \DIFaddbegin \DIFadd{reached }\DIFaddend 80.9\DIFdelbegin \DIFdel{\% balanced accuracy , with ooid precision 48.7\% and intraclast precision 24.7\% . Because this evaluation used a different data split from the annotation-level split used for all deep learning experiments, per-class recall figures are not directly comparable and are omitted from Table~\ref{tab:ablation}; the 80.9\%figure is reported here for context only.
+}\DIFdelend \DIFaddbegin \DIFadd{\% balanced accuracy on a different, image-level split and is not directly comparable.
+}\DIFaddend 
+
+\DIFdelbegin \DIFdel{While the SAM+XGBoost pipeline provides historical context for the development of the proposed framework, a more direct comparison is obtained using a conventional flat ResNet-18 trained on the same annotation-level split as the hierarchical model. Table~\ref{tab:ablation} summarises the performance of the flat baseline together with the successive hierarchical configurations evaluated in the ablation study.
+}\DIFdelend \DIFaddbegin \begin{table*}[t]
+\centering
+\caption{Flat baselines and the hierarchical model with centroid patches. Mean $\pm$ standard deviation over the ten development splits. $p$: paired Wilcoxon test of BA against the hierarchical model trained with focal loss, oversampling and the curriculum.}
+\label{tab:baselines}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Model} & \textbf{Loss and training} & \textbf{BA} & \textbf{Macro-F1} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} & $\boldsymbol{p}$ \\
+\midrule
+Flat & Cross-entropy & 73.8 $\pm$ 9.4 & 74.7 $\pm$ 8.3 & 98.0 $\pm$ 1.0 & 83.1 $\pm$ 7.2 & 58.3 $\pm$ 26.4 & 55.7 $\pm$ 12.9 & 0.19 \\
+Flat & Class-weighted cross-entropy & 80.5 $\pm$ 4.7 & 66.8 $\pm$ 8.3 & 89.3 $\pm$ 5.1 & 82.9 $\pm$ 7.9 & 70.0 $\pm$ 15.3 & 80.0 $\pm$ 7.0 & 0.037 \\
+Flat & Focal loss & 71.1 $\pm$ 8.8 & 72.7 $\pm$ 7.3 & 98.1 $\pm$ 0.8 & 82.1 $\pm$ 8.9 & 55.0 $\pm$ 27.3 & 49.0 $\pm$ 14.4 & 0.027 \\
+Flat & Cross-entropy + oversampling & 77.4 $\pm$ 6.2 & 71.2 $\pm$ 6.9 & 94.4 $\pm$ 2.9 & 80.0 $\pm$ 10.5 & 61.7 $\pm$ 13.7 & 73.3 $\pm$ 20.0 & 0.70 \\
+Flat & Focal loss + oversampling & 75.4 $\pm$ 7.1 & 66.7 $\pm$ 7.1 & 91.9 $\pm$ 3.8 & 77.9 $\pm$ 11.7 & 61.7 $\pm$ 23.6 & 70.0 $\pm$ 11.2 & 0.70 \\
+Flat & SMOTE on features + logistic regression & 72.8 $\pm$ 7.2 & 74.7 $\pm$ 6.0 & 97.9 $\pm$ 0.8 & 85.7 $\pm$ 5.3 & 58.3 $\pm$ 18.0 & 49.0 $\pm$ 16.7 & 0.11 \\
+Hierarchical & Focal + 15$\times$ oversampling + curriculum & 76.2 $\pm$ 4.8 & 67.5 $\pm$ 5.1 & 92.1 $\pm$ 2.9 & 80.5 $\pm$ 10.5 & 60.0 $\pm$ 17.9 & 72.4 $\pm$ 10.5 & -- \\
+Hierarchical & Class-weighted BCE & 80.7 $\pm$ 5.1 & 68.9 $\pm$ 5.7 & 90.6 $\pm$ 3.3 & 86.9 $\pm$ 6.0 & 68.3 $\pm$ 18.3 & 77.1 $\pm$ 9.7 & 0.049 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\DIFaddend 
+
+\DIFdelbegin \DIFdel{The second baseline is a flat ResNet-18 with a four-class softmax output trained with standard cross-entropy loss, without hierarchical structure, oversampling, or Focal Loss. On the test set it achieves 86.9\% balanced accuracy and 95.5\% overall accuracy, with per-class recall of 97.6\% for peloids, 88.1\% for ooids, 100}\DIFdelend \DIFaddbegin \subsection{Oversampling Factor}
+\label{sec:res_oversampling}
+\DIFadd{Table~\ref{tab:oversampling} shows the hierarchical model with each broken ooid repeated $K$ times. With a fixed epoch length of 27 batches, balanced accuracy ranged from 74.6}\DIFaddend \% (\DIFdelbegin \DIFdel{6/6)for broken ooids, }\DIFdelend \DIFaddbegin \DIFadd{$K=15$) to 77.8\% ($K=30$) without a trend. The difference between $K=30$ }\DIFaddend and \DIFdelbegin \DIFdel{61.9}\DIFdelend \DIFaddbegin \DIFadd{$K=15$ ($p = 0.049$) is not significant once the five comparisons are taken into account. With the natural epoch length the range was 73.9--79.2\%, again without a trend. Broken-ooid recall varied between 53\% and 68\% with standard deviations of 15 to 29 points. The gap between training and validation balanced accuracy was between 8 and 11 points for all factors, so higher factors did not increase overfitting.
+}
+
+\begin{table}[t]
+\centering
+\caption{Hierarchical model (focal loss, curriculum, centroid patches) with each broken ooid repeated $K$ times. Mean $\pm$ standard deviation over the ten development splits. The natural epoch length grows with $K$; the fixed length is 27 batches for every $K$. Gap: training minus validation BA. $p$: paired Wilcoxon test of BA (fixed length) against $K=15$.}
+\label{tab:oversampling}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{cccccccc}
+\toprule
+$\boldsymbol{K}$ & \textbf{Batches} & \textbf{BA, natural} & \textbf{BA, fixed} & \textbf{Broken ooid} & \textbf{Gap} & $\boldsymbol{p}$ \\
+\midrule
+1 & 12 & 73.9 $\pm$ 6.1 & 76.1 $\pm$ 6.6 & 53.3 $\pm$ 15.3 & 11.3 & 0.56 \\
+5 & 17 & 79.2 $\pm$ 6.9 & 75.7 $\pm$ 5.1 & 55.0 $\pm$ 15.8 & 8.9 & 0.70 \\
+10 & 22 & 78.1 $\pm$ 4.8 & 76.5 $\pm$ 8.3 & 56.7 $\pm$ 28.5 & 10.4 & 0.49 \\
+15 & 27 & 74.6 $\pm$ 5.0 & 74.6 $\pm$ 5.0 & 53.3 $\pm$ 17.2 & 8.9 & -- \\
+20 & 33 & 75.4 $\pm$ 6.4 & 76.5 $\pm$ 4.8 & 68.3 $\pm$ 24.2 & 7.8 & 0.77 \\
+30 & 43 & 75.5 $\pm$ 7.4 & 77.8 $\pm$ 4.6 & 63.3 $\pm$ 17.2 & 8.4 & 0.049 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Training Schedule}
+\label{sec:res_curriculum}
+\DIFadd{Table~\ref{tab:curriculum} compares the four-phase curriculum with joint training and with schedules that leave out one phase. Joint training reached 78.2 $\pm$ 6.1\%, against 74.6 $\pm$ 5.0}\DIFaddend \% for \DIFdelbegin \DIFdel{intraclasts. The 100\% broken ooid recall should be interpreted cautiously because it is based on only six test instances, and }\DIFdelend the \DIFdelbegin \DIFdel{95\% Wilson confidence interval for 6/6 spans }%DIFDELCMD < [%%%
+\DIFdel{61\%--100\%}%DIFDELCMD < ]%%%
+\DIFdel{. This result does not by itself show that the flat model has learned a stable broken-ooid representation. The flat model's intraclast recall of 61.9\%is lower than that achieved by the full hierarchical model (71.4\%).
+To test whether this ranking holds beyond a single split, both models were retrained and evaluated on }\DIFdelend \DIFaddbegin \DIFadd{full curriculum, and was better on 8 of the }\DIFaddend 10 \DIFdelbegin \DIFdel{repeated stratified splits. Across these splits}\DIFdelend \DIFaddbegin \DIFadd{splits, although the difference was not significant ($p = 0.064$). Leaving out a single phase did not lower balanced accuracy consistently. With the full schedule, the checkpoint with the best validation balanced accuracy came from Phase~4 on five splits, from Phase~3 on three splits and from Phases~1 and~2 on one split each.
+}
+
+\begin{table*}[t]
+\centering
+\caption{Training schedules for the hierarchical model (focal loss, 15$\times$ oversampling, centroid patches). Mean $\pm$ standard deviation over the ten development splits. Better on: number of splits on which the schedule reached a higher BA than the four-phase schedule; $p$: paired Wilcoxon test against the four-phase schedule. Best checkpoint: phase in which the checkpoint with the highest validation BA was found, with the number of splits in brackets.}
+\label{tab:curriculum}
+\begin{tabular}{lccccl}
+\toprule
+\textbf{Schedule} & \textbf{BA} & \textbf{Broken ooid} & \textbf{Better on} & $\boldsymbol{p}$ & \textbf{Best checkpoint} \\
+\midrule
+Four phases (1--4) & 74.6 $\pm$ 5.0 & 53.3 $\pm$ 17.2 & -- & -- & 1 (1), 2 (1), 3 (3), 4 (5) \\
+Joint training, no phases & 78.2 $\pm$ 6.1 & 60.0 $\pm$ 21.1 & 8/10 & 0.064 & -- \\
+Without phase 1 & 79.3 $\pm$ 6.6 & 70.0 $\pm$ 13.1 & 7/10 & 0.064 & 3 (8), 4 (2) \\
+Without phase 2 & 75.3 $\pm$ 7.9 & 53.3 $\pm$ 24.6 & 7/10 & 0.70 & 1 (2), 3 (3), 4 (5) \\
+Without phase 3 & 74.3 $\pm$ 7.9 & 51.7 $\pm$ 24.2 & 5/10 & 0.77 & 1 (3), 2 (4), 4 (3) \\
+Without phase 4 & 77.7 $\pm$ 5.8 & 65.0 $\pm$ 20.0 & 7/10 & 0.16 & 2 (4), 3 (6) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Decision Thresholds}
+\label{sec:res_thresholds}
+\DIFadd{For each development split, }\DIFaddend the \DIFdelbegin \DIFdel{flat baseline reached 72.83\% $\pm$ 7.96\% balanced accuracy and the hierarchical model with inference-time augmentation 75.51\% $\pm$ 6.00\%. The flat model's }\DIFdelend \DIFaddbegin \DIFadd{thresholds of the three heads were searched on the validation set (0.05 to 0.95 in steps of 0.05) and applied once to the test set (Table~\ref{tab:thresholds}). Tuning raised balanced accuracy from 76.2 to 79.0\% on average and was better on 7 of the 10 splits ($p = 0.049$). The selected thresholds varied widely between splits (0.45--0.85 for Stage~1, 0.30--0.80 for Stage~2 and 0.45--0.95 for Stage~3), because each validation set contains only about 20 intraclasts and 6 broken ooids. On the seed-42 split, tuning lowered test balanced accuracy from 83.5 to 75.5\%. We therefore keep the fixed threshold of 0.5.
+}
+
+\begin{table}[t]
+\centering
+\caption{Thresholds of the three heads selected on the validation set of each development split, and test BA with the fixed threshold of 0.5 and with the selected thresholds (hierarchical model with focal loss, oversampling and the curriculum). $t_1$, $t_2$, $t_3$: thresholds of Stages 1, 2 and 3.}
+\label{tab:thresholds}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Split} & $\boldsymbol{t_1}$ & $\boldsymbol{t_2}$ & $\boldsymbol{t_3}$ & \textbf{BA, 0.5} & \textbf{BA, tuned} \\
+\midrule
+1 & 0.65 & 0.50 & 0.70 & 83.7 & 84.5 \\
+2 & 0.50 & 0.80 & 0.90 & 75.3 & 73.5 \\
+3 & 0.45 & 0.45 & 0.75 & 72.0 & 80.8 \\
+4 & 0.60 & 0.50 & 0.50 & 77.3 & 79.3 \\
+5 & 0.55 & 0.65 & 0.95 & 75.3 & 81.5 \\
+6 & 0.65 & 0.30 & 0.95 & 68.2 & 75.6 \\
+7 & 0.70 & 0.50 & 0.50 & 80.6 & 80.1 \\
+8 & 0.55 & 0.45 & 0.60 & 80.0 & 79.5 \\
+9 & 0.85 & 0.50 & 0.45 & 71.1 & 75.2 \\
+10 & 0.65 & 0.65 & 0.50 & 78.9 & 79.5 \\
+\midrule
+\multicolumn{4}{l}{Mean $\pm$ SD} & 76.2 $\pm$ 4.8 & 79.0 $\pm$ 3.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Broken Ooids}
+\label{sec:res_broken}
+\DIFadd{With six broken ooids per test set, one grain changes recall by 16.7 points. Over the ten final splits, }\DIFaddend broken-ooid \DIFdelbegin \DIFdel{recall ranged }\DIFdelend \DIFaddbegin \DIFadd{recall of the final model was 60.0 $\pm$ 27.4\%, ranging }\DIFaddend from 16.7\% to 100\% \DIFdelbegin \DIFdel{, so its 6/6 result on the original split reflects a favourable draw rather than a stable property. }\DIFdelend \DIFaddbegin \DIFadd{between splits. The other models in Table~\ref{tab:final} reached 53--63\% on average, with standard deviations of 23 to 27 points. None of the models we tested recognises broken ooids reliably with the 29 examples available.
+}\DIFaddend 
+
+%DIF < %=============================================================
+\DIFaddbegin \subsection{Error Analysis}
+\label{sec:res_errors}
+\DIFadd{Table~\ref{tab:errors} groups the peloids predicted as intraclasts by the resolution of the micrograph they come from. In the five micrographs taken at 0.28 pixels per $\mu$m, 2.0\% of the peloids were predicted as intraclasts; in the six micrographs taken at 1.54 pixels per $\mu$m, 44.5\% were. These six micrographs contain no intraclasts at all. They provide 5\% of the test peloids but 34\% of the peloid-to-intraclast errors. Within each resolution group, the larger peloids were misclassified much more often than the smaller ones. In physical size, the misclassified peloids (median equivalent diameter 139~$\mu$m) are only slightly larger than the correctly classified ones (114~$\mu$m) and much smaller than the intraclasts (258~$\mu$m). The errors therefore follow the number of pixels a grain covers in the micrograph, which depends on both its size and the image resolution.
+}\DIFaddend 
+
+\DIFaddbegin \begin{table}[t]
+\centering
+\caption{Peloids predicted as intraclasts by the final model, grouped by the resolution of the source micrograph (ten final splits pooled). Intraclasts: number of intraclasts in the whole dataset from these micrographs. Peloids: test peloids per split. P$\to$I: percentage of peloids predicted as intraclasts, for all peloids and for the smaller and larger half of the peloids in each group (split at the median equivalent diameter). Share: percentage of all peloid-to-intraclast errors.}
+\label{tab:errors}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{px/$\mu$m} & \textbf{Images} & \textbf{Intraclasts} & \textbf{Peloids} & \textbf{P$\to$I} & \textbf{Smaller} & \textbf{Larger} & \textbf{Share} \\
+\midrule
+0.28 & 5 & 41 & 275 & 2.0 & 0.0 & 4.0 & 17 \\
+0.55--0.58 & 7 & 62 & 160 & 9.9 & 0.8 & 19.1 & 49 \\
+1.54 & 6 & 0 & 25 & 44.5 & 33.3 & 55.6 & 34 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\DIFadd{Figure~\ref{fig:gradcam} shows Grad-CAM maps of the final model for correctly and incorrectly classified peloids and intraclasts from one of the final splits. The maps are coarse and do not show a consistent pattern. In several grains the strongest response lies on or just outside the grain outline. For the deciding head, 56--60\% of the map lies inside the grain on average, both for correct predictions and for peloids predicted as intraclasts, while the grain covers 42--49\% of the patch. The maps do not point to a specific internal feature that leads the model to call a peloid an intraclast.
+}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/fig_gradcam_final.pdf}
+\caption{\DIFaddFL{Grad-CAM maps of the final model (one of the final splits) for correctly classified peloids and intraclasts and for the two directions of the peloid--intraclast error. Each pair shows the patch and the map of the head that made the deciding call (S1: Stage~1; S2: Stage~2). White line: grain outline. In-grain: share of the map inside the outline.}}
+\label{fig:gradcam}
+\end{figure*}
+
+\DIFaddend \section{Interpretation and Discussion}
+\label{sec:dis}
+%%=============================================================
+
+\DIFdelbegin %DIFDELCMD < \subsection{The Role of Each Pipeline Component}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The ablation results indicate a ranking of importance among the pipeline components.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Oversampling has the largest effect among the components tested. Without it, the hierarchical base model recovers only 16.7\% of broken ooids despite having the branching architecture, stage-wise Focal Loss, and pre-trained backbone of the full model. Architecture alone cannot compensate for the near-absence of broken ooid gradient signal when fewer than 20 training examples are available. The }\DIFdelend \DIFaddbegin \subsection{What Mattered and What Did Not}
+\DIFadd{Results from a single split can be misleading for the rare classes. On the seed-42 split, for example, adding }\DIFaddend 15$\times$ \DIFdelbegin \DIFdel{oversampling factor provides the Stage 3 head with sufficient training signal to learn a decision boundary.
+}%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \DIFadd{oversampling to the hierarchical model raised broken-ooid recall from one to four of the six test grains, but over ten splits the oversampling factor had no measurable effect. With six broken ooids and 21 intraclasts in a test set, one grain changes recall by 16.7 and 4.8 points, so differences of this size between single runs can arise by chance. Over repeated splits, focal loss and the curriculum also had no measurable positive effect, while class weighting and whole-grain cropping did. The cropping result suggests that the fixed window removed information the model needs, in particular the outline of large grains. }\DIFaddend Inference-time \DIFdelbegin \DIFdel{augmentation contributes independently of oversampling, primarily by stabilizing predictions for grains near decision boundaries. The most consistent beneficiary is the ooid class, where recall improves by 4--5 percentage points. This is consistent with the rotationally symmetric nature of the ooid cortex: a network that learned orientation-specific edge patterns during training classifies the same grain more confidently once those orientations are averaged. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The staged training curriculum has a smaller but broader effect across classes. It does not dramatically change any single class's recall but improves balance across all four classes simultaneously. By directing the backbone's gradient updates toward the fine-grained distinctions between ooid-like grains and intraclasts during Phase 3, the curriculum improves intraclast recall from 66.7\% to 71.4\% while simultaneously raising broken ooid recall from 66.7\% to 83.3\%. The cost is a reduction in peloid recall from 98.7\% to 93.7\%}\DIFdelend \DIFaddbegin \DIFadd{augmentation is kept because grain images have no natural orientation and it costs little, but its effect was not tested separately over repeated splits}\DIFaddend .
+
+\DIFdelbegin %DIFDELCMD < \subsection{Comparison with the Flat Baseline}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The flat ResNet-18 achieves a higher balanced accuracy (86.9\%) than the full hierarchical model (83.5\%) on this test split, and a higher overall accuracy (95.5\% vs.\ 92.1\%). This difference is driven entirely by broken ooid recall: the flat model correctly classifies all six broken ooid test instances, while the hierarchical model classifies five. As noted above, the 95\% Wilson confidence interval for a 6/6 result spans }%DIFDELCMD < [%%%
+\DIFdel{61\%--100\%}%DIFDELCMD < ]%%%
+\DIFdel{; a single different outcome would reverse the ranking. The hierarchical model 's advantage in intraclast recall (71.4\% vs. \ 61.9\%), based on 21 test instances, is more stable. Over 10 repeated stratified splits}\DIFdelend \DIFaddbegin \subsection{Hierarchical and Flat Models}
+\DIFadd{When both were trained with the class-weighted loss}\DIFaddend , the hierarchical \DIFdelbegin \DIFdel{model achieves the higher mean Balanced Accuracy (Section~\ref{sec:results_baselines}). }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{The flat model's performance on this particular test split does not indicate that it has learned a stable }\DIFdelend \DIFaddbegin \DIFadd{and flat models reached the same balanced accuracy (80.7 and 80.5\% with centroid patches; 80.3 and 79.8\% with whole-grain patches on the final splits). The hierarchy was designed so that the Stage~3 head never receives gradients from peloids, which was expected to help the rare classes. The results do not show this: a flat model with oversampling reached the same }\DIFaddend broken-ooid \DIFdelbegin \DIFdel{representation. With six test instances, one prediction separates 83.3\% from 100\%; the result is split-dependent. The structural argument for the hierarchical design is gradient isolation: in a flat four-class model , the gradient from approximately }\DIFdelend \DIFaddbegin \DIFadd{recall as the hierarchical model (61.7 and 60.0\%). This agrees with \cite{bertinetto2020mistakes} and \cite{sen2022hierarchical}, who found that hierarchies change which errors are made more than how many. The hierarchy is still useful for interpretation, because each error can be traced to one decision. In the final model, most errors occur at Stage~}\DIFaddend 1, \DIFdelbegin \DIFdel{380 peloid training examples flows equally to all output neurons, including the broken ooid neuron. In the hierarchical model , the Stage 3 head, responsible for the intact versus broken decision, receives gradient only from ooid-like grains, approximately 143 training examples (126 intact ooid and 17 broken ooid instances in the training split), never from peloids. Oversampling broken ooids within that sub-population is more effective than oversampling them within the full peloid-dominated training set, because the backbone is not simultaneously being pulled toward peloid-relevant features. }%DIFDELCMD < 
+
+%DIFDELCMD < \subsection{Latent Space Structure}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Figure~\ref{fig:tsne} shows a two-dimensional t-SNE \cite{vandermaaten2008tsne} projection of the 512-dimensional backbone feature vectors for all 529 test-set grains. The clearest feature is the separation between the peloid cluster and the }\DIFdelend \DIFaddbegin \DIFadd{where peloids are sent to the }\DIFaddend non-peloid \DIFdelbegin \DIFdel{classes, consistent with Stage1 learning a reliable boundary during Phase 2 of the staged curriculum. Ooids, broken ooids, and intraclasts occupy an overlapping region, reflecting their morphological similarity and explaining why Stages 2 and 3 are harder problems than Stage 1.
+}\DIFdelend \DIFaddbegin \DIFadd{branch.
+}\DIFaddend 
+
+\DIFdelbegin %DIFDELCMD < \begin{figure*}[t]
+%DIFDELCMD < \centering
+%DIFDELCMD < \includegraphics[width=0.75\textwidth]{figs/fig5_tsne.pdf}
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Two-dimensional t-SNE projection of the 512-dimensional ResNet-18 backbone features for all 529 test-set grains, coloured by true class. Peloids form a broad, dense cluster separated from the non-peloid classes, consistent with the Stage 1 decision boundary. Ooids, broken ooids, and intraclasts occupy an overlapping region.}}
+%DIFAUXCMD
+%DIFDELCMD < \label{fig:tsne}
+%DIFDELCMD < \end{figure*}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend \subsection{The Peloid--Intraclast Confusion and Its Geological Interpretation}
+
+The \DIFdelbegin \DIFdel{organisation of the learned feature space becomes particularly informative when examined alongside the model's most common classification errors. The dominant error in the confusion matrix (18 peloids classified as intraclast, and 3 intraclasts classified }\DIFdelend \DIFaddbegin \DIFadd{most common error of the final model is a peloid predicted as an intraclast (32 per test set on average, against 2 intraclasts predicted }\DIFaddend as peloids)\DIFdelbegin \DIFdel{reflects }\DIFdelend \DIFaddbegin \DIFadd{. This is }\DIFaddend an ambiguity familiar to carbonate sedimentologists. Figure~\ref{fig:misclassifications} shows \DIFdelbegin \DIFdel{representative }\DIFdelend examples of both error directions\DIFdelbegin \DIFdel{from the test set}\DIFdelend .
+
+Peloids and intraclasts can be morphologically indistinguishable when micritisation is advanced. Both may present as sub-rounded grains with structureless micritic fabrics. The defining criterion for an intraclast, the presence of remnant sedimentary fabric or angular reworked edges, becomes increasingly difficult to detect as micritisation progresses \cite{folk1959practical,flugel2010}. Human analysts working with comparable material encounter the same boundary, and many published petrographic descriptions acknowledge it explicitly as a zone of interpretive uncertainty.
+
+The \DIFdelbegin \DIFdel{direction of the model's errors is also consistent with the training design: the 15$\times$ oversampling and the Stage 2 head's $\alpha = 0.50$ Focal Loss weighting create a training environment biased toward detecting non-peloid features. A peloid with unusually irregular or angular boundaries occupies an ambiguous position in the classification space and is more likely to be captured by the intraclast detector than to pass through as a peloid}\DIFdelend \DIFaddbegin \DIFadd{error analysis (Section~\ref{sec:res_errors}) shows, however, that these errors depend strongly on how the grain was imaged. Peloids from the micrographs taken at the highest resolution, which contain no intraclasts, were predicted as intraclasts in almost half of the cases. Within each resolution, larger peloids were misclassified more often. In physical size the misclassified peloids are much smaller than typical intraclasts, so the model is not simply recognising large grains. A likely explanation is that a grain covering many pixels shows more internal detail and a more irregular outline at the patch scale, and that, in the training data, this appearance is found mainly in intraclasts. Whole-grain cropping did not reduce these errors, so they are not caused by cutting the grain outline. Micritisation may contribute as well, but the evidence here points first to image resolution. Resampling all micrographs to a common scale before cropping is a direct way to test this}\DIFaddend .
+
+\DIFdelbegin %DIFDELCMD < \begin{figure}[t]
+%DIFDELCMD <   %%%
+\DIFdelendFL \DIFaddbeginFL \begin{figure*}[t]
+  \DIFaddendFL \centering
+  \DIFdelbeginFL %DIFDELCMD < \includegraphics[width=\linewidth]{figs/fig6_misclassifications.pdf}
+%DIFDELCMD <   %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=0.8\textwidth]{figs/fig6_misclass_final.png}
+  \DIFaddendFL \caption{\DIFdelbeginFL \DIFdelFL{Representative misclassified }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Misclassified }\DIFaddendFL grains \DIFdelbeginFL \DIFdelFL{from }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{of }\DIFaddendFL the \DIFdelbeginFL \DIFdelFL{test set illustrating }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{final model, pooled over }\DIFaddendFL the \DIFdelbeginFL \DIFdelFL{Peloid--Intraclast boundary}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{ten final splits (the four most confident errors in each direction, from different micrographs)}\DIFaddendFL . \textit{Top row}: \DIFdelbeginFL \DIFdelFL{peloid grains }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{peloids }\DIFaddendFL predicted as intraclasts. \textit{Bottom row}: \DIFdelbeginFL \DIFdelFL{intraclast grains }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{intraclasts }\DIFaddendFL predicted as peloids. \DIFdelbeginFL \DIFdelFL{In }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Below }\DIFaddendFL each \DIFdelbeginFL \DIFdelFL{case, advanced micritisation has obscured }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{patch: equivalent diameter and resolution of }\DIFaddendFL the \DIFdelbeginFL \DIFdelFL{textural features that would allow confident assignment to one class}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{source micrograph}\DIFaddendFL . \DIFaddbeginFL \DIFaddFL{White scale bars indicate 50~$\mu$m.}\DIFaddendFL }
+  \label{fig:misclassifications}
+\DIFdelbeginFL %DIFDELCMD < \end{figure}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \end{figure*}
+\DIFaddend 
+
+\DIFaddbegin \subsection{Relation to Remote Sensing}
+\DIFadd{The methods tested here are also used for classifying remote-sensing images, and our results suggest some caution when transferring them. \cite{sen2022hierarchical} used a two-level cascaded classifier on the NWPU-RESISC45 scene dataset; errors at the first level carried over to the second, and the cascade did not outperform a flat model, as in our study. Focal loss has been adapted to imbalanced semantic labelling of aerial images \cite{bai2022calibratedfocal}, and curriculum learning to remote-sensing image classification \cite{bhat2021cileanet}. In our data, neither focal loss nor a curriculum improved on a class-weighted loss, and we suggest that such components are tested over repeated splits before they are adopted. The resolution effect in Section~\ref{sec:res_errors} is also relevant to remote sensing, where images of different ground sampling distance are often combined.
+}
+
+\DIFaddend \subsection{Comparison with Published Methods}
+
+Table~\ref{tab:comparison} places these results alongside closely related published methods. Direct numerical comparison is not meaningful because datasets, class counts, and evaluation protocols differ across studies; the table contextualises the difficulty of the task.
+
+\DIFdelbegin %DIFDELCMD < \begin{table*}[t]
+%DIFDELCMD < \centering
+%DIFDELCMD < \caption{Contextual comparison with published methods on related petrographic classification tasks. This study operates under the most severe class imbalance of the listed studies ($\sim$79:1 peloid-to-broken-ooid ratio). Balanced Accuracy and Overall Accuracy are reported; other studies report Overall Accuracy only.}
+%DIFDELCMD < \label{tab:comparison}
+%DIFDELCMD < \resizebox{\textwidth}{!}{%
+%DIFDELCMD < \begin{tabular}{llllcc}
+%DIFDELCMD < \toprule
+%DIFDELCMD < \textbf{Study} & \textbf{Method} & \textbf{Task} & \textbf{Classes} & \textbf{Metric} & \textbf{Result} \\
+%DIFDELCMD < \midrule
+%DIFDELCMD < \cite{pireslima2020}   & Fine-tuned CNN                     & Microfacies, Sycamore Fm.       & 5  & OA  & 90\% (in-domain) / 40\% (cross-domain) \\
+%DIFDELCMD < \cite{liu2020}         & Inception ResNet v2                & Fossils \& abiotic, 30k images  & 22 & OA  & 95\% \\
+%DIFDELCMD < \cite{ho2023}          & TaxonNet (hierarchical CNN)        & Carbonate skeletal grains       & 3  & OA  & $\sim$95\% \\
+%DIFDELCMD < \cite{liudunham2023}   & DenseNet121 + VGG + U-Net          & Dunham textures, Hanifa Fm.     & 5  & OA  & 89\% \\
+%DIFDELCMD < \textbf{This study}     & \textbf{Hierarchical ResNet-18 + staged training + TTA} & \textbf{Carbonate grain types, $\sim$79:1 imbalance} & \textbf{4} & \textbf{BA / OA} & \textbf{83.5\% / 92.1\%} \\
+%DIFDELCMD < \bottomrule
+%DIFDELCMD < \end{tabular}%
+%DIFDELCMD < }
+%DIFDELCMD < \end{table*}
+%DIFDELCMD < %%%
+\DIFdelend \DIFaddbegin \begin{table*}[t]
+\centering
+\caption{Contextual comparison with published methods on related petrographic classification tasks. This study operates under the most severe class imbalance of the listed studies ($\sim$79:1 peloid-to-broken-ooid ratio). Balanced Accuracy and Overall Accuracy are reported; other studies report Overall Accuracy only.}
+\label{tab:comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllcc}
+\toprule
+\textbf{Study} & \textbf{Method} & \textbf{Task} & \textbf{Classes} & \textbf{Metric} & \textbf{Result} \\
+\midrule
+\cite{pireslima2020}   & Fine-tuned CNN                     & Microfacies, Sycamore Fm.       & 5  & OA  & 90\% (in-domain) / 40\% (cross-domain) \\
+\cite{liu2020}         & Inception ResNet v2                & Fossils \& abiotic, 30k images  & 22 & OA  & 95\% \\
+\cite{ho2023}          & TaxonNet (hierarchical CNN)        & Carbonate skeletal grains       & 3  & OA  & $\sim$95\% \\
+\cite{liudunham2023}   & DenseNet121 + VGG + U-Net          & Dunham textures, Hanifa Fm.     & 5  & OA  & 89\% \\
+\textbf{This study}     & \textbf{Hierarchical ResNet-18, whole-grain patches} & \textbf{Carbonate grain types, $\sim$79:1 imbalance} & \textbf{4} & \textbf{BA / OA} & \textbf{80.3\% / 88.9\% (10 splits)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\DIFaddend 
+
+The accuracy figures from \cite{pireslima2020}, \cite{ho2023}, and \cite{liudunham2023} are all overall accuracy, not balanced accuracy; applying balanced accuracy to their results would likely yield lower numbers given the unequal class distributions in those studies. The cross-domain collapse reported by \cite{pireslima2020} (90\% in-domain accuracy falling to 40\% on samples from a different laboratory) illustrates the brittleness of flat architectures under distribution shift. The TaxonNet result \cite{ho2023} is architecturally similar but operates on taxonomically distinct grain groups with substantially lower inter-class morphological overlap.
+
+\subsection{Limitations}
+\textbf{Dataset size and scope.} The dataset comprises 2,642 grains from 18 micrographs of a single carbonate succession. The model has encountered only a limited range of preparation artifacts and imaging resolution. Whether the learned representations transfer to carbonates from different formations, laboratory preparations, or imaging systems remains untested. \cite{dawson2023dataset} showed that CNNs trained on small carbonate datasets overfit even with transfer learning, and the cross-laboratory collapse documented by \cite{pireslima2020} confirms this is a genuine risk.
+
+\textbf{\DIFdelbegin \DIFdel{Statistical uncertainty on broken }\DIFdelend \DIFaddbegin \DIFadd{Broken }\DIFaddend ooids.} \DIFdelbegin \DIFdel{There are only six broken ooid instances in the }\DIFdelend \DIFaddbegin \DIFadd{The dataset contains only 29 broken ooids, about six per }\DIFaddend test set. \DIFdelbegin \DIFdel{A single misclassification shifts the per-class recall estimate by 16.7 percentage points, and the 95\%Wilson confidence interval for the observed 83.3\% recall (5/6) spans from 44\% to 97\%. Any claim about broken ooid detection performance based on this test set alone is indicative rather than definitive}\DIFdelend \DIFaddbegin \DIFadd{Over ten splits, broken-ooid recall of the final model was 60 $\pm$ 27\%, and no model we tested recognised this class reliably. Conclusions about this class need more annotated examples}\DIFaddend .
+
+\textbf{\DIFdelbegin \DIFdel{Peloid recall trade-off}\DIFdelend \DIFaddbegin \DIFadd{Image resolution}\DIFaddend .} The \DIFdelbegin \DIFdel{staged training curriculum improves Balanced Accuracy at the cost of peloid recall, which drops from 98.7\% to 93.7\%. For applications where peloid identification is as important as minority-class detection, this trade-off may need to be reconsidered}\DIFdelend \DIFaddbegin \DIFadd{micrographs were taken at resolutions between 0.28 and 1.54 pixels per $\mu$m, and the patches were not resampled to a common physical scale. Most peloid--intraclast errors come from the higher-resolution micrographs (Section~\ref{sec:res_errors})}\DIFaddend .
+
+\textbf{\DIFdelbegin \DIFdel{Fixed routing thresholds}\DIFdelend \DIFaddbegin \DIFadd{Grain-level splits}\DIFaddend .} \DIFdelbegin \DIFdel{Hierarchical routing used a fixed threshold of 0.5 at all three heads. Thresholds calibrated on the validation set, particularly for the ooid-like and broken-ooid decisions, may give a better balance between minority-class and peloid recall and should be evaluated in future work}\DIFdelend \DIFaddbegin \DIFadd{The data were split at the level of grains, so grains from the same micrograph can appear in both the training and the test set. Grains from one micrograph share imaging conditions, and the results describe performance within this formation and imaging setup}\DIFaddend .
+
+\DIFaddbegin \DIFadd{\textbf{Expert outlines.} Patches are cut using the outlines drawn by an expert. A fully automatic system would need a segmentation step, whose errors would add to those reported here.
+}
+
+\DIFaddend \textbf{Backbone architecture.} ResNet-18 was chosen for computational efficiency and established suitability for fine-tuning on small datasets. More expressive backbones (Vision Transformers, EfficientNet, or larger ResNet variants) might extract more discriminative features, but would require substantially more annotated data to avoid overfitting under these class imbalance conditions. These limitations also highlight several opportunities for future refinement and broader validation, which are discussed in the concluding section.
+\section{Conclusion}
+\label{sec:conc}
+%%=============================================================
+
+Carbonate \DIFdelbegin \DIFdel{microfacies }\DIFdelend \DIFaddbegin \DIFadd{grain }\DIFaddend classification is difficult \DIFdelbegin \DIFdel{not only because the textural distinctions between grain types are subtle, but also because of extreme class imbalance, which leaves standard training procedures unable to recover the minority classes. This paper proposes one approach to that problem: encode the geological taxonomy of carbonate grains in the network's branching structure, set the loss weighting separately at each decision node, oversample the most underrepresented class at the batch level, train in stages so that early majority-class learning does not dominate backbone updates, and average predictions over multiple orientations at inference time to stabilise boundary decisions}\DIFdelend \DIFaddbegin \DIFadd{because grain types look alike and the rarest types are very rare. This study tested a hierarchical ResNet-18 with three binary heads, following the geological grain taxonomy, on four grain types from the Mupe Member, and evaluated each design choice over ten repeated data splits}\DIFaddend .
+
+\DIFdelbegin \DIFdel{Oversampling has the largest single effect on minority-class detection. The hierarchical base without it achieves only 16.7\% recall for broken ooids. Oversampling raises this to 66.7\% and balanced accuracy to 77.7\%; adding inference-time augmentation raises balanced accuracy to 80.0\%. }\DIFdelend The \DIFaddbegin \DIFadd{main results are as follows. Cropping each patch around the whole grain improved balanced accuracy by two to three points over a fixed window around the grain centre. Focal loss, different oversampling factors and a }\DIFaddend staged training curriculum \DIFdelbegin \DIFdel{produces a more distributed improvement: no single class gains dramatically, but all four classes are better balanced simultaneously, with no class falling below 71\% recall in the full model. }%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{On the held-out test set of 529 grains, the complete pipeline achieves 83.5}\DIFdelend \DIFaddbegin \DIFadd{did not improve on a class-weighted loss with joint training. The hierarchical model performed as well as a flat model trained in the same way, and its errors can be traced to one decision. On ten splits that were not used during development, the final model reached 80.3 $\pm$ 5.7}\DIFaddend \% balanced accuracy\DIFdelbegin \DIFdel{and 92.1\% overall accuracy. Five of the six broken ooid instances are correctly identified, compared with one of six for the unmodified hierarchical base. The primary remaining error is peloid--intraclast confusion, which reflects a geological ambiguity that human analysts also find difficult in micritised grains. Although these results were obtained on a single carbonate succession, they demonstrate the potential of hierarchy-aware learning strategies for addressing severe class imbalance in petrographic datasets}\DIFdelend . \DIFaddbegin \DIFadd{Its most common error is peloids predicted as intraclasts, and these errors are concentrated in the micrographs taken at the highest resolution. Broken-ooid recall (60 $\pm$ 27\%) remains uncertain with only 29 examples.
+}\DIFaddend 
+
+\DIFdelbegin \DIFdel{Beyond the specific dataset examined in this study, the results suggest that deep-learning models can be adapted to support routine carbonate petrographic analysis even when training data are strongly imbalanced and minority grain types are rare. The combination of hierarchical classification, targeted oversampling, and stage-specific optimisation is not restricted to the Mupe Member dataset and could be applied to other carbonate successions where grain identification relies on subtle textural distinctions.
+As larger annotated petrographic datasets become available, such approaches may contribute to semi-automated workflows that assist sedimentologists in characterising carbonate facies more efficiently and consistently while preserving geological interpretability.
+}\DIFdelend \DIFaddbegin \DIFadd{These results come from a single succession. They suggest that, for small and imbalanced petrographic datasets, how the grains are cropped and imaged, and how the model is evaluated, can matter more than the choice of method for class imbalance, and that conclusions drawn from a single split should be treated with caution.
+}\DIFaddend 
+
+Several \DIFdelbegin \DIFdel{challenges remain before such systems can be deployed across a broader range of carbonate settings. The most immediate need is evaluation on independent carbonate successions to test whether the learned representations generalise across geological settings and laboratory preparations. Sedimentology-driven synthetic data generation approaches such as SynSection \cite{ransinangue2025synsection} offer a path toward augmenting scarce minority-class training data without departing from geologically valid grain morphologies. Within the current framework, investigating class-specific inference strategies, for example applying orientation averaging only to the ooid-related decisions while using deterministic inference for intraclasts, may recover some of the intraclast recall that the current global averaging approach sacrifices.
+}\DIFdelend \DIFaddbegin \DIFadd{steps are needed before such a model can be used more widely. First, the model should be tested on thin sections from other formations, prepared in other laboratories and imaged with other microscopes. Second, all micrographs should be resampled to a common physical scale before the grains are cropped, which addresses the main source of error found here. Third, more broken ooids should be annotated, for example by searching additional thin sections specifically for this class. Fourth, synthetic grains generated under geological constraints, as in SynSection \cite{ransinangue2025synsection}, could add training examples for the rare classes. Fifth, the expert outlines should be replaced by automatic segmentation, so that the full process from micrograph to grain classes can run without manual work. Finally, instead of fixed or grid-searched thresholds, the decision rule could be set from the class frequencies by logit adjustment \cite{menon2021logit} and recalibrated for each new formation.
+%DIF >  [Arnaud: R1.1/R2.1 and R1.11 -- geological detail for steps 1 and 4 (other formations available; constraints for synthetic grains).]
+}\DIFaddend 
+
+
+\section*{DATA AVAILABILITY STATEMENT} The dataset used in this study is available from the
+corresponding author upon reasonable request.
+
+\section*{CREDIT AUTHORSHIP CONTRIBUTION STATEMENT} Data curation, formal analysis, writing –
+original draft, methodology, software, visualization: Musawer Muradi; data curation, conceptualization, writing – review
+and editing, methodology, funding acquisition, resources,
+supervision: Arnaud Gallois; and conceptualization,
+writing – review and editing, methodology, supervision,
+validation: Alev Mutlu
+
+\section*{DECLARATION OF COMPETING INTEREST} The authors declare that they have no known competing
+financial interests or personal relationships that could have
+appeared to influence the work reported in this paper.
+
+\section*{DECLARATION OF GENERATIVE AI AND AI-ASSISTED
+TECHNOLOGIES}
+During the preparation of this manuscript, the authors
+used AI-assisted tools for language editing and translation
+purposes. These tools were employed to improve clarity,
+grammar, and readability of the text. After using these
+tools/services, the authors carefully reviewed and edited the manuscript and took full responsibility for the accuracy,
+originality, and integrity of the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv,references}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{MM.png}}]{Musawer Muradi} received the B.Sc. degree in Software Engineering from Kabul University, Kabul, Afghanistan. He also spent one year at Adam Mickiewicz University in Poznań, Poland, as part of his academic studies. He is currently pursuing the M.Sc. degree in Computer Engineering at Kocaeli University, Kocaeli, Türkiye. His research interests include deep learning, computer vision, and the application of machine learning techniques to interdisciplinary domains.
+\end{IEEEbiography}
+
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{AG.jpeg}}]{Arnaud Gallois} is is an assistant professor in the Department of Geological Engineering at Kocaeli University, specialising in carbonate sedimentology and petrographic analysis of lacustrine and shallow-marine carbonate successions. 
+\end{IEEEbiography}
+
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{AM.png}}]{Alev Mutlu} received the B.Sc. degree in Computer Engineering from Kocaeli University, Kocaeli, Türkiye, in 2002, and the Ph.D. degree in Computer Engineering from Middle East Technical University, Ankara, Türkiye, in 2013. He is currently an Associate Professor with the Department of Computer Engineering, Kocaeli University, Türkiye. His research interests include artificial intelligence, machine learning, deep learning, data mining, knowledge discovery, and natural language processing, particularly keyword extraction. His current research focuses on developing and applying deep learning techniques to interdisciplinary problems, with an emphasis on medical image analysis, dentistry, and earth sciences.
+\end{IEEEbiography}
+
+\EOD
+
+\end{document}
