@@ -1,0 +1,25 @@
+% scripts/thesis_ch5.py ile üretilmiştir; elle değiştirmeyin.
+\begin{table}[ht]
+\centering
+\caption[Centroid ve whole-grain patch yöntemlerinin karşılaştırılması]{Centroid ve whole-grain patch yöntemlerinin karşılaştırılması (class-weighted loss; on geliştirme bölümlemesi). P$\to$İ, test kümesi başına intraklast olarak sınıflandırılan ortalama peloid sayısını göstermektedir. $p$ değerleri, aynı modelin centroid patch kullanılarak elde edilen BA değerleriyle yapılan Wilcoxon karşılaştırmalarına aittir}
+\label{tab:b_patch}
+\begin{tabular}{lcccc}
+\toprule
+Model & BA & Macro-F1 & P$\to$İ & $p$ \\
+\midrule
+Flat, centroid & 80,5 $\pm$ 4,7 & 66,8 $\pm$ 8,3 & 30,3 & -- \\
+Flat, whole-grain & 83,9 $\pm$ 3,7 & 68,0 $\pm$ 4,3 & 36,1 & 0,027 \\
+Hiyerarşik, centroid & 80,7 $\pm$ 5,1 & 68,9 $\pm$ 5,7 & 27,5 & -- \\
+Hiyerarşik, whole-grain & 83,7 $\pm$ 4,0 & 70,4 $\pm$ 5,6 & 27,0 & 0,037 \\
+\midrule
+ & \multicolumn{4}{c}{Recall (\%)} \\
+\cmidrule(l){2-5}
+ & Peloid & Ooid & Kırık ooid & İntraklast \\
+\midrule
+Flat, centroid & 89,3 $\pm$ 5,1 & 82,9 $\pm$ 7,9 & 70,0 $\pm$ 15,3 & 80,0 $\pm$ 7,0 \\
+Flat, whole-grain & 88,1 $\pm$ 2,8 & 91,9 $\pm$ 3,4 & 75,0 $\pm$ 14,2 & 80,5 $\pm$ 8,5 \\
+Hiyerarşik, centroid & 90,6 $\pm$ 3,3 & 86,9 $\pm$ 6,0 & 68,3 $\pm$ 18,3 & 77,1 $\pm$ 9,7 \\
+Hiyerarşik, whole-grain & 90,5 $\pm$ 4,6 & 93,3 $\pm$ 3,5 & 73,3 $\pm$ 14,1 & 77,6 $\pm$ 9,5 \\
+\bottomrule
+\end{tabular}
+\end{table}

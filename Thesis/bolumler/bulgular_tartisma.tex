@@ -1,42 +1,131 @@
 \chapter{BULGULAR VE TARTIŞMA}
 \label{ch:bulgular}
-% Kaynak: IEEE _results.tex, _dis.tex; Thesis/DENEY_ENVANTERI.md (A--D aşamaları)
+% Kaynak: IEEE _results.tex, _dis.tex; UBMK; ../faciesnet. Tablolar ve şekiller: scripts/thesis_ch5.py
 
 \section{Ön Çalışma Bulguları}
 \label{sec:b_pilot}
 
-\section{Exploratory Deneyler (Tek Split)}
+\section{Seed-42 Bölümlemesindeki İlk Deneyler}
 \label{sec:b_exploratory}
 
-\section{Repeated Split'lerle Doğrulama}
+\section{Geliştirme Bölümlemesinde Yöntemlerin Karşılaştırılması}
 \label{sec:b_dogrulama}
 
-\subsection{Flat ve Hiyerarşik Model}
+Seed-42 bölümlemesinde elde edilen sonuçlar, UBMK modelinde kullanılan focal loss, 15$\times$ oversampling ve dört evreli curriculum bileşenlerinin seyrek sınıfların tanınmasına katkı sağladığını düşündürmüştür (Bölüm~\ref{sec:b_exploratory}). Bununla birlikte, bu sonuçlar yalnızca altı kırık ooid içeren tek bir test kümesine dayanmaktadır. Bu bölümde, söz konusu bileşenler ve alternatif yöntemler on geliştirme bölümlemesinde karşılaştırılmaktadır. Referans olarak UBMK modelinin focal loss, 15$\times$ oversampling, dört evreli curriculum ve centroid patch içeren yapılandırması kullanılmıştır. İzleyen karşılaştırmalarda bu yapılandırma kısaca UBMK yapılandırması olarak adlandırılmaktadır.
+
+Tüm sonuçlar TTA kullanılarak elde edilmiştir. Başarım değerleri, on bölümleme üzerinden hesaplanan ortalama ve standart sapma ile sunulmuştur. Karşılaştırmaların özeti Şekil~\ref{fig:b_farklar}'de gösterilmektedir. Bu bölümdeki $p$ değerlerine çoklu karşılaştırma düzeltmesi uygulanmamıştır. Bu nedenle, $p < 0{,}05$ olan karşılaştırmalar da keşif amaçlı bulgular olarak yorumlanmalıdır (Bölüm~\ref{sec:y_metrik}).
+
+\subsection{Class Imbalance Yöntemleri ve Hiyerarşi}
 \label{sec:b_flat_hier}
 
-\subsection{Class Imbalance Yöntemleri}
-\label{sec:b_imbalance}
+Class imbalance sorununa yönelik yaygın yöntemlerle eğitilen flat modeller, hiyerarşik modelle karşılaştırılmıştır (Tablo~\ref{tab:b_baselines}). Tüm modellerde centroid patch'ler kullanılmıştır. Balanced accuracy, UBMK yapılandırmasıyla eğitilen modelde \%76,2 $\pm$ 4,8, cross-entropy ile eğitilen flat modelde ise \%73,8 $\pm$ 9,4 olarak hesaplanmıştır. Flat modelde peloid recall değeri \%98,0'a ulaşırken intraklast recall değeri \%55,7'de kalmıştır.
+
+\input{tablolar/b_baselines.tex}
+
+Class-weighted cross-entropy ile eğitilen flat model, \%80,5 $\pm$ 4,7 balanced accuracy ile UBMK yapılandırmasından daha yüksek başarım elde etmiştir ($p = 0{,}037$). En düşük balanced accuracy değeri ise yalnızca focal loss kullanılan flat modelde elde edilmiştir (\%71,1 $\pm$ 8,8). Cross-entropy ve focal loss ile birlikte oversampling uygulandığında bu değerler sırasıyla \%77,4 ve \%75,4'e yükselmiş; ancak class-weighted loss ile elde edilen düzeye ulaşamamıştır. Öznitelik uzayında SMOTE uygulanan modelin balanced accuracy değeri \%72,8 $\pm$ 7,2 olarak hesaplanmıştır. Bu model de cross-entropy ile eğitilen flat model gibi intraklastların yaklaşık yarısını doğru sınıflandıramamıştır.
+
+Class-weighted loss ile eğitilen hiyerarşik modelin balanced accuracy değeri \%80,7 $\pm$ 5,1 olup flat modelin değerine (\%80,5) yakındır. Hangi modelin daha başarılı olduğu bölümlemeden bölümlemeye değişmiş; hiyerarşik model on bölümlemenin beşinde daha yüksek başarım elde etmiştir (Şekil~\ref{fig:b_farklar}). Bu bulgular, UBMK yapılandırması ile flat modeller arasındaki başarım farkının büyük ölçüde eğitim yöntemiyle ilişkili olduğunu düşündürmektedir. Class-weighted loss ile eğitilen modellerde, hiyerarşik yapının balanced accuracy açısından ek bir üstünlük sağladığı gösterilememiştir.
+
+Modeller macro-F1 açısından sıralandığında farklı bir sonuç ortaya çıkmaktadır. En yüksek macro-F1 değeri, cross-entropy ile eğitilen flat modelde ve SMOTE uygulanan modelde elde edilmiştir (\%74,7). Bu modeller seyrek sınıflara az sayıda örnek atadığından, söz konusu sınıflardaki recall değerleriyle birlikte yanlış pozitif tahmin sayıları da düşüktür. Class-weighted loss ise seyrek sınıflardaki recall değerlerini yükseltirken yanlış pozitif tahmin sayısını da artırmaktadır. Çalışmanın temel amacı seyrek tane türlerinin tanınması olduğundan, model karşılaştırmalarında balanced accuracy esas alınmıştır (Bölüm~\ref{sec:y_metrik}).
 
 \subsection{Oversampling Faktörü}
 \label{sec:b_oversampling}
 
+UBMK modelinde her kırık ooid, ooid benzeri tanelerin örnekleme havuzunda 15 kez tekrarlanmıştır. Tekrar sayısının ($K$) farklı değerleri için elde edilen sonuçlar Tablo~\ref{tab:b_oversampling}'de sunulmaktadır. Referans yapılandırma ($K = 15$) da bu deneyler kapsamında yeniden eğitilmiş ve \%74,6 $\pm$ 5,0 balanced accuracy elde edilmiştir. Bu değer ile önceki karşılaştırmada elde edilen değer (\%76,2, Tablo~\ref{tab:b_baselines}) arasındaki fark, aynı ayarlarla tekrarlanan eğitimlerde gözlenen değişkenlikle uyumludur (Bölüm~\ref{sec:y_uygulama}).
+
+\input{tablolar/b_oversampling.tex}
+
+Epoch başına batch sayısı 27'ye sabitlendiğinde balanced accuracy değerleri \%74,6 ($K = 15$) ile \%77,8 ($K = 30$) arasında değişmiştir. $K$ arttıkça başarımda düzenli bir artış ya da azalış gözlenmemiştir. $K = 30$ ile $K = 15$ arasındaki farkın $p$ değeri 0,049 olsa da bu sonuç, diğer $K$ değerleriyle birlikte değerlendirildiğinde sistematik bir eğilime işaret etmemektedir. Epoch uzunluğunun $K$ ile birlikte arttığı koşulda da balanced accuracy değerleri \%73,9 ile \%79,2 arasında değişmiş ve benzer biçimde düzenli bir eğilim gözlenmemiştir.
+
+Kırık ooid recall değerleri \%53 ile \%68, standart sapmaları ise 15 ile 29 yüzde puan arasında değişmiştir. Eğitim ve doğrulama balanced accuracy değerleri arasındaki fark, tüm $K$ değerlerinde 8 ile 11 yüzde puan arasında kalmıştır. Dolayısıyla tekrar sayısının artırılması, eğitim ile doğrulama başarımı arasındaki farkı sistematik biçimde artırmamış; kırık ooidlerin tanınmasında da tutarlı bir iyileşme sağlamamıştır.
+
 \subsection{Curriculum Learning}
 \label{sec:b_curriculum}
+
+Dört evreli curriculum, joint training ve her defasında farklı bir evrenin çıkarıldığı dört eğitim planı karşılaştırılmıştır (Tablo~\ref{tab:b_curriculum}). Joint training ile \%78,2 $\pm$ 6,1, dört evreli curriculum ile \%74,6 $\pm$ 5,0 balanced accuracy elde edilmiştir. Joint training on bölümlemenin sekizinde daha yüksek başarım sağlamış, ancak aradaki fark istatistiksel olarak anlamlı bulunmamıştır ($p = 0{,}064$). Evrelerden birinin çıkarılması da balanced accuracy değerinde tutarlı bir düşüşe yol açmamıştır.
+
+\input{tablolar/b_curriculum.tex}
+
+Dört evreli planda, doğrulama kümesinde en yüksek balanced accuracy değerini sağlayan checkpoint'in elde edildiği evre bölümlemeden bölümlemeye değişmiştir. Bu checkpoint beş bölümlemede 4. evrede, üç bölümlemede 3. evrede, birer bölümlemede ise 1. ve 2. evrede kaydedilmiştir. Dört evreli planın başarım açısından bir üstünlüğü gösterilemediğinden, nihai modelde daha basit olan joint training tercih edilmiştir.
 
 \subsection{Karar Eşikleri (Threshold)}
 \label{sec:b_threshold}
 
+Her geliştirme bölümlemesinde, üç sınıflandırma başlığının karar eşikleri doğrulama kümesi kullanılarak belirlenmiştir. Eşik değerleri 0,05 ile 0,95 arasında 0,05 aralıklarla taranmış ve seçilen eşikler test kümesine bir kez uygulanmıştır (Tablo~\ref{tab:b_esik}). Eşiklerin ayarlanmasıyla ortalama balanced accuracy \%76,2'den \%79,0'a yükselmiş; on bölümlemenin yedisinde sabit eşiklere göre daha yüksek başarım elde edilmiştir ($p = 0{,}049$).
+
+\input{tablolar/b_esik.tex}
+
+Seçilen eşikler ise bölümlemeden bölümlemeye belirgin biçimde değişmiştir: 1. aşamada 0,45--0,85, 2. aşamada 0,30--0,80 ve 3. aşamada 0,45--0,95 arasında değişmiştir. Bu değişkenlik, her doğrulama kümesinde yalnızca yaklaşık 20 intraklast ve 6 kırık ooid bulunmasıyla ilişkili olabilir. Ayrıca seed-42 bölümlemesinde eşiklerin ayarlanması, test kümesindeki balanced accuracy değerini \%83,5'ten \%75,5'e düşürmüştür. Bu bulgular doğrultusunda nihai modelde sabit 0,5 eşiği korunmuştur.
+
 \subsection{Whole-Grain ve Centroid Patch'ler}
 \label{sec:b_patch}
 
-\subsection{Hybrid Gate}
-\label{sec:b_hybrid}
+İki patch hazırlama yöntemi, class-weighted loss ile eğitilen flat ve hiyerarşik modeller kullanılarak karşılaştırılmıştır (Tablo~\ref{tab:b_patch}). Whole-grain patch kullanımı, balanced accuracy değerini flat modelde \%80,5'ten \%83,9'a ($p = 0{,}027$), hiyerarşik modelde ise \%80,7'den \%83,7'ye ($p = 0{,}037$) yükseltmiştir. Artışın büyük bölümü ooid sınıfındaki iyileşmeden kaynaklanmış; ooid recall değeri \%83--87'den \%92--93'e çıkmıştır. Centroid patch'lerde ooidlerin \%62'sinin kısmen kesildiği dikkate alındığında (Bölüm~\ref{sec:y_patch}), bu bulgu tanenin dış sınırının sınıflandırma için önemli bilgi taşıdığı yorumunu desteklemektedir. Bununla birlikte, whole-grain patch hazırlanırken görüntü yeniden boyutlandırıldığından, ölçek değişimi de başarım artışına katkıda bulunmuş olabilir.
+
+\input{tablolar/b_patch.tex}
+
+Doğrulama kümelerinde balanced accuracy artışı daha sınırlı kalmıştır (0,1 ile 3,0 yüzde puan). Bu nedenle, test kümelerinde gözlenen iyileşme gerçek etkiyi bir miktar abartıyor olabilir. Whole-grain patch kullanımı ise intraklast olarak sınıflandırılan peloid sayısını azaltmamıştır.
+
+\subsection{Nihai Modelin Belirlenmesi}
+\label{sec:b_secim}
+
+Geliştirme bölümlemesindeki yöntem karşılaştırmaları, her bölümleme için hesaplanan balanced accuracy farklarıyla özetlenmiştir (Şekil~\ref{fig:b_farklar}). Class-weighted loss ve whole-grain patch kullanımı, balanced accuracy değerinde 3--4 yüzde puanlık artış sağlamış ve on bölümlemenin çoğunda daha yüksek başarım elde edilmiştir ($p \le 0{,}037$). Oversampling faktörünün artırılması, joint training ve eşiklerin ayarlanmasıyla da ortalamada her biri için yaklaşık 3 yüzde puanlık artış elde edilmiştir. Ancak oversampling faktörü ile başarım arasında düzenli bir ilişki gözlenmemiş, joint training için $p < 0{,}05$ koşulu sağlanmamış ve seçilen eşikler bölümlemeden bölümlemeye belirgin biçimde değişmiştir. Hiyerarşik ve flat modellerin ortalama balanced accuracy değerleri ise birbirine yakın kalmıştır.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{sekiller/b_gelistirme_farklar.pdf}
+\caption{Geliştirme bölümlemesindeki karşılaştırmaların özeti. Her nokta bir bölümlemeye ait balanced accuracy farkını, siyah eşkenar dörtgen ise bu farkların on bölümleme üzerinden hesaplanan ortalamasını göstermektedir. Sağdaki sayılar, karşılaştırmada ilk sırada belirtilen yöntemin daha yüksek başarım elde ettiği bölümleme sayısını vermektedir. Oversampling ve curriculum karşılaştırmalarında referans olarak, bu deneyler kapsamında yeniden eğitilen UBMK yapılandırması kullanılmıştır}
+\label{fig:b_farklar}
+\end{figure}
+
+Bu bulgular doğrultusunda nihai model olarak, whole-grain patch'lerle class-weighted BCE ve joint training kullanılarak eğitilen hiyerarşik ResNet-18 seçilmiştir. Modelde karar eşikleri 0,5 olarak sabit tutulmuş ve TTA uygulanmıştır (Bölüm~\ref{sec:y_hiyerarsik}). Hiyerarşik yapının balanced accuracy açısından ek bir üstünlüğü gösterilememiştir. Bununla birlikte, hataların hangi karar aşamasında ortaya çıktığının izlenmesine olanak sağladığı için bu yapı korunmuştur. Tane görüntülerinin belirli bir yönelimi bulunmaması ve ek hesaplama maliyetinin düşük olması nedeniyle tüm modellerde TTA kullanılmıştır. TTA'nın etkisi geliştirme bölümlemesinde ayrıca sınanmamıştır. Nihai modelde focal loss, oversampling ve curriculum kullanılmamıştır.
 
 \section{Nihai Modelin Değerlendirilmesi}
 \label{sec:b_nihai}
 
+Nihai model, geliştirme sürecinde kullanılmayan on nihai bölümlemede bir kez değerlendirilmiştir. Karşılaştırma amacıyla aynı bölümlemede üç model daha eğitilmiştir: whole-grain patch'ler üzerinde class-weighted loss ile eğitilen flat model, UBMK yapılandırmasıyla eğitilen hiyerarşik model ve cross-entropy ile eğitilen flat model. Sonuçlar Tablo~\ref{tab:b_nihai}'da sunulmaktadır.
+
+\input{tablolar/b_nihai.tex}
+
+Nihai modelin balanced accuracy değeri \%80,3 $\pm$ 5,7, genel doğruluğu ise \%88,9 $\pm$ 3,8 olarak hesaplanmıştır. Sınıf bazında recall değerleri peloidler için \%89,4, ooidler için \%92,4, intraklastlar için \%79,5 ve kırık ooidler için \%60,0'dır. UBMK yapılandırmasıyla eğitilen model \%75,0 $\pm$ 6,3 balanced accuracy elde etmiş; nihai model on bölümlemenin tamamında bu modelden daha başarılı olmuştur ($p = 0{,}002$). Whole-grain patch'ler ve class-weighted loss ile eğitilen flat modelin balanced accuracy değeri ise \%79,8 $\pm$ 5,6'dır. Bu model ile nihai model arasında istatistiksel olarak anlamlı bir fark bulunmamıştır ($p = 0{,}62$).
+
+Bu sonuçlar, geliştirme bölümlemesindeki bulgularla uyumludur. Eğitim ve patch hazırlama yöntemleri başarım değerlerini belirgin biçimde değiştirmiş, hiyerarşik yapının flat modele göre balanced accuracy açısından ek bir üstünlüğü ise gösterilememiştir. Modellerin bölümleme bazındaki sonuçları Şekil~\ref{fig:b_nihai_bolmeler}'de sunulmaktadır.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{sekiller/b_nihai_bolmeler.pdf}
+\caption{Dört modelin nihai bölümlemedeki balanced accuracy ve kırık ooid recall değerleri. Gri çizgiler aynı bölümlemeye ait sonuçları birleştirmekte, siyah eşkenar dörtgenler ise on bölümleme üzerinden hesaplanan ortalamaları göstermektedir}
+\label{fig:b_nihai_bolmeler}
+\end{figure}
+
+Nihai model ile UBMK yapılandırmasıyla eğitilen modelin macro-F1 değerleri birbirine yakındır (\%66,8 ve \%65,8). En yüksek macro-F1 değeri ise cross-entropy ile eğitilen flat modelde elde edilmiştir (\%73,2). Bu model, geliştirme bölümlemesindeki sonuçlara benzer biçimde seyrek sınıflara az sayıda tane atamıştır. İntraklastların yaklaşık yarısını doğru sınıflandıramamış (recall \%48,1), buna karşılık az sayıda yanlış pozitif tahmin üretmiştir.
+
+\subsection{Karışıklık Matrisi ve Precision--Recall Eğrileri}
+\label{sec:b_karisiklik}
+
+Nihai modelin on test kümesindeki tahminleri birleştirilerek oluşturulan karışıklık matrisi Tablo~\ref{tab:b_karisiklik}'de sunulmaktadır. On bölümlemenin tamamı aynı veri setinden oluşturulduğundan, bir tane birden fazla test kümesinde yer alabilmektedir. Bu nedenle matristeki sayılar, benzersiz tane sayılarını değil, on bölümlemedeki tahmin sayılarını göstermektedir.
+
+En sık görülen hata, peloidlerin intraklast olarak sınıflandırılmasıdır. Her test kümesinde ortalama 32 peloid bu şekilde yanlış sınıflandırılmıştır. Test kümelerindeki intraklast sayısı, peloid sayısının yaklaşık yirmide biri olduğundan, bu hatalar intraklast tahminlerinin precision değerini \%33,2'ye düşürmektedir. Kırık ooid tahminlerinin precision değeri de düşüktür (\%37,1). On bölümlemede kırık ooid olarak tahmin edilen toplam 97 örneğin 39'unun gerçek etiketi peloid, 16'sınınki ise sağlam ooiddir. Peloid tahminlerinin precision değeri ise \%99,3'tür.
+
+\input{tablolar/b_karisiklik.tex}
+
+Nihai modelin precision--recall eğrileri Şekil~\ref{fig:b_pr}'te gösterilmektedir. On bölümleme üzerinden hesaplanan average precision (AP) değerleri peloidler için 1,00, ooidler için 0,93 $\pm$ 0,03, intraklastlar için 0,66 $\pm$ 0,08 ve kırık ooidler için 0,64 $\pm$ 0,21'dir. İntraklast ve kırık ooid sınıflarına ait eğriler, recall arttıkça precision değerinin hızla düştüğünü göstermektedir.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{sekiller/b_pr_egrileri.pdf}
+\caption{Nihai modelin sınıf bazında precision--recall eğrileri. Eğriler, on nihai bölümlemedeki test tahminleri birleştirilerek oluşturulmuştur. Kesikli çizgi, ilgili sınıfın birleştirilmiş test kümelerindeki oranını göstermektedir. AP değerleri, on bölümleme üzerinden hesaplanan ortalama $\pm$ standart sapma olarak verilmiştir}
+\label{fig:b_pr}
+\end{figure}
+
+\subsection{Kırık Ooidler}
+\label{sec:b_kirik}
+
+Her test kümesinde yalnızca altı kırık ooid bulunduğundan, tek bir tahminin doğru ya da yanlış olması bu sınıfın recall değerinde 16,7 yüzde puanlık değişime karşılık gelmektedir. Nihai modelin kırık ooid recall değeri on bölümlemede ortalama \%60,0 $\pm$ 27,4 olarak hesaplanmış; bölümleme bazındaki değerler \%16,7 ile \%100 arasında değişmiştir (Şekil~\ref{fig:b_nihai_bolmeler}). Diğer modellerin ortalama recall değerleri \%53 ile \%63, standart sapmaları ise 23 ile 27 yüzde puan arasında kalmıştır. Denenen modellerin hiçbiri, veri setindeki 29 kırık ooid örneğiyle bu sınıfı güvenilir biçimde tanıyamamıştır.
+
 \section{Hata Analizi}
 \label{sec:b_hata}
+% Plan: hybrid gate analizi (hataların hangi aşamada oluştuğu; 1. aşama darboğazı), çözünürlük ve tane boyutu, Grad-CAM, yanlış sınıflandırılan örnekler.
 
 \section{Tartışma}
 \label{sec:b_tartisma}

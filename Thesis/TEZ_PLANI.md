@@ -6,26 +6,23 @@ KOÜ FBE master's thesis, written in Turkish with the `kouftez` template in this
 - **Final numbers:** the IEEE Access R1 manuscript (`MusawerIeeeAccess_R1/`). It is frozen and will not change, so no chapter waits on the review.
 - **Personal publication:** UBMK only (`muradi2026ubmk`). The pilot study is not published, so it appears as the thesis's own work, without a citation.
 
-## 1. Guiding idea: one research path, not three papers
+## 1. Guiding idea: one coherent thesis, organised by research question
 
-The thesis presents *all* the experiments as one steady research path. They are organised by evidence level, not by paper:
+**Revised 2026-12-06.** The A/B/C/D phase letters are gone (they confused the reader). The content stays; only broken work is dropped (exp6 label bug, `improved` checkpoint leakage, 5-fold CV without results, pilot 98,3 claim, the UBMK errors in §3).
 
-| Phase | Protocol | Role | Experiments |
-|---|---|---|---|
-| **A. Pilot** | image-level split | define the problem | SAM segmentation, 65 handcrafted features, focal-loss XGBoost ensemble → 80.9 % BA |
-| **B. Exploration** | single split | generate hypotheses | flat CNN baseline; augmentation (exp2); class weighting (exp3); EfficientNet (exp4); ensemble (exp5); confidence routing (exp6); staged training (exp7); heavy oversampling (exp8); TTA (exp9); SupCon pretraining (exp10); thresholds (exp1); 7-class extension; combined hierarchical model (= UBMK, 83.5 % BA) |
-| **C. Confirmation** | 10 repeated splits, paired Wilcoxon | test the hypotheses | flat vs hierarchical (72.8 vs 75.5); hybrid gate; R1 E2–E9: thresholds, imbalance baselines, SMOTE, oversampling factor K, curriculum ablation, whole-grain patches, class-weighted BCE |
-| **D. Final evaluation** | 10 *unseen* splits, run once | final result | final model 80.3 ± 5.7 % BA; confusion matrix, PR curves, Grad-CAM, resolution and size error analysis |
+Split vocabulary (from IEEE, defined once in §4.4):
+- **image-level split** — pilot only
+- **seed-42 split** — first experiments, UBMK model (one caveat stated once, at the start of 5.2)
+- **development splits** (seed 000–009; extra 010–019 only for the hybrid-gate re-test)
+- **final splits** (seed 020–029, evaluated once)
 
-The hybrid gate study used its own pre-registered set of 10 fresh splits. In phase C it is reported as discovery, then pre-registered replication, which failed.
+Experiments map to the research questions of Ch. 1:
+- RQ1 (all four classes?): pilot → CNN → UBMK model → final model (5.1, 5.2, 5.4)
+- RQ2 (which design choices matter?): seed-42 exploration → development-split tests (5.2 → 5.3)
+- RQ3 (where do errors come from?): hybrid-gate analysis (stage 1 bottleneck), resolution/size, Grad-CAM, peloid–intraclast geology (5.5, 5.6)
+- 7-class extension: short section or appendix
 
-**Main message:** on a small, imbalanced petrographic dataset, effects seen on one split often vanish over repeated splits. What lasts is the class-weighted loss and cropping around the whole grain. The hierarchy keeps its value for interpretation, not for accuracy. Research done this way, from exploration to confirmation to one held-out evaluation, is what makes the thesis more solid than each paper alone.
-
-**Healthy-research rules used throughout the text:**
-- Phase B numbers are always called *exploratory, single split*. They are never compared directly with phase D numbers.
-- Every phase-B finding is either re-tested in phase C, or marked "not re-tested".
-- Negative and failed results are reported plainly: focal loss, curriculum, oversampling factor, the hybrid gate replication, EfficientNet, the ensemble.
-- Selection on the test set is named wherever it happened: the hybrid discovery and the exploratory runs.
+Rules: same experiment with two numbers → IEEE only. Hybrid gate = analysis, not a proposed method. Curriculum steps are "evre", head stages are "aşama".
 
 ## 2. Chapter outline
 
@@ -129,32 +126,15 @@ Based on IEEE `_background.tex` + `literature_r1.md`, expanded.
 4.13 Metrics and statistical tests
 
 ### 5. BULGULAR VE TARTIŞMA (Results and discussion) — about 35 p.
-5.1 Phase A: pilot results, and why handcrafted features fall short
+Tables/figures: `scripts/thesis_ch5.py` → `Thesis/tablolar/`, `Thesis/sekiller/b_*.pdf`.
 
-5.2 Phase B: exploratory single-split experiments
-- One summary table of all the exp runs plus the combined model (UBMK 83.5 %)
-- The hypotheses they suggested
-
-5.3 Phase C: confirmation over 10 splits
-- 5.3.1 Flat vs hierarchical
-- 5.3.2 Imbalance baselines (CE, wCE, focal, oversampling, SMOTE)
-- 5.3.3 Oversampling factor K
-- 5.3.4 Curriculum ablation
-- 5.3.5 Decision thresholds
-- 5.3.6 Whole-grain vs centroid patches
-- 5.3.7 Hybrid gate: discovery, replication, and why stage 1 is the bottleneck
-
-5.4 Phase D: the final model on unseen splits (main table, confusion matrix, PR curves); broken-ooid uncertainty
-
-5.5 Error analysis: resolution, grain size, Grad-CAM, misclassified examples
-
-5.6 Discussion
-- 5.6.1 Which phase-B findings held and which did not: a table of hypothesis → verdict
-- 5.6.2 Hierarchical vs flat
-- 5.6.3 The peloid–intraclast confusion and its geological interpretation
-- 5.6.4 Comparison with published studies
-
-5.7 Limitations
+5.1 Pilot results (todo)
+5.2 Seed-42 split: first experiments, UBMK ablation (todo)
+5.3 Development splits: imbalance methods + hierarchy, oversampling K, curriculum, thresholds, patches, choice of final model (**drafted 2026-12-06**)
+5.4 Final splits: main table, per-split figure, confusion matrix, PR curves, broken ooids (**drafted 2026-12-06**)
+5.5 Error analysis: hybrid-gate analysis, resolution and size, Grad-CAM, misclassified examples (todo)
+5.6 Discussion: what mattered; hierarchical vs flat; peloid–intraclast (IEEE text, Arnaud); comparison with published methods (todo)
+5.7 Limitations, incl. uncorrected p-values on development splits (todo)
 
 ### 6. SONUÇLAR VE ÖNERİLER (Conclusions and recommendations) — about 5 p.
 Answers to RQ1–3, plus the six future steps:
@@ -198,7 +178,7 @@ Answers to RQ1–3, plus the six future steps:
 | Test-Time Augmentation (TTA) | çıkarım zamanı veri artırma |
 | focal loss, class-weighted loss | odak kaybı, sınıf ağırlıklı kayıp |
 | hybrid gate | hibrit kapı |
-| repeated split, exploratory, inference, annotation, threshold | tekrarlı bölme, keşif, çıkarım, etiketleme, eşik |
+| repeated split, exploratory, inference, annotation, threshold | tekrarlı bölümleme, keşif, çıkarım, etiketleme, eşik |
 | balanced accuracy (BA), overall accuracy (OA), macro-F1 | dengeli doğruluk, genel doğruluk |
 
 These stay Turkish:

@@ -1,0 +1,121 @@
+% Araştırma yolu: çalışmada kullanılan dört bölümleme türü ve her birindeki bölümleme düzeni.
+% Kaynak: Thesis/DENEY_ENVANTERI.md. Bölümleme şeritleri temsilidir: her şerit 20 hücre (12 eğitim, 4 doğrulama,
+% 4 test; hücre 0,12 cm), hücre sırası rastgele (Python random.Random(7)); gerçek bölümlemeler tane düzeyinde stratified'dır.
+
+% Bir bölümleme şeridi: #1 x, #2 y, #3 yükseklik, #4 hücre listesi (0 eğitim, 1 doğrulama, 2 test), #5 test rengi
+\newcommand{\bolme}[5]{%
+  \foreach \c [count=\i from 0] in {#4}{%
+    \ifnum\c=0 \fill[gray!38] (#1+\i*0.12,#2) rectangle ++(0.12,#3);\fi
+    \ifnum\c=1 \fill[gray!12] (#1+\i*0.12,#2) rectangle ++(0.12,#3);\fi
+    \ifnum\c=2 \fill[#5] (#1+\i*0.12,#2) rectangle ++(0.12,#3);\fi
+  }%
+  \draw[gray!60, line width=0.2pt] (#1,#2) rectangle ++(2.4,#3);
+}
+% Kilit simgesi: #1 konum
+\newcommand{\kilit}[1]{%
+  \begin{scope}[shift={#1}]
+    \draw[line width=0.9pt, green!35!black] (-0.11,0.12) -- (-0.11,0.22) arc[start angle=180, end angle=0, radius=0.11] -- (0.11,0.12);
+    \fill[green!35!black, rounded corners=0.5pt] (-0.17,-0.13) rectangle (0.17,0.13);
+    \fill[white] (0,0.01) circle (0.035);
+  \end{scope}
+}
+
+\begin{tikzpicture}[
+  font=\scriptsize,
+  bas/.style={fill=#1!70!black, text=white, rounded corners=3pt, minimum width=3.6cm,
+              minimum height=0.55cm, font=\footnotesize\bfseries, anchor=north},
+  zemin/.style={draw=#1!70!black, fill=#1!5, rounded corners=3pt, line width=0.6pt},
+  ok/.style={-{Stealth[length=2.4mm]}, line width=0.8pt, gray!65!black},
+  metin/.style={text width=3.3cm, align=left, anchor=north west, inner sep=0pt},
+  alt/.style={font=\tiny, text=gray!25!black, align=center}
+]
+% --- zeminler ve başlıklar ---
+\foreach \X/\r/\t in {0/gray/Ön çalışma, 4.2/orange/Seed-42 bölümlemesi, 8.4/blue/Geliştirme bölümlemesi, 12.6/green/Nihai bölümleme}{
+  \draw[zemin=\r] (\X,0) rectangle ++(3.6,-6.6);
+  \node[bas=\r] at (\X+1.8,0) {\t};
+}
+
+% --- A: 18 mikrograf, 9'u test ---
+\foreach \i in {0,...,17}{
+  \pgfmathtruncatemacro{\sat}{int(\i/6)}\pgfmathtruncatemacro{\sut}{mod(\i,6)}
+  \pgfmathtruncatemacro{\tst}{mod(\i*7,18)<9 ? 1 : 0}
+  \ifnum\tst=1 \def\renk{gray!75!black}\else\def\renk{gray!30}\fi
+  \fill[\renk, rounded corners=0.5pt] (0.5+\sut*0.45,-1.0-\sat*0.45) rectangle ++(0.36,-0.36);
+}
+\node[alt] at (1.8,-2.55) {18 mikrograf; 9'u test\\(görüntü düzeyinde bölümleme)};
+
+% --- B: tek bölümleme, test tekrar tekrar ---
+\node[alt, anchor=south] at (5.65,-1.45) {seed 42};
+\bolme{4.45}{-1.850}{0.38}{2,1,0,2,0,0,2,0,1,0,0,0,2,0,1,0,0,1,0,0}{orange!85!black}
+\draw[-{Stealth[length=1.6mm]}, line width=0.6pt, orange!70!black]
+  (7.05,-1.42) arc[start angle=160, end angle=-160, radius=0.3];
+\node[font=\tiny, orange!50!black, align=left, anchor=west] at (7.12,-2.05) {$\times n$};
+\node[alt] at (5.8,-2.55) {tek bölümleme, 529 test tanesi\\test sonuçları tekrar tekrar incelendi};
+
+% --- C: 10 + 10 bölümleme ---
+\node[font=\tiny, anchor=south] at (10.2,-0.97) {seed 000--009};
+\bolme{9.0}{-1.080}{0.075}{0,2,1,0,0,0,2,1,0,0,0,0,2,0,1,0,0,1,2,0}{blue!70!black}
+\bolme{9.0}{-1.180}{0.075}{1,0,0,0,0,0,2,0,1,1,2,0,1,2,0,0,0,0,2,0}{blue!70!black}
+\bolme{9.0}{-1.280}{0.075}{1,0,0,0,2,0,1,0,0,0,2,2,0,1,0,0,0,2,1,0}{blue!70!black}
+\bolme{9.0}{-1.380}{0.075}{0,0,0,2,1,2,1,2,0,0,1,0,0,0,0,0,0,1,2,0}{blue!70!black}
+\bolme{9.0}{-1.480}{0.075}{0,2,0,1,2,0,0,1,0,0,0,0,1,0,0,2,1,0,2,0}{blue!70!black}
+\bolme{9.0}{-1.580}{0.075}{0,2,1,1,0,2,0,0,0,2,2,0,0,0,1,0,0,1,0,0}{blue!70!black}
+\bolme{9.0}{-1.680}{0.075}{0,0,2,0,1,1,0,2,1,0,0,0,0,0,0,2,0,2,1,0}{blue!70!black}
+\bolme{9.0}{-1.780}{0.075}{0,0,0,0,2,0,0,2,1,0,1,1,2,0,2,1,0,0,0,0}{blue!70!black}
+\bolme{9.0}{-1.880}{0.075}{2,0,0,0,0,0,0,0,0,1,0,0,1,2,2,0,2,1,0,1}{blue!70!black}
+\bolme{9.0}{-1.980}{0.075}{2,1,0,1,1,0,2,0,0,2,0,0,0,0,2,1,0,0,0,0}{blue!70!black}
+\node[font=\tiny, anchor=south] at (10.2,-2.36) {seed 010--019};
+\bolme{9.0}{-2.470}{0.075}{2,0,1,0,2,1,0,0,2,0,1,2,0,1,0,0,0,0,0,0}{blue!45!black}
+\bolme{9.0}{-2.570}{0.075}{0,0,2,0,0,0,0,1,1,0,2,2,0,1,1,0,0,2,0,0}{blue!45!black}
+\bolme{9.0}{-2.670}{0.075}{0,0,1,0,0,0,2,2,0,0,1,0,0,1,2,0,0,1,2,0}{blue!45!black}
+\bolme{9.0}{-2.770}{0.075}{0,0,0,1,2,0,2,0,0,1,0,1,0,2,2,0,0,1,0,0}{blue!45!black}
+\bolme{9.0}{-2.870}{0.075}{0,2,2,0,2,0,0,0,2,0,1,0,0,0,1,0,0,1,0,1}{blue!45!black}
+\bolme{9.0}{-2.970}{0.075}{0,0,2,1,0,0,0,0,0,0,0,2,1,1,0,2,0,0,1,2}{blue!45!black}
+\bolme{9.0}{-3.070}{0.075}{0,0,1,2,0,0,2,1,1,2,0,0,0,0,1,0,0,0,2,0}{blue!45!black}
+\bolme{9.0}{-3.170}{0.075}{0,2,1,0,0,2,1,1,2,0,0,0,0,0,0,2,0,0,0,1}{blue!45!black}
+\bolme{9.0}{-3.270}{0.075}{0,0,2,0,0,0,1,1,0,1,2,0,1,2,2,0,0,0,0,0}{blue!45!black}
+\bolme{9.0}{-3.370}{0.075}{0,0,0,1,2,0,0,0,1,0,0,1,0,2,0,1,0,2,0,2}{blue!45!black}
+\node[alt] at (10.2,-3.72) {10 geliştirme bölümlemesi; 010--019:\\hybrid gate için ek bölümleme};
+
+% --- D: 10 kullanılmamış bölümleme, bir kez ---
+\node[font=\tiny, anchor=south] at (14.2,-0.97) {seed 020--029};
+\bolme{13.0}{-1.150}{0.075}{0,0,1,1,2,2,0,0,1,0,0,0,0,2,0,1,2,0,0,0}{green!55!black}
+\bolme{13.0}{-1.250}{0.075}{0,2,0,0,2,1,0,1,2,1,1,0,0,0,0,2,0,0,0,0}{green!55!black}
+\bolme{13.0}{-1.350}{0.075}{0,0,0,2,0,2,1,0,0,0,1,0,2,1,1,0,2,0,0,0}{green!55!black}
+\bolme{13.0}{-1.450}{0.075}{0,2,0,2,0,0,2,0,1,1,0,0,0,2,1,1,0,0,0,0}{green!55!black}
+\bolme{13.0}{-1.550}{0.075}{0,0,2,0,0,1,1,0,2,0,0,1,2,0,0,0,1,2,0,0}{green!55!black}
+\bolme{13.0}{-1.650}{0.075}{0,0,0,0,2,0,1,0,2,0,2,0,1,1,0,0,1,0,0,2}{green!55!black}
+\bolme{13.0}{-1.750}{0.075}{0,0,0,0,1,2,0,0,0,2,0,2,0,2,0,1,1,0,1,0}{green!55!black}
+\bolme{13.0}{-1.850}{0.075}{1,0,0,0,1,1,0,0,2,2,0,0,0,2,2,1,0,0,0,0}{green!55!black}
+\bolme{13.0}{-1.950}{0.075}{0,0,0,1,0,0,0,1,1,0,2,0,2,2,0,0,2,0,1,0}{green!55!black}
+\bolme{13.0}{-2.050}{0.075}{0,1,2,1,0,0,2,0,1,0,2,0,1,0,0,0,0,0,2,0}{green!55!black}
+\kilit{(15.8,-1.55)}
+\node[alt] at (14.4,-2.55) {geliştirmede kullanılmayan 10 bölümleme;\\test kümesi bir kez kullanıldı};
+
+% --- metinler ---
+\node[metin] at (0.15,-4.05) {\textbf{Yöntem:} SAM segmentasyonu, 65 hand-crafted öznitelik, XGBoost ensemble\\[3pt]
+  \textbf{Çıktı:} hand-crafted öznitelikler ve SAM maskeleri yetersiz kaldı};
+\node[metin] at (4.35,-4.05) {\textbf{Yöntem:} flat ve hiyerarşik CNN'ler, focal loss, oversampling, curriculum, SupCon, EfficientNet, ensemble, TTA, 7 sınıf\\[3pt]
+  \textbf{Çıktı:} UBMK modeli; sınanacak yöntemler};
+\node[metin] at (8.55,-4.05) {\textbf{Yöntem:} patch yöntemi, kayıp fonksiyonları, oversampling katsayısı, curriculum, eşikler, hybrid gate\\[3pt]
+  \textbf{Çıktı:} nihai model yapılandırması};
+\node[metin] at (12.75,-4.05) {\textbf{Yöntem:} nihai model ve karşılaştırma modelleri\\[3pt]
+  \textbf{Çıktı:} raporlanan nihai sonuçlar};
+
+% --- oklar ---
+\foreach \X in {3.6,7.8,12.0} \draw[ok] (\X+0.02,-1.8) -- (\X+0.58,-1.8);
+
+% --- lejant ---
+\begin{scope}[shift={(0,-7.05)}]
+  \fill[gray!38] (0,0) rectangle ++(0.3,0.18); \node[anchor=west] at (0.35,0.09) {eğitim};
+  \fill[gray!12] (1.5,0) rectangle ++(0.3,0.18); \draw[gray!60, line width=0.2pt] (1.5,0) rectangle ++(0.3,0.18);
+  \node[anchor=west] at (1.85,0.09) {doğrulama};
+  \fill[orange!85!black] (3.4,0) rectangle ++(0.1,0.18); \fill[blue!70!black] (3.5,0) rectangle ++(0.1,0.18);
+  \fill[green!55!black] (3.6,0) rectangle ++(0.1,0.18); \node[anchor=west] at (3.75,0.09) {test};
+  \fill[gray!75!black] (4.7,0) rectangle ++(0.18,0.18); \fill[gray!30] (4.92,0) rectangle ++(0.18,0.18);
+  \node[anchor=west] at (5.15,0.09) {test / eğitim mikrografı};
+\end{scope}
+% --- kanıt düzeyi ---
+\shade[left color=gray!15, right color=green!45!black] (8.4,-7.0) rectangle (16.2,-6.82);
+\node[font=\tiny, anchor=north] at (12.3,-7.05) {Sonuçların güvenilirliği: tek bölümlemeden, bir kez kullanılan on bağımsız bölümlemeye};
+\end{tikzpicture}

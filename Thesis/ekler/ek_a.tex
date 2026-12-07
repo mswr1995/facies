@@ -4,6 +4,94 @@
 \ekbasligi{Hiperparametreler}
 \label{ek:b}
 
+Bu ekte deneylerde kullanılan ayarlar, ilgili betiklerden alınarak verilmiştir. Tablo~\ref{tab:ekb_ortak} geliştirme ve nihai bölümlemedeki tüm CNN eğitimlerinde ortak olan ayarları, Tablo~\ref{tab:ekb_yontem} yönteme özgü ayarları, Tablo~\ref{tab:ekb_b} ise seed-42 bölümlemesindeki ilk modellerin bu ayarlardan farklı olan değerlerini göstermektedir.
+
+\begin{table}[ht]
+\centering
+\caption{Geliştirme ve nihai bölümlemedeki CNN eğitimlerinin ortak ayarları}
+\label{tab:ekb_ortak}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{10.2cm}}
+\toprule
+Ayar & Değer \\
+\midrule
+Girdi & 96$\times$96$\times$3 maskelenmiş patch, ImageNet ortalaması ve standart sapmasıyla normalize \\
+Omurga & ResNet-18, ImageNet ön eğitimli \\
+Başlık (hiyerarşik) & Linear(512$\to$128), ReLU, Dropout(0,3), Linear(128$\to$1) \\
+Optimizer & AdamW, öğrenme oranı $10^{-4}$, weight decay $10^{-4}$ \\
+Öğrenme oranı takvimi & ReduceLROnPlateau: doğrulama BA'sı 5 epoch artmazsa $\times$0,5 \\
+Epoch sayısı & 50 (early stopping yok) \\
+Batch boyutu & 32 \\
+Checkpoint seçimi & en yüksek doğrulama BA'sı \\
+Veri artırma & rastgele 90$^\circ$ döndürme, yatay ve dikey çevirme; 0,4 olasılıkla parlaklık/kontrast ($\pm$\%15) ya da renk tonu/doygunluk/değer (8/15/15) \\
+Inference & sabit 0,5 eşikleri; TTA: 6 görünüm (özgün, 2 çevirme, 3 döndürme), logit ortalaması \\
+\bottomrule
+\end{tabular}
+\vspace{4bp}\raggedright\tablonotu{Kaynak: \texttt{scripts/r1/hier\_weighted.py}, \texttt{scripts/r1/flat\_variants.py}.}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Yönteme özgü ayarlar}
+\label{tab:ekb_yontem}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{10.2cm}}
+\toprule
+Yöntem & Ayarlar \\
+\midrule
+Class-weighted kayıp & $w_c = N/(4\,n_c)$, eğitim kümesinden; hiyerarşik modelde BCE, flat modelde CE \\
+Focal loss & $\gamma = 2$; $\alpha$: 1. aşama 0,25, 2. aşama 0,50, 3. aşama 0,75 \\
+Oversampling & batch: 16 peloid, 8 intraklast, 8 ooid benzeri; kırık ooid $K$ kez tekrarlı; $K \in \{1, 5, 10, 15, 20, 30\}$; doğal epoch uzunluğu ya da sabit 27 batch \\
+Curriculum & 1: 10 epoch, omurga dondurulmuş, tüm başlıklar, $10^{-3}$; 2: 15 epoch, omurga + 1. başlık, $10^{-4}$; 3: 15 epoch, omurga + 2. ve 3. başlıklar, $10^{-4}$; 4: 10 epoch, tüm parametreler, $10^{-5}$; öğrenme oranı takvimi yok; $K = 15$ \\
+Ayarlanmış eşikler & 0,05--0,95 aralığında 0,05 adımla, her başlık için doğrulama BA'sına göre \\
+SMOTE & imbalanced-learn, $k = 5$ komşu, tüm sınıflar peloid sayısına; flat modelin 512 boyutlu öznitelikleri; lojistik regresyon ($C = 1$, standardizasyon sonrası) \\
+Hybrid gate / specialist & yeniden eğitim yok (gate ve subtree mevcut modellerden); specialist: peloid olmayan tanelerle 3 sınıflı flat model, ortak ayarlarla \\
+\bottomrule
+\end{tabular}
+\vspace{4bp}\raggedright\tablonotu{Kaynak: \texttt{scripts/r1/} altındaki \texttt{hier\_train.py}, \texttt{thresholds.py}, \texttt{flat\_smote.py}; \texttt{scripts/train\_nonpeloid\_specialist.py}.}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Seed-42 bölümlemesindeki ilk modellerin ortak ayarlardan farklı değerleri}
+\label{tab:ekb_b}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{10.2cm}}
+\toprule
+Model & Farklı ayarlar \\
+\midrule
+Temel hiyerarşik model, güçlü veri artırma, elle sınıf ağırlıkları, EfficientNet-B0 & en çok 100 epoch, early stopping (sabır 10 epoch); focal loss \\
+Güçlü veri artırma & $\pm$45$^\circ$ döndürme (0,8), 90$^\circ$ döndürme, çevirme, transpoz (0,3), elastik deformasyon ($\alpha = 1$, $\sigma = 50$; 0,3), perspektif (0,05--0,10; 0,3), kaydırma-ölçekleme-döndürme (0,1 / 0,2 / 15$^\circ$; 0,5); 0,7 olasılıkla parlaklık-kontrast ($\pm$0,25), renk tonu-doygunluk-değer (15/25/25) ya da gamma (80--120); 0,3 olasılıkla Gauss gürültüsü, Gauss ya da hareket bulanıklığı (çekirdek 3) \\
+Elle sınıf ağırlıkları & peloid 1, ooid 2, intraklast 3, kırık ooid 5 \\
+EfficientNet-B0 & SE modülü (indirgeme 16), uzaysal attention (7$\times$7), dropout 0,3 \\
+Ensemble & XGBoost meta-sınıflandırıcı: 200 ağaç, derinlik 5, öğrenme oranı 0,05, subsample 0,8, colsample 0,8; sınıf frekansının tersiyle örnek ağırlığı; doğrulama kümesinde eğitildi \\
+Staged + oversampling & 4 evreli curriculum, $K = 3$ (ilk) ya da $K = 15$ \\
+SupCon & ön eğitim: 30 epoch, batch 64, $5\times10^{-4}$, sıcaklık 0,07, projection head 128, kosinüs takvimi; fine-tuning: 5 epoch yalnızca başlıklar ($5\times10^{-4}$), sonra 50 epoch, omurga $10^{-5}$, başlıklar $10^{-4}$, kosinüs takvimi; focal loss, $K = 15$ \\
+\bottomrule
+\end{tabular}
+\vspace{4bp}\raggedright\tablonotu{Değerler betiklerin varsayılan argümanlarıdır (\texttt{scripts/train\_new\_split.py}, \texttt{exp2}--\texttt{exp5}, \texttt{exp\_combined.py}, \texttt{exp8}, \texttt{exp10}).}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Ön çalışmadaki XGBoost ayarları}
+\label{tab:ekb_pilot}
+\small
+\begin{tabular}{ll}
+\toprule
+Ayar & Değer \\
+\midrule
+Ensemble & 10 model, her biri undersampling ile dengelenmiş bir eğitim alt kümesinde \\
+Ağaç sayısı / derinlik & 100 / 3 \\
+Öğrenme oranı & 0,05 \\
+Subsample / colsample & 0,7 / 0,7 \\
+Düzenlileştirme & L1 = 1,0, L2 = 2,0 \\
+Karar eşikleri & sınıf bazında, doğrulama kümesinde F1'i en yüksek yapan değer \\
+\bottomrule
+\end{tabular}
+\vspace{4bp}\raggedright\tablonotu{Kaynak: \texttt{faciesnet/src/config.py}, \texttt{faciesnet/src/xgb\_classifier.py}.}
+\end{table}
+
 \ekbasligi{Hybrid Gate Çalışması}
 \label{ek:c}
 
