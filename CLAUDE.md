@@ -1,5 +1,9 @@
 # FaciesNet — Project Context for Claude
 
+## Thesis work
+
+For work on the Turkish thesis, including its generators, read [Thesis/AGENTS.md](Thesis/AGENTS.md) and [Thesis/TEZ_PLANI.md](Thesis/TEZ_PLANI.md). These supersede older thesis notes and saved project memory. The journal workflow, pilot description, training settings and results below are historical article context only. Do not apply them to the thesis.
+
 ## What this project is
 
 Scientific paper submission (Computers & Geosciences → moved to **Earth Science Informatics**, Springer) on automated carbonate microfacies grain classification using hierarchical deep learning. First author: Musawer Muradi (Kocaeli University, CS dept). Co-authors: Arnaud Gallois (geology, data/annotation) and Alev Mutlu (CS, review).

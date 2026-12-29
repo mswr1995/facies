@@ -1,0 +1,21 @@
+\begin{tikzpicture}[
+  font=\small,
+  kutu/.style={draw=teal!55!black,fill=teal!5,rounded corners=2pt,
+    minimum height=0.68cm,text width=5.1cm,align=center},
+  ortak/.style={kutu,text width=11.2cm},
+  ok/.style={-{Stealth[length=2mm]},draw=teal!65!black,semithick}
+]
+\node[ortak] (g) at (0,0) {İnce kesit görüntülerinde tane sınırlarının çizilmesi ve etiketleme};
+\node[ortak] (m) at (0,-1.15) {Tane dışında kalan alanın maskelenmesi};
+\node[kutu] (c) at (-3.05,-2.4) {Centroid patch\\Sabit boyutlu pencere};
+\node[kutu] (w) at (3.05,-2.4) {Whole-grain patch\\Tanenin tamamını içeren pencere};
+\node[ortak,fill=blue!5] (r) at (0,-3.65) {ResNet-18 ile öznitelik çıkarımı};
+\node[kutu] (f) at (-3.05,-4.9) {Flat model\\Dört sınıf arasında tek karar};
+\node[kutu] (h) at (3.05,-4.9) {Hiyerarşik model\\Üç aşamalı karar};
+\node[ortak] (e) at (0,-6.15) {Sınıflandırma başarımının değerlendirilmesi ve hata analizi};
+\draw[ok] (g) -- (m);
+\foreach \a/\b/\c in {m/c/r,m/w/r,r/f/e,r/h/e}{
+  \draw[ok] (\b.north |- \a.south) -- (\b.north);
+  \draw[ok] (\b.south) -- (\b.south |- \c.north);
+}
+\end{tikzpicture}

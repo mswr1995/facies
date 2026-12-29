@@ -1,222 +1,60 @@
-# Thesis plan (draft 2, 2026-12-01)
+# Karbonat tanelerinin sınıflandırılması — tez planı
 
-KOÜ FBE master's thesis, written in Turkish with the `kouftez` template in this folder. It is written in local git and moved to Overleaf later.
+**Durum.** Bölüm 4, Bölüm 5.3–5.4 ve Ek-B ilk taslak aşamasında. Diğer bölümlerde çoğunlukla başlıklar var. Aşağıdaki plan bir sonraki düzenlemeye yön verir. Mevcut TeX dosyalarının başlıkları ve kapsamı henüz bu plana uyarlanmadı.
 
-- **Advisor:** Alev Mutlu. **Second advisor:** Arnaud Gallois.
-- **Final numbers:** the IEEE Access R1 manuscript (`MusawerIeeeAccess_R1/`). It is frozen and will not change, so no chapter waits on the review.
-- **Personal publication:** UBMK only (`muradi2026ubmk`). The pilot study is not published, so it appears as the thesis's own work, without a citation.
+**Danışmanlar** Alev Mutlu ve Arnaud Gallois. UBMK bildirisi yayımlandı (`muradi2026ubmk`). IEEE Access R1 değerlendirmede. Ön çalışma yayımlanmadı.
 
-## 1. Guiding idea: one coherent thesis, organised by research question
+## Araştırmanın kapsamı
 
-**Revised 2026-12-06.** The A/B/C/D phase letters are gone (they confused the reader). The content stays; only broken work is dropped (exp6 label bug, `improved` checkpoint leakage, 5-fold CV without results, pilot 98,3 claim, the UBMK errors in §3).
+Ana çalışmada, uzman tarafından sınırları çizilmiş karbonat tanelerinin görüntüleri sınıflandırılır. Veri seti dokuz örneğe ait 18 mikrograftan ve dört sınıfa ayrılmış 2.642 taneden oluşur. Ana deneylerde tanelerin otomatik olarak bulunması veya ince kesitteki tane sayısının tahmin edilmesi değerlendirilmez.
 
-Split vocabulary (from IEEE, defined once in §4.4):
-- **image-level split** — pilot only
-- **seed-42 split** — first experiments, UBMK model (one caveat stated once, at the start of 5.2)
-- **development splits** (seed 000–009; extra 010–019 only for the hybrid-gate re-test)
-- **final splits** (seed 020–029, evaluated once)
+1. Peloid, ooid, intraklast ve kırık ooidler ne ölçüde doğru tanınabiliyor? Özellikle seyrek sınıflara atanan tahminler ne kadar güvenilir?
+2. Tane görüntüsünün hazırlanması, eğitim yöntemi ve sınıflandırıcının yapısı sonuçları nasıl etkiliyor?
+3. Hangi tane türleri birbiriyle karıştırılıyor? Hatalar hangi karar aşamalarında ortaya çıkıyor ve görüntü özellikleriyle nasıl bir ilişki gösteriyor?
 
-Experiments map to the research questions of Ch. 1:
-- RQ1 (all four classes?): pilot → CNN → UBMK model → final model (5.1, 5.2, 5.4)
-- RQ2 (which design choices matter?): seed-42 exploration → development-split tests (5.2 → 5.3)
-- RQ3 (where do errors come from?): hybrid-gate analysis (stage 1 bottleneck), resolution/size, Grad-CAM, peloid–intraclast geology (5.5, 5.6)
-- 7-class extension: short section or appendix
+## Bölümlerin işlevi
 
-Rules: same experiment with two numbers → IEEE only. Hybrid gate = analysis, not a proposed method. Curriculum steps are "evre", head stages are "aşama".
+**1. Giriş.** Petrografide tane tanımlamanın önemini ve bu çalışmanın ele aldığı güçlüğü açıkla. Amacı, kapsamı, araştırma sorularını ve bulguların desteklediği katkıları belirt.
 
-## 2. Chapter outline
+**2. Genel Bilgiler.** Tane türlerini, iç yapıyı ve diyajenezin görünüme etkisini örneklerle açıkla. Yöntemi ve sonuçları anlamak için gereken makine öğrenmesi kavramlarını tanıt. Ayrıntı düzeyini ana çalışmadaki kullanıma göre belirle.
 
-Page targets are rough, about 100–120 pages in total.
+**3. Literatür Taraması.** Otomatik petrografi çalışmalarını sınıflandırılan birim, veri kaynağı, sınıf dağılımı ve değerlendirme biçimi bakımından karşılaştır. Hiyerarşik sınıflandırma ve sınıf dengesizliği literatürünü bu bağlamda değerlendir. Araştırma boşluğunu incelenen çalışmalara dayandır.
 
-### Front matter (`onkisim/`)
-Önsöz (preface), abbreviations and symbols, Özet and Abstract (≤ 250 words each, ≤ 5 keywords, no formulas or italics). The front matter is written last.
+**4. Malzeme ve Yöntem.** Örneklerden model girdisine, ardından sınıflandırma ve değerlendirmeye geç. Aşağıdaki gruplar içeriği gösterir. Her madde için ayrı başlık açmak gerekmez.
 
-### 1. GİRİŞ (Introduction) — about 6 p.
-1.1 Carbonate petrography and grain identification; micritisation
+- Jeolojik konum, mikrograflar, uzman etiketleri, sınıf dağılımı ve maskeleme. Sabit pencereyle alınan centroid patch ile tanenin tamamını içeren whole-grain patch arasındaki fark.
+- Kısa ön çalışma ve ana deneylerden ayrılan yönleri. CNN deneylerinde verinin nasıl ayrıldığı, model seçimi ve nihai değerlendirme.
+- Ortak ResNet-18 öznitelik çıkarıcısı, flat model ve üç aşamalı hiyerarşik model. Karar sırasının petrografik gerekçesi, eğitimde gerçek etiketlerin kayıp hesabındaki rolü ve tahmin sırasında kararların nasıl verildiği.
+- Sınıf ağırlıkları, focal loss, oversampling, curriculum ve birlikte eğitim. Karar eşikleri, TTA ve karşılaştırma için gerekli uygulama ayrıntıları. SMOTE için tabloda yer alan karşılaştırmayı açıklayacak kadar bilgi.
+- Başarım ölçütleri, istatistiksel karşılaştırmalar ve hata analizi. Grad-CAM kullanılırsa incelenen görüntüleri ve yöntemin yorum sınırlarını belirt.
 
-1.2 Why it is hard: morphological similarity, little data, 87.1 % vs 1.1 % imbalance
+**5. Bulgular ve Tartışma.** Karşılaştırmaların ne gösterdiğini ve hangi soruları açık bıraktığını ele al.
 
-1.3 Aim of the thesis and research questions:
-- RQ1 Can all four grain types be recognised, including the rarest?
-- RQ2 Which design choices (architecture, loss, sampling, schedule, cropping, thresholds) actually matter?
-- RQ3 Where do the remaining errors come from?
-
-1.4 Contributions
-
-1.5 Publication from the thesis (UBMK)
-
-1.6 Organisation of the thesis
-
-### 2. GENEL BİLGİLER (Background theory) — about 22 p.
-2.1 Carbonate petrography:
-- thin sections, PPL
-- grain types: peloid, ooid, intraclast, broken ooid, plus the excluded grains
-- micritisation
-- the Folk, Dunham and Embry–Klovan classifications
-
-2.2 Machine learning basics: supervised learning, train/validation/test, overfitting, gradient-boosted trees (for the pilot)
-
-2.3 Image segmentation and handcrafted features: SAM, LBP, GLCM, morphological and colour features (for the pilot)
-
-2.4 CNNs: convolution, ResNet, EfficientNet, transfer learning
-
-2.5 Loss functions: CE, BCE, class-weighted, focal, supervised contrastive (SupCon)
-
-2.6 Class-imbalance methods: re-weighting, oversampling, SMOTE, thresholds and logit adjustment, curriculum learning, ensembles
-
-2.7 Hierarchical classification
-
-2.8 TTA
-
-2.9 Grad-CAM
-
-2.10 Evaluation:
-- confusion matrix, BA, OA, precision/recall, macro-F1, PR/AP
-- Wilson CI
-- paired Wilcoxon test, multiple comparisons
-- repeated splits, pre-registration
-
-### 3. LİTERATÜR TARAMASI (Literature review) — about 12 p.
-The outline is provisional; headings will settle while writing. Remote sensing dropped everywhere (advisor, 2026-12-01).
-Based on IEEE `_background.tex` + `literature_r1.md`, expanded.
-
-3.1 Automated carbonate and rock petrography
-
-3.2 Deep learning on geological imagery and the small-data problem
-
-3.3 Hierarchical classification
-
-3.4 Class imbalance in deep learning
-
-3.5 Reproducibility and evaluation in small datasets: single split vs repeated splits
-
-3.6 Summary table and the gap this thesis fills
-
-### 4. MALZEME VE YÖNTEM (Materials and methods) — about 25 p.
-4.1 Geological setting and samples: Mupe Member, 9 thin sections, 18 micrographs, sample table from Arnaud's docx
-
-4.2 Annotation and dataset: LabelMe, single expert, class distribution, resolutions 0.28–1.54 px/µm
-
-4.3 Patch extraction: masking; centroid vs whole grain
-
-4.4 Evaluation protocols for phases A–D: seed-42 split, 10 development splits, 10 hybrid-replication splits, 10 final splits; checkpoint selection on validation
-
-4.5 Pilot pipeline: SAM, features, XGBoost
-
-4.6 Flat CNN models: ResNet-18, EfficientNet
-
-4.7 Hierarchical model: three-stage decomposition, heads, architecture figure
-
-4.8 Training strategies:
-- class-weighted BCE/CE
-- focal loss
-- batch oversampling (K)
-- the four-phase curriculum
-- SupCon pretraining
-- augmentation variants
-
-4.9 Inference: TTA, thresholds (fixed, tuned), confidence routing, ensemble, hybrid gate combinations
-
-4.10 SMOTE baseline; 7-class extension
-
-4.11 Grad-CAM and error analysis setup
-
-4.12 Implementation: PyTorch, M4/MPS non-determinism, hyperparameters
-
-4.13 Metrics and statistical tests
-
-### 5. BULGULAR VE TARTIŞMA (Results and discussion) — about 35 p.
-Tables/figures: `scripts/thesis_ch5.py` → `Thesis/tablolar/`, `Thesis/sekiller/b_*.pdf`.
-
-5.1 Pilot results (todo)
-5.2 Seed-42 split: first experiments, UBMK ablation (todo)
-5.3 Development splits: imbalance methods + hierarchy, oversampling K, curriculum, thresholds, patches, choice of final model (**drafted 2026-12-06**)
-5.4 Final splits: main table, per-split figure, confusion matrix, PR curves, broken ooids (**drafted 2026-12-06**)
-5.5 Error analysis: hybrid-gate analysis, resolution and size, Grad-CAM, misclassified examples (todo)
-5.6 Discussion: what mattered; hierarchical vs flat; peloid–intraclast (IEEE text, Arnaud); comparison with published methods (todo)
-5.7 Limitations, incl. uncorrected p-values on development splits (todo)
-
-### 6. SONUÇLAR VE ÖNERİLER (Conclusions and recommendations) — about 5 p.
-Answers to RQ1–3, plus the six future steps:
-- other formations
-- a common physical scale
-- more broken ooids
-- synthetic grains
-- automatic segmentation
-- logit adjustment
-
-### Appendices (`ekler/`)
-- **Ek-A** Per-split results for all 10-split experiments
-- **Ek-B** Hyperparameter and augmentation tables
-- **Ek-C** Hybrid gate pre-registration and the full configuration table
-- **Ek-D** The 18 micrographs with annotation overlays
-
-## 3. Rules for numbers
-
-- Aligned with the IEEE final (checked 2026-12-01). No t-SNE (not in IEEE). Use the name TTA, and mention the IEEE wording "inference-time augmentation" once.
-
-- **Scope = the article, not the review.** The thesis follows the content of the IEEE article. Material written only to answer reviewers (remote sensing, R1.x response wording) stays out.
-
-- Phase D and R1 numbers come only from `MusawerIeeeAccess_R1/` or `results/r1/`.
-- Phase B and C numbers come from `results/` files and are checked in the audit (step 1 below).
-- **Never reuse these UBMK errors:**
-  - the macro-F1 "58.95 vs 60.49" (from 7-class runs)
-  - the 546-grain confusion-matrix figure
-- The hybrid gate's 79.32 appears only as a discovery-phase number, next to the failed replication (+1.61 pp, p = 0.176).
-- Use a decimal comma throughout (80,3 %). Tables and figures are generated with commas.
-- Standard deviation uses ddof = 1, as in the IEEE paper. Note this where older scripts used ddof = 0.
-
-## 4. Terminology (keep English ML terms; do not over-translate)
-
-| Use in the text | Not this |
+| Mevcut bölüm | Odak |
 |---|---|
-| CNN, ResNet, EfficientNet | evrişimli sinir ağları |
-| segmentasyon (SAM), hand-crafted öznitelik | görüntü bölütleme, el yapımı öznitelik |
-| patch, whole-grain / centroid patch | yama, tüm-tane / merkez yaması |
-| flat model / hiyerarşik model | düz model |
-| oversampling, curriculum learning | aşırı örnekleme, müfredat öğrenme |
-| Test-Time Augmentation (TTA) | çıkarım zamanı veri artırma |
-| focal loss, class-weighted loss | odak kaybı, sınıf ağırlıklı kayıp |
-| hybrid gate | hibrit kapı |
-| repeated split, exploratory, inference, annotation, threshold | tekrarlı bölümleme, keşif, çıkarım, etiketleme, eşik |
-| balanced accuracy (BA), overall accuracy (OA), macro-F1 | dengeli doğruluk, genel doğruluk |
+| 5.1 Ön çalışma | SAM ve XGBoost ile karşılaşılan güçlükler. Farklı değerlendirme birimleri nedeniyle CNN sonuçlarıyla doğrudan sıralama yapılmaz. |
+| 5.2 İlk CNN deneyleri | Seçilmiş UBMK karşılaştırmaları ve test kümesinde yalnızca altı kırık ooid bulunmasının sonuçların yorumuna etkisi. |
+| 5.3 Yöntemlerin karşılaştırılması | Aynı koşullardaki modelleri karşılaştır. Sınıf ağırlıklarını, örneklemeyi, eğitim planını, eşikleri ve patch seçimini nihai yapılandırmayla ilişkilendir. |
+| 5.4 Nihai değerlendirme | Önceden belirlenen ana karşılaştırma, diğer referans modeller, sınıf bazında recall ve precision, kırık ooid sonuçlarının değişkenliği. |
+| 5.5 Hata analizi | Peloid–intraklast karışıklığı, karar aşamaları, çözünürlük ve tane boyutu. Toplam hata dağılımı ile seyrek sınıflardaki hata örüntülerini ayrı incele. |
+| 5.6 Tartışma | Araştırma sorularını bulgular ve literatür ışığında yanıtla. Hiyerarşinin sınıflandırma başarımına ve hataların incelenmesine katkılarını ayrı değerlendir. |
+| 5.7 Sınırlılıklar | Tek formasyon, tek uzman, hazır tane sınırları, 29 kırık ooid, görüntüleme koşulları ve aynı mikrograftan gelen tanelerin farklı kümelerde yer alabilmesi. |
 
-These stay Turkish:
-- Common words: derin öğrenme, veri seti, kayıp fonksiyonu, sınıf dengesizliği, hiyerarşik.
-- Geology: peloid, ooid, intraklast, kırık ooid, mikritleşme, ince kesit.
+**6. Sonuçlar ve Öneriler.** Araştırma sorularına kısa yanıtlar ver. Önerileri çalışmada saptanan sınırlılıklardan hareketle geliştir.
 
-On first use, add the English term or abbreviation in parentheses. Every abbreviation goes into the abbreviations list.
+## İçerik seçimi
 
-## 5. Work order
+- İlk deneylerden yalnızca ana karşılaştırmaların anlaşılmasına katkı sağlayanları seç. EfficientNet, güçlü veri artırma, elle belirlenen ağırlıklar, SupCon, meta-ensemble ve yedi sınıflı genişletme mevcut planın dışında. Bu kayıtlar depoda korunur.
+- Karar aşamalarındaki hatalar doğrudan karışıklık matrisinden açıklanabiliyorsa hybrid gate deneyine gerek yok. Ayrı bir soruyu yanıtlamak için kullanılırsa ilk gözlemle birlikte 010–019 numaralı split'lerdeki tekrarın sonucunu da ver.
+- Eklerde gerekli hiperparametrelere, ayrıntılı sonuçlara ve yararlı görsel örneklere yer verilebilir. Yan deneyler için zorunlu bir ek veya sayfa hedefi yok.
 
-1. **Experiment audit.** For every experiment in phases A–C, record:
-   - script, split, checkpoint and results file
-   - BA and per-class recall
-   - the verdict: in the text, in the appendix, or dropped as a broken run
+## Kaynaklar ve kontrol noktaları
 
-   Specific checks:
-   - which split `new_split_v2` was, and whether it is the same as seed 42
-   - whether exp10 (SupCon) and the attention modules ever produced results
-   - exp6 shows 3.6 % accuracy, so it is probably a broken run
-   - the pilot numbers in `../faciesnet/FINDINGS.md`
+- [Deney envanteri](DENEY_ENVANTERI.md) kayıtları bulmaya yarar. Ön çalışmada `../faciesnet/` içindeki kayıtları kontrol et. Eşiklerin seçildiği doğrulama kümesi ile başarımın ölçüldüğü test kümesini ayır. %80,9 değerinin hangi modele ve değerlendirmeye ait olduğu doğrulanmadan kesin sayı verme.
+- Seed-42 üzerindeki ilk deneyler için `../ubmk-paper/ubmk.tex` ve `../results/thesis/phase_b_seed42.json` dosyalarına bak. UBMK ayrıca tekrarlı sonuçlar içerir. Bildirideki yedi sınıftan alınmış macro-F1 değerlerini ve 546 tanelik matrisi dört sınıflı deneyde kullanma.
+- Geliştirme ve nihai sonuçlar için `../results/r1/` ve `../MusawerIeeeAccess_R1/` kaynaklarını karşılaştır. Seed 000–009 ile oluşturulan on development split'i yöntem seçimi, 020–029 ile oluşturulan on final split ise nihai değerlendirme içindir. Aynı veri seti yeniden bölündüğünden test kümeleri örtüşebilir. Bunlar bağımsız dış doğrulama verileri değildir.
+- Geliştirme karşılaştırmalarında çoklu test düzeltmesi yapılmadı. Nihai değerlendirmede ana karşılaştırma seçilen model ile UBMK yapılandırması arasındadır. İki flat modelle karşılaştırmalar ikincildir. Ayrıntılar [deney ön kaydında](../results/r1/e9/PREREGISTRATION.md) yer alır.
 
-   Output: `Thesis/DENEY_ENVANTERI.md`, the source table for 5.1–5.3.
-2. **Setup.**
-   - Fill in `tez.tex`: English title for now, advisor and second advisor in the jury lines.
-   - Merge the bib: IEEE + UBMK + pilot + textbooks.
-   - Run the tectonic compile check.
-   - `git add Thesis/`.
-3. **Ch. 4** Malzeme ve Yöntem.
-4. **Ch. 5** Bulgular ve Tartışma (numbers are final, so no waiting).
-5. **Ch. 2** Genel Bilgiler and **Ch. 3** Literatür Taraması.
-6. Turkish figures: regenerate the plots with TR labels and decimal commas.
-7. **Ch. 1** Giriş and **Ch. 6** Sonuçlar.
-8. Özet/Abstract, Önsöz, abbreviations, appendices, CV.
-9. Final check: Turkish title, similarity report, KOÜ format, every number traced to a file.
+## Çalışma sırası
 
-Per chapter: Claude drafts the Turkish text from the sources, Musawer edits, and then the draft goes to Alev and Arnaud. Arnaud reviews the geology parts (2.1, 4.1, 5.6.3).
-
-## 6. Still open
-
-- **Turkish title:** decided later. The English title currently follows IEEE.
-- **Copyright:** check the UBMK proceedings publisher's policy on reusing its text and figures in a thesis.
+Önce 4. bölüm ve yazılmış bulgular gözden geçirilecek. Ardından 5. bölüm tamamlanacak. Genel bilgiler ve literatür taramasından sonra giriş ve sonuçlar yazılacak. Türkçe başlık, özetler, ön ve son kısımlar, ekler, kaynakça, görsel kullanım izinleri ve KOÜ biçim kontrolü son aşamada ele alınacak.

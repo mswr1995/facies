@@ -1,22 +1,22 @@
 % scripts/thesis_ch5.py ile üretilmiştir; elle değiştirmeyin.
 \begin{table}[ht]
 \centering
-\caption[Doğrulama kümelerinde seçilen karar eşikleri ve test başarımı]{Doğrulama kümelerinde seçilen karar eşikleri ve geliştirme bölümlemesinin test kümelerinde elde edilen BA değerleri (focal loss, oversampling ve curriculum ile eğitilen hiyerarşik model). $t_1$, $t_2$ ve $t_3$, sırasıyla 1., 2. ve 3. aşama başlıklarının karar eşikleridir}
+\caption[Doğrulama kümelerinde seçilen karar eşikleri ve test başarımı]{UBMK modeli için doğrulama kümelerinde seçilen eşikler ve geliştirme deneylerindeki test BA değerleri (yüzde). $t_1$, $t_2$ ve $t_3$, sırasıyla 1., 2. ve 3. aşama sınıflandırıcılarının karar eşikleridir}
 \label{tab:b_esik}
 \begin{tabular}{cccccc}
 \toprule
-Bölümleme & $t_1$ & $t_2$ & $t_3$ & BA (0,5) & BA (seçilen) \\
+Seed & $t_1$ & $t_2$ & $t_3$ & BA (0,5) & BA (seçilen) \\
 \midrule
-1 & 0,65 & 0,50 & 0,70 & 83,7 & 84,5 \\
-2 & 0,50 & 0,80 & 0,90 & 75,3 & 73,5 \\
-3 & 0,45 & 0,45 & 0,75 & 72,0 & 80,8 \\
-4 & 0,60 & 0,50 & 0,50 & 77,3 & 79,3 \\
-5 & 0,55 & 0,65 & 0,95 & 75,3 & 81,5 \\
-6 & 0,65 & 0,30 & 0,95 & 68,2 & 75,6 \\
-7 & 0,70 & 0,50 & 0,50 & 80,6 & 80,1 \\
-8 & 0,55 & 0,45 & 0,60 & 80,0 & 79,5 \\
-9 & 0,85 & 0,50 & 0,45 & 71,1 & 75,2 \\
-10 & 0,65 & 0,65 & 0,50 & 78,9 & 79,5 \\
+000 & 0,65 & 0,50 & 0,70 & 83,7 & 84,5 \\
+001 & 0,50 & 0,80 & 0,90 & 75,3 & 73,5 \\
+002 & 0,45 & 0,45 & 0,75 & 72,0 & 80,8 \\
+003 & 0,60 & 0,50 & 0,50 & 77,3 & 79,3 \\
+004 & 0,55 & 0,65 & 0,95 & 75,3 & 81,5 \\
+005 & 0,65 & 0,30 & 0,95 & 68,2 & 75,6 \\
+006 & 0,70 & 0,50 & 0,50 & 80,6 & 80,1 \\
+007 & 0,55 & 0,45 & 0,60 & 80,0 & 79,5 \\
+008 & 0,85 & 0,50 & 0,45 & 71,1 & 75,2 \\
+009 & 0,65 & 0,65 & 0,50 & 78,9 & 79,5 \\
 \midrule
 \multicolumn{4}{l}{Ortalama $\pm$ standart sapma} & 76,2 $\pm$ 4,8 & 79,0 $\pm$ 3,3 \\
 \bottomrule

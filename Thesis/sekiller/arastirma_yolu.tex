@@ -1,8 +1,8 @@
-% Araştırma yolu: çalışmada kullanılan dört bölümleme türü ve her birindeki bölümleme düzeni.
-% Kaynak: Thesis/DENEY_ENVANTERI.md. Bölümleme şeritleri temsilidir: her şerit 20 hücre (12 eğitim, 4 doğrulama,
-% 4 test; hücre 0,12 cm), hücre sırası rastgele (Python random.Random(7)); gerçek bölümlemeler tane düzeyinde stratified'dır.
+% Araştırma yolu: çalışmada kullanılan dört split türü ve her birindeki split düzeni.
+% Kaynak: Thesis/DENEY_ENVANTERI.md. Split şeritleri temsilidir: her şerit 20 hücre (12 eğitim, 4 doğrulama,
+% 4 test; hücre 0,12 cm), hücre sırası rastgele (Python random.Random(7)); gerçek split'ler tane düzeyinde stratified'dır.
 
-% Bir bölümleme şeridi: #1 x, #2 y, #3 yükseklik, #4 hücre listesi (0 eğitim, 1 doğrulama, 2 test), #5 test rengi
+% Bir split şeridi: #1 x, #2 y, #3 yükseklik, #4 hücre listesi (0 eğitim, 1 doğrulama, 2 test), #5 test rengi
 \newcommand{\bolme}[5]{%
   \foreach \c [count=\i from 0] in {#4}{%
     \ifnum\c=0 \fill[gray!38] (#1+\i*0.12,#2) rectangle ++(0.12,#3);\fi
@@ -29,8 +29,8 @@
   metin/.style={text width=3.3cm, align=left, anchor=north west, inner sep=0pt},
   alt/.style={font=\tiny, text=gray!25!black, align=center}
 ]
-% --- zeminler ve başlıklar ---
-\foreach \X/\r/\t in {0/gray/Ön çalışma, 4.2/orange/Seed-42 bölümlemesi, 8.4/blue/Geliştirme bölümlemesi, 12.6/green/Nihai bölümleme}{
+% --- zeminler ve head'ler ---
+\foreach \X/\r/\t in {0/gray/Ön çalışma, 4.2/orange/Seed-42 split'i, 8.4/blue/Development split'i, 12.6/green/Final split}{
   \draw[zemin=\r] (\X,0) rectangle ++(3.6,-6.6);
   \node[bas=\r] at (\X+1.8,0) {\t};
 }
@@ -42,17 +42,17 @@
   \ifnum\tst=1 \def\renk{gray!75!black}\else\def\renk{gray!30}\fi
   \fill[\renk, rounded corners=0.5pt] (0.5+\sut*0.45,-1.0-\sat*0.45) rectangle ++(0.36,-0.36);
 }
-\node[alt] at (1.8,-2.55) {18 mikrograf; 9'u test\\(görüntü düzeyinde bölümleme)};
+\node[alt] at (1.8,-2.55) {18 mikrograf; 9'u test\\(görüntü düzeyinde split)};
 
-% --- B: tek bölümleme, test tekrar tekrar ---
+% --- B: tek split, test tekrar tekrar ---
 \node[alt, anchor=south] at (5.65,-1.45) {seed 42};
 \bolme{4.45}{-1.850}{0.38}{2,1,0,2,0,0,2,0,1,0,0,0,2,0,1,0,0,1,0,0}{orange!85!black}
 \draw[-{Stealth[length=1.6mm]}, line width=0.6pt, orange!70!black]
   (7.05,-1.42) arc[start angle=160, end angle=-160, radius=0.3];
 \node[font=\tiny, orange!50!black, align=left, anchor=west] at (7.12,-2.05) {$\times n$};
-\node[alt] at (5.8,-2.55) {tek bölümleme, 529 test tanesi\\test sonuçları tekrar tekrar incelendi};
+\node[alt] at (5.8,-2.55) {tek split, 529 test tanesi\\test sonuçları tekrar tekrar incelendi};
 
-% --- C: 10 + 10 bölümleme ---
+% --- C: 10 + 10 split ---
 \node[font=\tiny, anchor=south] at (10.2,-0.97) {seed 000--009};
 \bolme{9.0}{-1.080}{0.075}{0,2,1,0,0,0,2,1,0,0,0,0,2,0,1,0,0,1,2,0}{blue!70!black}
 \bolme{9.0}{-1.180}{0.075}{1,0,0,0,0,0,2,0,1,1,2,0,1,2,0,0,0,0,2,0}{blue!70!black}
@@ -75,9 +75,9 @@
 \bolme{9.0}{-3.170}{0.075}{0,2,1,0,0,2,1,1,2,0,0,0,0,0,0,2,0,0,0,1}{blue!45!black}
 \bolme{9.0}{-3.270}{0.075}{0,0,2,0,0,0,1,1,0,1,2,0,1,2,2,0,0,0,0,0}{blue!45!black}
 \bolme{9.0}{-3.370}{0.075}{0,0,0,1,2,0,0,0,1,0,0,1,0,2,0,1,0,2,0,2}{blue!45!black}
-\node[alt] at (10.2,-3.72) {10 geliştirme bölümlemesi; 010--019:\\hybrid gate için ek bölümleme};
+\node[alt] at (10.2,-3.72) {10 development split'i; 010--019:\\hybrid gate için ek split};
 
-% --- D: 10 kullanılmamış bölümleme, bir kez ---
+% --- D: 10 kullanılmamış split, bir kez ---
 \node[font=\tiny, anchor=south] at (14.2,-0.97) {seed 020--029};
 \bolme{13.0}{-1.150}{0.075}{0,0,1,1,2,2,0,0,1,0,0,0,0,2,0,1,2,0,0,0}{green!55!black}
 \bolme{13.0}{-1.250}{0.075}{0,2,0,0,2,1,0,1,2,1,1,0,0,0,0,2,0,0,0,0}{green!55!black}
@@ -90,7 +90,7 @@
 \bolme{13.0}{-1.950}{0.075}{0,0,0,1,0,0,0,1,1,0,2,0,2,2,0,0,2,0,1,0}{green!55!black}
 \bolme{13.0}{-2.050}{0.075}{0,1,2,1,0,0,2,0,1,0,2,0,1,0,0,0,0,0,2,0}{green!55!black}
 \kilit{(15.8,-1.55)}
-\node[alt] at (14.4,-2.55) {geliştirmede kullanılmayan 10 bölümleme;\\test kümesi bir kez kullanıldı};
+\node[alt] at (14.4,-2.55) {geliştirmede kullanılmayan 10 split;\\test kümesi bir kez kullanıldı};
 
 % --- metinler ---
 \node[metin] at (0.15,-4.05) {\textbf{Yöntem:} SAM segmentasyonu, 65 hand-crafted öznitelik, XGBoost ensemble\\[3pt]
@@ -117,5 +117,5 @@
 \end{scope}
 % --- kanıt düzeyi ---
 \shade[left color=gray!15, right color=green!45!black] (8.4,-7.0) rectangle (16.2,-6.82);
-\node[font=\tiny, anchor=north] at (12.3,-7.05) {Sonuçların güvenilirliği: tek bölümlemeden, bir kez kullanılan on bağımsız bölümlemeye};
+\node[font=\tiny, anchor=north] at (12.3,-7.05) {Sonuçların güvenilirliği: tek split'ten, bir kez kullanılan on bağımsız split'e};
 \end{tikzpicture}

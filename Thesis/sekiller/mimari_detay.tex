@@ -1,4 +1,4 @@
-% Hiyerarşik ResNet-18: omurga öznitelik haritaları (96x96 girdi), skip connection'lar ve üç MLP başlığı.
+% Hiyerarşik ResNet-18: öznitelik çıkarıcı öznitelik haritaları (96x96 girdi), skip connection'lar ve üç MLP head'i.
 % tez.tex içinde tikz + arrows.meta, positioning, calc, decorations.pathreplacing yüklü.
 % Girdi görüntüsü: data/processed/patches_fitall/grain_000549.png (ooid, whole-grain patch).
 
@@ -36,9 +36,9 @@
   sinif/.style={draw=green!45!black, fill=green!12, rounded corners=2pt,
                 font=\footnotesize\bfseries, minimum width=1.8cm, minimum height=0.55cm}
 ]
-% ====================== Omurga ======================
+% ====================== Öznitelik çıkarıcı ======================
 \node[inner sep=0pt, draw=gray!60] (img) at (0.9,0) {\includegraphics[width=1.7cm]{sekiller/girdi_patch.png}};
-\node[etk, anchor=north] at (0.9,-1.75) {Girdi patch\\96$\times$96$\times$3};
+\node[etk, anchor=north] at (0.9,-1.75) {Girdi\\96$\times$96$\times$3};
 
 \grupciz{2.6}{1}{2.30}{0.16}{orange}            % conv1: 48x48x64
 \grupciz{4.15}{4}{1.60}{0.11}{red}              % layer1: 24x24x64
@@ -66,7 +66,7 @@
 \node[etk, anchor=north] at (10.45,-1.75) {layer4\\3$\times$3$\times$512};
 \draw[decorate, decoration={brace, amplitude=5pt, mirror}, line width=0.5pt]
   (2.5,-2.45) -- (11.3,-2.45)
-  node[midway, below=6pt, font=\footnotesize] {Paylaşılan omurga (ImageNet ön eğitimli ResNet-18)};
+  node[midway, below=6pt, font=\footnotesize] {Ortak öznitelik çıkarıcı (ImageNet üzerinde önceden eğitilmiş ResNet-18)};
 
 % GAP -> h vektörü
 \foreach \y in {1.05,0.7,0.35,-0.35,-0.7,-1.05} \node[noron] at (12.9,\y) {};
@@ -75,9 +75,9 @@
 \draw[ok] (11.27,0) -- node[above, font=\tiny] {GAP} (12.65,0);
 \node[etk, anchor=north] at (12.9,-1.75) {$h_i \in \mathbb{R}^{512}$};
 
-% ====================== Başlıklar (MLP) ======================
-% her başlık: 512 -> 128 (ReLU, Dropout 0,3) -> 1 (sigmoid)
-\foreach \n/\X/\soru in {1/0.3/Peloid mi?, 2/4.9/Ooid benzeri mi?, 3/9.5/Sağlam ooid mi?}{%
+% ====================== Head'ler (MLP) ======================
+% her sınıflandırıcı: 512 -> 128 (ReLU, Dropout 0,3) -> 1 (sigmoid)
+\foreach \n/\X/\soru in {1/0.3/Peloid mi?, 2/4.9/Ooid grubunda mı?, 3/9.5/Sağlam ooid mi?}{%
   \begin{scope}[shift={(\X,-5.6)}]
     \foreach \y [count=\i] in {0.9,0.55,0.2,-0.55,-0.9}
       \node[noron=gray] (a\n\i) at (0,\y) {};
@@ -92,19 +92,19 @@
     \node[font=\tiny, below=1pt] at (1.3,-1.0) {128};
     \node[font=\scriptsize, right=1pt] at (c\n.east) {$p^{(\n)}$};
     \draw[gray!70, rounded corners=3pt] (-0.22,-1.08) rectangle (0.22,1.08);
-    \node[etk, anchor=south west] (t\n) at (0.3,1.1) {\textbf{\n. aşama başlığı}: \soru};
+    \node[etk, anchor=south west] (t\n) at (0.3,1.1) {\textbf{\n. aşama}: \soru};
   \end{scope}
 }
-% aynı h_i üç başlığa
+% aynı h_i üç sınıflandırıcıya
 \coordinate (dag) at (13.6,-3.85);
 \draw[line width=0.5pt] (13.15,0) -- (13.6,0) -- (dag);
 \draw[line width=0.5pt] (0.3,-3.85) -- (dag);
 \foreach \x in {0.3,4.9,9.5} \draw[ok] (\x,-3.85) -- (\x,-4.52);
-\node[font=\scriptsize, anchor=south east] at (13.5,-3.85) {her başlığa aynı $h_i$};
+\node[font=\scriptsize, anchor=south east] at (13.5,-3.85) {her sınıflandırıcıya aynı $h_i$};
 
 % ====================== Karar kuralı ======================
 \node[soru] (q1) at (2.8,-7.75) {$p^{(1)}\!>\!0{,}5$};
-\node[soru] (q2) at (7.4,-7.75) {$p^{(2)}\!<\!0{,}5$};
+\node[soru] (q2) at (7.4,-7.75) {$p^{(2)}\!\leq\!0{,}5$};
 \node[soru] (q3) at (12.0,-7.75) {$p^{(3)}\!>\!0{,}5$};
 \foreach \n in {1,2,3} \draw[karar] (c\n) -- (q\n);
 \draw[karar] (q1) -- node[above, font=\tiny] {hayır} (q2);
@@ -122,6 +122,6 @@
 \draw[ok] (0.2,-10.05) -- ++(0.7,0) node[right, font=\scriptsize] {öznitelik akışı};
 \draw[-{Stealth[length=1.4mm]}, line width=0.45pt, blue!55!black]
   (3.4,-10.05) .. controls +(0.1,0.3) and +(-0.1,0.3) .. ++(0.7,0)
-  node[right, font=\scriptsize, black] {skip connection (residual blok)};
+  node[right, font=\scriptsize, black] {kısa yol bağlantısı (residual blok)};
 \draw[karar] (8.3,-10.05) -- ++(0.7,0) node[right, font=\scriptsize, black] {karar kuralı};
 \end{tikzpicture}

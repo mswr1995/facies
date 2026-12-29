@@ -1,17 +1,17 @@
 % scripts/thesis_ch5.py ile üretilmiştir; elle değiştirmeyin.
 \begin{table}[ht]
 \centering
-\caption[Oversampling faktörünün hiyerarşik modelin başarımına etkisi]{Oversampling faktörünün hiyerarşik modelin başarımına etkisi (focal loss, curriculum, centroid patch; on geliştirme bölümlemesi). $K$, her kırık ooidin örnekleme havuzundaki tekrar sayısıdır. Batch sütunu, epoch uzunluğu havuz büyüklüğüne göre belirlendiğinde kullanılan batch sayısını göstermektedir. Sabit uzunluk koşulunda tüm $K$ değerleri için 27 batch kullanılmıştır. Kırık ooid sütunu sabit uzunluk koşulundaki recall değerlerini, Fark sütunu ise eğitim ve doğrulama BA değerleri arasındaki farkı vermektedir. $p$ değerleri, sabit uzunluk koşulunda $K = 15$ ile yapılan BA karşılaştırmalarına aittir}
+\caption[Oversampling faktörünün hiyerarşik modelin başarımına etkisi]{Oversampling faktörünün hiyerarşik modelin başarımına etkisi (focal loss, dört evreli eğitim, centroid patch, on farklı veri ayrımı). $K$, her kırık ooidin örnekleme havuzundaki tekrar sayısıdır. Batch sütunu, epoch uzunluğu havuz büyüklüğüne göre belirlendiğinde kullanılan batch sayısını göstermektedir. Sabit uzunluk koşulunda tüm $K$ değerleri için 27 batch kullanılmıştır. Kırık ooid sütunu sabit uzunluk koşulundaki recall değerlerini, Fark sütunu ise eğitim ve doğrulama BA değerleri arasındaki farkı vermektedir. $p$ değerleri, sabit uzunluk koşulunda $K = 15$ ile yapılan BA karşılaştırmalarına aittir}
 \label{tab:b_oversampling}
 \begin{tabular}{ccccccc}
 \toprule
 $K$ & Batch & BA (doğal) & BA (sabit) & Kırık ooid & Fark & $p$ \\
 \midrule
-1 & 12 & 73,9 $\pm$ 6,1 & 76,1 $\pm$ 6,6 & 53,3 $\pm$ 15,3 & 11,3 & 0,56 \\
-5 & 17 & 79,2 $\pm$ 6,9 & 75,7 $\pm$ 5,1 & 55,0 $\pm$ 15,8 & 8,9 & 0,70 \\
-10 & 22 & 78,1 $\pm$ 4,8 & 76,5 $\pm$ 8,3 & 56,7 $\pm$ 28,5 & 10,4 & 0,49 \\
+1 & 12 & 73,9 $\pm$ 6,1 & 76,1 $\pm$ 6,6 & 53,3 $\pm$ 15,3 & 11,3 & 0,557 \\
+5 & 17 & 79,2 $\pm$ 6,9 & 75,7 $\pm$ 5,1 & 55,0 $\pm$ 15,8 & 8,9 & 0,695 \\
+10 & 22 & 78,1 $\pm$ 4,8 & 76,5 $\pm$ 8,3 & 56,7 $\pm$ 28,5 & 10,4 & 0,492 \\
 15 & 27 & 74,6 $\pm$ 5,0 & 74,6 $\pm$ 5,0 & 53,3 $\pm$ 17,2 & 8,9 & -- \\
-20 & 33 & 75,4 $\pm$ 6,4 & 76,5 $\pm$ 4,8 & 68,3 $\pm$ 24,2 & 7,8 & 0,77 \\
+20 & 33 & 75,4 $\pm$ 6,4 & 76,5 $\pm$ 4,8 & 68,3 $\pm$ 24,2 & 7,8 & 0,770 \\
 30 & 43 & 75,5 $\pm$ 7,4 & 77,8 $\pm$ 4,6 & 63,3 $\pm$ 17,2 & 8,4 & 0,049 \\
 \bottomrule
 \end{tabular}

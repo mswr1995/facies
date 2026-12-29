@@ -1,0 +1,17 @@
+% scripts/thesis_ch5.py ile üretilmiştir; elle değiştirmeyin.
+\begin{table}[ht]
+\centering
+\caption[İlk test kümesinde sınıflandırma başarımı]{İlk test kümesinde sınıflandırma başarımı (seed 42). Son sütunda doğru tanınan kırık ooid sayısının toplam kırık ooid sayısına oranı verilmiştir}
+\label{tab:b_ilktablo}
+\begin{tabular}{llcccc}
+\toprule
+Model & Eğitim & Oversampling & TTA & BA (\%) & Kırık ooid \\
+\midrule
+Flat, CE & Birlikte & Yok & Yok & 86,9 & 6/6 \\
+Hiyerarşik & Dört evre & Yok & Yok & 63,3 & 1/6 \\
+Hiyerarşik & Birlikte & Var & Yok & 77,7 & 4/6 \\
+Hiyerarşik & Birlikte & Var & Var & 80,0 & 4/6 \\
+UBMK modeli & Dört evre & Var & Var & 83,5 & 5/6 \\
+\bottomrule
+\end{tabular}\par\vspace{4bp}\raggedright\tablonotu{Oversampling (OS) uygulanan deneylerde $K=15$ alınmıştır. İkinci, üçüncü ve dördüncü satırlarda model seçiminde doğrulama kümesindeki genel doğruluk, UBMK modelinde ise BA kullanılmıştır. Üçüncü ve dördüncü satırlar aynı modelin TTA uygulanmadan ve uygulanarak elde edilen sonuçlarıdır.}
+\end{table}

@@ -1,33 +1,22 @@
 % scripts/thesis_ch5.py ile üretilmiştir; elle değiştirmeyin.
 \begin{table}[ht]
 \centering
-\caption[Flat modeller ile hiyerarşik modelin karşılaştırılması]{Flat modeller ile hiyerarşik modelin centroid patch kullanılarak karşılaştırılması (on geliştirme bölümlemesi, ortalama $\pm$ standart sapma). Tablonun alt bölümünde sınıf bazında recall değerleri sunulmaktadır. UBMK yapılandırması focal loss, 15$\times$ oversampling ve dört evreli curriculum içermektedir. $p$ değerleri, BA açısından UBMK yapılandırmasıyla yapılan eşleştirilmiş Wilcoxon karşılaştırmalarına aittir}
+\caption[Flat modeller ile hiyerarşik modelin karşılaştırılması]{Centroid patch ile eğitilen modellerin geliştirme aşamasındaki on test kümesinde elde edilen sonuçları (\%, ortalama $\pm$ standart sapma). Son iki sütun ilgili sınıfın recall değerini gösterir. OS, oversampling uygulanan modelleri belirtir}
 \label{tab:b_baselines}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-Model & BA & Macro-F1 & $p$ & \\
+Model & BA & Macro-F1 & Kırık ooid & İntraklast \\
 \midrule
-Flat, cross-entropy (CE) & 73,8 $\pm$ 9,4 & 74,7 $\pm$ 8,3 & 0,19 & \\
-Flat, class-weighted CE & 80,5 $\pm$ 4,7 & 66,8 $\pm$ 8,3 & 0,037 & \\
-Flat, focal loss & 71,1 $\pm$ 8,8 & 72,7 $\pm$ 7,3 & 0,027 & \\
-Flat, CE + oversampling & 77,4 $\pm$ 6,2 & 71,2 $\pm$ 6,9 & 0,70 & \\
-Flat, focal loss + oversampling & 75,4 $\pm$ 7,1 & 66,7 $\pm$ 7,1 & 0,70 & \\
-Flat, SMOTE + lojistik regresyon & 72,8 $\pm$ 7,2 & 74,7 $\pm$ 6,0 & 0,11 & \\
-Hiyerarşik, UBMK yapılandırması & 76,2 $\pm$ 4,8 & 67,5 $\pm$ 5,1 & -- & \\
-Hiyerarşik, class-weighted BCE & 80,7 $\pm$ 5,1 & 68,9 $\pm$ 5,7 & 0,049 & \\
-\midrule
- & \multicolumn{4}{c}{Recall (\%)} \\
-\cmidrule(l){2-5}
- & Peloid & Ooid & Kırık ooid & İntraklast \\
-\midrule
-Flat, cross-entropy (CE) & 98,0 $\pm$ 1,0 & 83,1 $\pm$ 7,2 & 58,3 $\pm$ 26,4 & 55,7 $\pm$ 12,9 \\
-Flat, class-weighted CE & 89,3 $\pm$ 5,1 & 82,9 $\pm$ 7,9 & 70,0 $\pm$ 15,3 & 80,0 $\pm$ 7,0 \\
-Flat, focal loss & 98,1 $\pm$ 0,8 & 82,1 $\pm$ 8,9 & 55,0 $\pm$ 27,3 & 49,0 $\pm$ 14,4 \\
-Flat, CE + oversampling & 94,4 $\pm$ 2,9 & 80,0 $\pm$ 10,5 & 61,7 $\pm$ 13,7 & 73,3 $\pm$ 20,0 \\
-Flat, focal loss + oversampling & 91,9 $\pm$ 3,8 & 77,9 $\pm$ 11,7 & 61,7 $\pm$ 23,6 & 70,0 $\pm$ 11,2 \\
-Flat, SMOTE + lojistik regresyon & 97,9 $\pm$ 0,8 & 85,7 $\pm$ 5,3 & 58,3 $\pm$ 18,0 & 49,0 $\pm$ 16,7 \\
-Hiyerarşik, UBMK yapılandırması & 92,1 $\pm$ 2,9 & 80,5 $\pm$ 10,5 & 60,0 $\pm$ 17,9 & 72,4 $\pm$ 10,5 \\
-Hiyerarşik, class-weighted BCE & 90,6 $\pm$ 3,3 & 86,9 $\pm$ 6,0 & 68,3 $\pm$ 18,3 & 77,1 $\pm$ 9,7 \\
+Flat, CE & 73,8 $\pm$ 9,4 & 74,7 $\pm$ 8,3 & 58,3 $\pm$ 26,4 & 55,7 $\pm$ 12,9 \\
+Flat, ağırlıklı CE & 80,5 $\pm$ 4,7 & 66,8 $\pm$ 8,3 & 70,0 $\pm$ 15,3 & 80,0 $\pm$ 7,0 \\
+Flat, focal loss & 71,1 $\pm$ 8,8 & 72,7 $\pm$ 7,3 & 55,0 $\pm$ 27,3 & 49,0 $\pm$ 14,4 \\
+Flat, CE + OS & 77,4 $\pm$ 6,2 & 71,2 $\pm$ 6,9 & 61,7 $\pm$ 13,7 & 73,3 $\pm$ 20,0 \\
+Flat, focal loss + OS & 75,4 $\pm$ 7,1 & 66,7 $\pm$ 7,1 & 61,7 $\pm$ 23,6 & 70,0 $\pm$ 11,2 \\
+SMOTE + lojistik regresyon & 72,8 $\pm$ 7,2 & 74,7 $\pm$ 6,0 & 58,3 $\pm$ 18,0 & 49,0 $\pm$ 16,7 \\
+UBMK modeli & 76,2 $\pm$ 4,8 & 67,5 $\pm$ 5,1 & 60,0 $\pm$ 17,9 & 72,4 $\pm$ 10,5 \\
+Hiyerarşik, ağırlıklı BCE & 80,7 $\pm$ 5,1 & 68,9 $\pm$ 5,7 & 68,3 $\pm$ 18,3 & 77,1 $\pm$ 9,7 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}

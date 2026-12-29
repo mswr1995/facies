@@ -1,19 +1,40 @@
 \chapter{MALZEME VE YÖNTEM}
 \label{ch:yontem}
-% Kaynak: IEEE _method.tex; deney kaynakları: Thesis/DENEY_ENVANTERI.md
 
-Bu bölümde, örneklerin jeolojik özellikleri, tanelerin etiketlenmesi ve model girdisi olarak kullanılan görüntü parçalarının (patch) hazırlanması açıklanmaktadır. Ardından değerlendirme protokolleri, ön çalışmada kullanılan yöntem, CNN modelleri, eğitim stratejileri ve inference yöntemleri sunulmaktadır. Son olarak uygulama ayrıntıları ile değerlendirme metrikleri ve istatistiksel testler verilmektedir. Deneylerde kullanılan veri bölümlemesi ayrıca tanımlanmıştır (Bölüm~\ref{sec:y_protokol}). Her yöntemin açıklamasında, yöntemin hangi bölümlemede kullanıldığı da belirtilmektedir.
+Bu çalışmada ince kesit görüntülerindeki peloid, ooid, intraklast ve kırık ooidlerin sınıflandırılması için iki yaklaşım karşılaştırılmıştır. Flat model, tanenin hangi sınıfa ait olduğunu tek adımda belirler. Hiyerarşik model ise tanenin sınıfını petrografik özelliklerine göre üç aşamada belirler. Her iki model de sınırları bir uzman tarafından çizilmiş tane görüntülerini kullanır. Şekil~\ref{fig:y_yontem} ana çalışmada görüntülerin hazırlanmasından sınıflandırma hatalarının incelenmesine kadar izlenen yolu göstermektedir.
 
-\section{Jeolojik Konum ve Örnekler}
+\begin{figure}[!ht]
+\centering
+\input{sekiller/yontem_akisi.tex}
+\caption{Ana çalışmada tane görüntülerinin hazırlanması ve sınıflandırılması}
+\label{fig:y_yontem}
+\end{figure}
+
+\section{Çalışma Materyali ve Veri Seti}
+
+\subsection{Jeolojik Konum ve İnce Kesit Örnekleri}
 \label{sec:y_jeoloji}
 
 Veri seti, \textcite{gallois2016} tarafından incelenen dokuz karbonat örneğinin ince kesitlerinden alınmış 18 mikrograftan oluşmaktadır. Örnekler, güney İngiltere'de Dorset bölgesinde yüzeylenen Purbeck Kireçtaşı Grubu'nun (Geç Jura--Erken Kretase) Mupe Üyesi'ne ait gölsel karbonatlardır \parencite{gallois2016,gallois2018}. İnce kesitler, sedimantolojik çalışmalarda sık karşılaşılan karbonat tanelerini temsil edecek biçimde seçilmiştir. Karbonat dokuları \textcite{dunham1962} sınıflamasına ve \textcite{embry1971} eklerine göre tanımlanmış, taneler ise \textcite{bathurst1971} ve \textcite{flugel2010} ölçütlerine göre sınıflandırılmıştır. Tüm mikrograflar tek nikol (PPL) altında çekilmiştir.
 
-Çalışmada karbonat taneleri dört sınıfta ele alınmıştır: peloid, ooid, intraklast ve kırık ooid. Bu sınıfların petrografik tanımları Genel Bilgiler bölümünde verilmiştir (Bölüm~\ref{sec:gb_taneler}). Veri setinde ayrıca 32 ostrakod, 4 bivalv parçası ve 9 kuvars tanesi etiketlenmiştir. Örnek sayıları sınırlı olan bu üç sınıfa ait 45 tane ana çalışmaya dahil edilmemiş; yalnızca yedi sınıflı ek deneyde kullanılmıştır (Bölüm~\ref{sec:y_smote}).
+Mikrografların boyutları 1204$\times$903 veya 1280$\times$960 pikseldir. Görüntülerin uzamsal çözünürlüğü, ölçek çubuğunun piksel cinsinden uzunluğunun temsil ettiği gerçek uzunluğa bölünmesiyle hesaplanmıştır. Beş mikrografta 0,28, yedi mikrografta 0,55--0,58 ve altı mikrografta 1,54 piksel/$\mu$m çözünürlük elde edilmiştir. Örneğin 100~$\mu$m çapındaki bir tane, en düşük çözünürlükte 28, en yüksek çözünürlükte ise 154 piksel genişliğinde görünür.
 
-Her örneğe ait mikrograf sayısı, görüntü çözünürlüğü ve sınıflara göre tane sayıları Tablo~\ref{tab:y_ornekler} içinde sunulmaktadır. Mikrograflar iki farklı görüntü boyutuna (1204$\times$903 ve 1280$\times$960 piksel) sahiptir. Ölçek çubuklarının piksel uzunluklarından hesaplanan uzamsal çözünürlükler üç grupta toplanmaktadır: beş mikrografta 0,28, yedi mikrografta 0,55--0,58 ve altı mikrografta 1,54 piksel/$\mu$m. Bu nedenle, fiziksel boyutları aynı olan tanelerin görüntülerdeki piksel cinsinden boyutları yaklaşık 5,5 kat farklılık gösterebilmektedir. Bu farklılığın sınıflandırma sonuçlarına etkisi hata analizinde incelenmektedir (Bölüm~\ref{sec:b_hata}).
+\subsection{Tanelerin Etiketlenmesi ve Sınıf Dağılımı}
+\label{sec:y_veri}
 
-\begin{table}[ht]
+Sedimantolog A.~Gallois, LabelMe \parencite{labelme} kullanarak her tanenin sınırını bir poligonla çizmiş ve taneye sınıf etiketini atamıştır. Şekil~\ref{fig:y_pipeline} bir mikrografın etiketleme öncesi ve sonrasındaki görünümünü göstermektedir.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.485\textwidth]{sekiller/mikrograf_ornek.png}\hfill
+\includegraphics[width=0.485\textwidth]{sekiller/mikrograf_etiketli.png}
+\caption[İnce kesit görüntüsü ve etiketlenen taneler]{Tek nikol altında çekilen bir mikrograftan ayrıntı (solda) ve aynı alanda işaretlenen tane sınırları (sağda). Ölçek çubukları 500~$\mu$m uzunluğu gösterir}
+\label{fig:y_pipeline}
+\end{figure}
+
+Dört hedef sınıfa ait 2.642 tanenin örneklere göre dağılımı Tablo~\ref{tab:y_ornekler}'de verilmiştir. Bu sınıfların petrografik özellikleri Bölüm~\ref{sec:gb_taneler}'de açıklanmaktadır. Ayrıca etiketlenen 32 ostrakod, 4 bivalv parçası ve 9 kuvars tanesi, bu sınıflardaki örnek sayısının azlığı nedeniyle ana çalışmanın dışında bırakılmıştır.
+
+\begin{table}[htbp]
 \centering
 \caption{Örnekler, mikrograflar ve sınıflara göre tane sayıları}
 \label{tab:y_ornekler}
@@ -33,315 +54,302 @@ WT13 & 5 & her iki boyut & 0,28--1,54 & 699 & 49 & 8 & 39 & 795 \\
 WT15 & 1 & 1204$\times$903 & 0,28 & 250 & 24 & 2 & 10 & 286 \\
 \midrule
 Toplam & 18 & & & 2.300 & 210 & 29 & 103 & 2.642 \\
-\bottomrule
-\end{tabular}
-\vspace{4bp}\raggedright\tablonotu{Dışarıda bırakılan 45 tane (ostrakod, bivalv, kuvars) toplama dahil değildir.}
-\end{table}
-
-\section{Annotation ve Veri Seti}
-\label{sec:y_veri}
-
-Tane sınırları, LabelMe \parencite{labelme} aracı kullanılarak poligonlarla işaretlenmiştir. Tanelerin sınırlarının belirlenmesi ve sınıf etiketlerinin atanması, tek bir uzman sedimantolog (A.~Gallois) tarafından gerçekleştirilmiştir. Böylece farklı uzmanların değerlendirmelerinden kaynaklanabilecek değişkenlik önlenmiştir. Bununla birlikte, sınıfı belirsiz tanelere atanan etiketler yalnızca bu uzmanın yorumuna dayanmaktadır.
-
-Veri seti, dört sınıfa ait toplam 2.642 tane içermektedir (Tablo~\ref{tab:y_sinif}). Sınıf dağılımı belirgin ölçüde dengesizdir: tanelerin \%87,1'i peloid, yalnızca \%1,1'i kırık ooiddir. Sınıfların birbirine olan oranı yaklaşık 79:1'dir. Dolayısıyla, üm taneleri peloid olarak sınıflandıran bir model yaklaşık \%87 genel doğruluk elde edebilmektedir. Bu nedenle temel değerlendirme metriği olarak balanced accuracy kullanılmıştır (Bölüm~\ref{sec:y_metrik}).
-
-\begin{table}[ht]
-\centering
-\caption{Dört sınıfın veri setindeki ve test setindeki dağılımı}
-\label{tab:y_sinif}
-\begin{tabular}{lrrr}
-\toprule
-Sınıf & Tane sayısı & Oran (\%) & Test setinde \\
-\midrule
-Peloid & 2.300 & 87,1 & 460 \\
-Ooid & 210 & 7,9 & 42 \\
-İntraklast & 103 & 3,9 & 21 \\
-Kırık ooid & 29 & 1,1 & 6 \\
-\midrule
-Toplam & 2.642 & 100,0 & 529 \\
+Oran (\%) & & & & 87,1 & 7,9 & 1,1 & 3,9 & 100,0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Patch Çıkarımı ve Maskeleme}
+Veri setinde her 100 taneden yaklaşık 87'si peloid, yalnızca biri kırık ooiddir. Tüm taneleri peloid olarak sınıflandıran bir model bile \%87,1 genel doğruluğa ulaşabilir. Bu nedenle modelleri karşılaştırırken her sınıfa eşit ağırlık veren balanced accuracy (BA) ölçütü esas alınmıştır.
+
+\section{Ön Çalışma}
+\label{sec:y_pilot}
+
+Ön çalışmada mikrograflardaki tane sınırları otomatik olarak belirlenmiş, ardından her bölge biçim, renk ve doku özelliklerine göre sınıflandırılmıştır.
+
+Mikrograflardaki tane sınırlarını belirlemek için Segment Anything Model (SAM) \parencite{kirillov2023sam} ek eğitim yapılmadan kullanılmıştır. Her maskenin kapsadığı bölge için 65 öznitelik hesaplanmıştır. Bunların 54'ü alan, çevre ve eksen uzunlukları gibi geometrik ölçüleri, renk dağılımını ve Local Binary Pattern (LBP) \parencite{ojala2002lbp} histogramıyla tanımlanan dokuyu kapsar. Diğer 11 öznitelik ise tanenin yuvarlaklığı, küreselliği, sınırının karmaşıklığı ve iç yapısı gibi petrografik özelliklerle ilgilidir.
+
+Sınıflar arasındaki sayısal dengesizliği azaltmak için fazla örneği bulunan sınıflardan rastgele seçim yapılarak on ayrı eğitim alt kümesi oluşturulmuştur. Her alt kümede bir XGBoost \parencite{chen2016xgboost} modeli eğitilmiş ve on modelin verdiği sınıf olasılıklarının ortalaması alınmıştır. Her sınıf için doğrulama kümesinde en yüksek F1 değerini veren karar eşiği seçilmiştir.
+
+Ön çalışmada eğitim ve test kümeleri mikrograf düzeyinde ayrılmıştır. Test kümesi dokuz mikrograftan elde edilen 491 görüntü bölgesini kapsar. Ana çalışmada ise hem tane sınırlarının kaynağı hem de verinin kümelere ayrılma biçimi farklıdır. Bu nedenle iki çalışmanın başarım değerleri doğrudan karşılaştırılmamıştır.
+
+\section{Görüntülerin Hazırlanması}
+
+\subsection{Tanelerin Maskelenmesi}
+
+Ana çalışmada her tane için uzman tarafından çizilen poligon esas alınarak kare bir görüntü parçası (patch) hazırlanmıştır. Poligon dışında kalan pikseller sıfırlanarak çevredeki çimento, matriks ve komşu taneler maskelenmiştir. Görüntü parçasının mikrograf sınırlarını aşan kısımları da sıfırla doldurulmuştur.
+
+\subsection{Patch Çıkarma Yöntemleri}
 \label{sec:y_patch}
 
-Her tane için, sınırlarını tanımlayan poligon esas alınarak kare bir patch hazırlanmış ve model girdisi olarak kullanılmıştır. Poligon dışında kalan pikseller sıfırlanarak çevredeki çimento ve matrikse ait görüntü bilgisi maskelenmiştir. Patch'in mikrograf sınırları dışında kalan kısımları sıfırla doldurulmuştur. Mikrografın etiketlenmesinden model girdilerinin hazırlanmasına kadar izlenen işlem adımları Şekil~\ref{fig:y_pipeline} içinde gösterilmektedir.
+Modele verilen görüntülerin tümü 96$\times$96 piksel boyutundadır. Bu boyutta bir pencere küçük bir taneyi bütünüyle içine alabilirken büyük bir tanenin yalnızca orta bölümünü kapsayabilir. Tane sınırlarının görüntüde ne ölçüde korunacağını belirleyen iki yöntem karşılaştırılmıştır (Şekil~\ref{fig:y_patch_karsilastirma}).
 
-\begin{figure}[ht]
+\textbf{Centroid patch.} Tanenin ağırlık merkezi çevresinden sabit 96$\times$96 piksellik bir pencere kesilmiş ve yeniden boyutlandırma yapılmamıştır. Böylece mikrografın piksel ölçeği korunmuştur. Ancak intraklastların \%90'ında, ooidlerin \%62'sinde ve peloidlerin \%13'ünde tanenin bir bölümü pencerenin dışında kalmıştır.
+
+\textbf{Whole-grain patch.} Poligonu çevreleyen dikdörtgenin uzun kenarı esas alınarak bu uzunluğun 1,1 katı genişliğinde kare bir alan kesilmiştir. Bu alan 96$\times$96 piksele yeniden boyutlandırılmıştır. Böylece tanenin dış sınırı bütünüyle korunur. Her taneye farklı bir ölçekleme oranı uygulandığı için model, tanenin mikrografta kapladığı alanı doğrudan göremez.
+
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=0.32\textwidth]{sekiller/mikrograf_ornek.png}\hfill
-\includegraphics[width=0.32\textwidth]{sekiller/mikrograf_etiketli.png}\hfill
-\includegraphics[width=0.32\textwidth]{sekiller/patch_ornekleri.png}
-\caption{Veri hazırlama süreci: (a) tek nikol altında alınmış bir mikrografın bir bölümü, (b) aynı bölümde LabelMe ile işaretlenen tane sınırları, (c) her sınıfa ait birer maskelenmiş whole-grain patch örneği. Ölçek çubukları (a) ve (b)'de 500 $\mu$m, (c)'de 50 $\mu$m'dir}
-\label{fig:y_pipeline}
-\end{figure}
-
-İki farklı patch çıkarma yöntemi kullanılmıştır:
-
-\begin{itemize}
-\item \textbf{Centroid patch:} Tanenin ağırlık merkezi çevresinden sabit 96$\times$96 piksellik bir pencere kesilmiş ve yeniden boyutlandırma yapılmamıştır. Bu yöntem ön deneylerde, UBMK bildirisinde \parencite{muradi2026ubmk} ve tekrarlı bölümleme deneylerinin çoğunda kullanılmıştır.
-\item \textbf{Whole-grain patch:} Poligonu çevreleyen sınırlayıcı kutu esas alınarak, kenar uzunluğu kutunun uzun kenarının 1,1 katı olan kare bir alan kesilmiştir. Bu alan 96$\times$96 piksele yeniden boyutlandırılmış, böylece tanenin tamamı patch içerisinde korunmuştur. Nihai modelde bu yöntem kullanılmıştır.
-\end{itemize}
-
-Centroid patch yönteminde pencere boyutu sabit olduğundan, 96 pikselden büyük tanelerin kenarları patch dışında kalmaktadır. Bu nedenle intraklastların \%90'ı, ooidlerin \%62'si ve peloidlerin \%13'ü kısmen kesilmiştir (Şekil~\ref{fig:y_patch_karsilastirma}). Whole-grain patch yönteminde ise her tane farklı bir ölçekleme oranıyla yeniden boyutlandırıldığından, tanenin mutlak boyut bilgisi doğrudan modele aktarılmamaktadır. Ayrıca mikrografların uzamsal çözünürlükleri farklı olduğundan, fiziksel boyutları aynı olan iki tane ham görüntüde farklı sayıda piksel kaplayabilmektedir. Her sınıfa ait whole-grain patch örnekleri Şekil~\ref{fig:y_patch_siniflar} içinde gösterilmiştir. Bu örnekler, peloidler ile diyajenezden belirgin ölçüde etkilenmiş ooid ve intraklastlar arasındaki görsel benzerliği de göstermektedir.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.8\textwidth]{sekiller/patch_karsilastirma.png}
-\caption{Aynı üç tane için iki patch çıkarma yöntemi. Üst sıra: tanenin mikrograftaki görünümü; beyaz çizgi etiket poligonu, sarı kesikli kare centroid patch penceresi (sabit 96$\times$96 piksel), mavi kare whole-grain patch penceresidir (uzun kenarın 1,1 katı). Orta ve alt sıralar: modele verilen maskelenmiş patch'ler. Whole-grain patch 96$\times$96 piksele yeniden boyutlandırıldığı için ölçek çubuğunun uzunluğu değişmektedir. Ölçek çubukları 50 $\mu$m'dir}
+\includegraphics[width=0.70\textwidth]{sekiller/patch_karsilastirma.png}
+\caption[İki patch çıkarma yönteminin aynı taneler üzerinde karşılaştırılması]{İki patch çıkarma yönteminin aynı taneler üzerinde karşılaştırılması. Üst sırada beyaz çizgi tane sınırını, sarı kesikli kare centroid patch, mavi kare ise whole-grain patch için seçilen alanı gösterir. Orta ve alt sıralarda modele verilen görüntüler yer alır. Ölçek çubukları 50~$\mu$m uzunluğu gösterir}
 \label{fig:y_patch_karsilastirma}
 \end{figure}
 
-\begin{figure}[ht]
+Şekil~\ref{fig:y_patch_siniflar}'te her sınıftan üç örnek yer almaktadır. Özellikle diyajenez sonucu iç yapısı belirsizleşmiş ooid ve intraklastların görünümü peloidlere benzeyebilir.
+
+\begin{figure}[H]
 \centering
-\includegraphics[height=10cm]{sekiller/patch_sinif_ornekleri.png}
-\caption{Her sınıftan üç maskelenmiş whole-grain patch: (A) peloid, (B) ooid, (C) kırık ooid, (D) intraklast. Patch'ler yeniden boyutlandırıldığı için 50 $\mu$m'lik ölçek çubuğunun uzunluğu patch'ten patch'e değişmektedir}
+\includegraphics[height=7.6cm]{sekiller/patch_sinif_ornekleri.png}
+\caption[Dört tane sınıfına ait maskelenmiş görüntüler]{Her sınıftan üç whole-grain patch örneği. Satırlarda sırasıyla peloid (A), ooid (B), kırık ooid (C) ve intraklast (D) görülmektedir. Her görüntü ayrı ayrı boyutlandırıldığı için 50~$\mu$m'lik ölçek çubuklarının uzunlukları farklıdır}
 \label{fig:y_patch_siniflar}
 \end{figure}
 
-\section{Değerlendirme Protokolleri}
-\label{sec:y_protokol}
-% TEKNİK KONTROL: Yeni seed'ler aynı veri setinin yeni bölümlemeleridir; bağımsız mikrograf/ince kesit testi değildir. Tekrarlı bölümlemelerin örtüşmesi, istatistiksel testlerin yorumunda ayrıca ele alınmalı.
+\section{Sınıflandırma Modelleri}
 
-Taneler, sınıf oranları korunarak rastgele eğitim (\%60), doğrulama (\%20) ve test (\%20) kümelerine ayrılmıştır (stratified split). Her test kümesi 460 peloid, 42 ooid, 21 intraklast ve 6 kırık ooid olmak üzere toplam 529 tane içermektedir. Her tane yalnızca bir kümede yer almaktadır. Her eğitimde, doğrulama kümesinde en yüksek balanced accuracy değerini sağlayan checkpoint seçilmiştir.
+\subsection{Öznitelik Çıkarıcı}
 
-Test kümesinde yalnızca altı kırık ooid ve 21 intraklast bulunmaktadır. Bir kırık ooide ait tahminin doğru ya da yanlış olması, bu sınıfın recall değerinde 16,7 yüzde puanlık değişime karşılık gelmektedir. Bu nedenle, tek bir veri bölümlemesinden elde edilen sonuçlar o bölümlemedeki örneklere duyarlıdır. Çalışmada, aynı yöntemle oluşturulan üç tür bölümleme kullanılmıştır (Tablo~\ref{tab:y_protokol}, Şekil~\ref{fig:y_arastirma_yolu}):
+Her iki modelde de tane görüntülerinden öznitelik çıkarmak için ImageNet \parencite{russakovsky2015imagenet} üzerinde önceden eğitilmiş ResNet-18 \parencite{he2016resnet} kullanılmıştır. Ağın son tam bağlantılı katmanı çıkarılmış, global average pooling katmanının ürettiği 512 boyutlu öznitelik vektörü sınıflandırıcılara girdi olarak verilmiştir. Bu vektör $i$. tane için $h_i$ ile gösterilmiştir.
 
-\begin{itemize}
-\item \textbf{Seed-42 bölümlemesi:} Random seed değeri 42 ile oluşturulan tek bölümlemedir. Hiyerarşik modelin geliştirildiği ilk deneyler ve UBMK bildirisindeki sonuçlar \parencite{muradi2026ubmk} bu bölümlemeye aittir. Her yapılandırma bir kez eğitilmiş ve aynı test kümesi çok sayıda yapılandırmanın karşılaştırılmasında kullanılmıştır. Bu nedenle bu bölümlemedeki sonuçlar, hangi yöntemlerin ayrıntılı inceleneceğini belirlemek için kullanılmıştır.
-\item \textbf{Geliştirme bölümlemesi:} Seed 000--009 ile oluşturulan on bölümlemeden oluşmaktadır. Yöntemlerin karşılaştırılması bu on bölümlemede yapılmış ve sonuçlar on bölümlemenin ortalaması ile standart sapması olarak verilmiştir. Hybrid gate analizinde seçilen yapılandırma, seed 010--019 ile oluşturulan on ek bölümlemede ayrıca yeniden sınanmıştır (Bölüm~\ref{sec:y_hybrid}).
-\item \textbf{Nihai bölümleme:} Seed 020--029 ile oluşturulan ve model geliştirme sırasında kullanılmayan on bölümlemeden oluşmaktadır. Nihai model ve karşılaştırma modelleri bu on bölümlemede yalnızca bir kez değerlendirilmiştir. Karşılaştırılacak modeller ve istatistiksel test, değerlendirmeden önce belirlenmiştir.
-\end{itemize}
-
-Ön çalışmada ise veri seti görüntü düzeyinde bölünmüştür (Bölüm~\ref{sec:y_pilot}). Bu nedenle ön çalışmanın sonuçları CNN modellerinin sonuçlarıyla doğrudan karşılaştırılamaz.
-
-\begin{table}[ht]
-\centering
-\caption{Deneylerde kullanılan veri bölümlemesi}
-\label{tab:y_protokol}
-\begin{tabular}{llll}
-\toprule
-Bölümleme & Seed & Kullanım & Sonuçlar \\
-\midrule
-Görüntü düzeyinde bölümleme & -- & ön çalışma & Bölüm~\ref{sec:b_pilot} \\
-Seed-42 bölümlemesi & 42 & ilk deneyler, UBMK modeli & Bölüm~\ref{sec:b_exploratory} \\
-Geliştirme bölümlemesi & 000--009 (ek: 010--019) & yöntem karşılaştırmaları & Bölüm~\ref{sec:b_dogrulama} \\
-Nihai bölümleme & 020--029 & nihai model, bir kez & Bölüm~\ref{sec:b_nihai} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[ht]
-\centering
-\resizebox{\textwidth}{!}{\input{sekiller/arastirma_yolu.tex}}
-\caption{Çalışmada kullanılan veri bölümlemesi: her bölümlemede eğitim, doğrulama ve test kümelerinin dağılımı, incelenen yöntemler ve bir sonraki adıma aktarılan çıktı}
-\label{fig:y_arastirma_yolu}
-\end{figure}
-
-\section{Ön Çalışma: SAM ve XGBoost}
-\label{sec:y_pilot}
-% Karar (2026-12-05): metin ../faciesnet koduna göre yazıldı (GLCM yok; %80,9 = doğrulama kümesinde F1'e göre eşik ayarlı ensemble).
-% IEEE makalesindeki "focal loss XGBoost, GLCM" ifadesi kullanılmıyor. Focal sürüm için kayıtlı %98,3 güvenilir değil; kullanılmayacak.
-
-Derin öğrenmeye geçilmeden önce, otomatik segmentasyon ve hand-crafted özniteliklere dayalı bir yaklaşım denenmiştir. Taneler, Segment Anything Model (SAM) \parencite{kirillov2023sam} ile ek eğitim yapılmadan (zero-shot) segmente edilmiştir. Her tane maskesinden 65 öznitelik çıkarılmıştır:
-
-\begin{itemize}
-\item 54 temel öznitelik: biçim ve geometri (alan, çevre, eksen uzunlukları vb.), renk histogramları ve renk kanallarının istatistikleri, Local Binary Pattern (LBP) doku histogramı \parencite{ojala2002lbp};
-\item 11 jeolojik öznitelik: yuvarlaklık, küresellik, sınır karmaşıklığı ve tanenin iç yapısını tanımlayan ölçüler.
-\end{itemize}
-
-Sınıflandırma için on XGBoost \parencite{chen2016xgboost} modelinden oluşan bir ensemble oluşturulmuştur. Her model, undersampling ile sınıf dağılımı dengelenmiş farklı bir eğitim kümesinde eğitilmiştir. Modellerin ürettiği sınıf olasılıklarının ortalaması alınmış; her sınıf için karar eşiği, doğrulama kümesinde o sınıfın F1 değerini en yüksek yapacak biçimde belirlenmiştir. Model ayarları Ek-B'de verilmiştir. Sınıf ağırlıklandırması (cost-sensitive learning) ve focal loss kullanılan sürümler de denenmiştir. Ayrıca ilk aşamada peloidleri diğer tanelerden, ikinci aşamada ise kalan üç sınıfı birbirinden ayıran bir XGBoost cascade yapısı oluşturulmuştur. Aynı mikrografa ait tanelerin hem eğitim hem de test kümesinde yer almasını önlemek için veri seti görüntü düzeyinde bölünmüş; dokuz mikrograftaki 491 tane test kümesine ayrılmıştır.
-
-\section{Flat CNN Modelleri}
+\subsection{Flat Model}
 \label{sec:y_flat}
 
-Flat model, dört sınıfı tek bir softmax katmanı aracılığıyla doğrudan ayırt eden bir sınıflandırıcıdır. Omurga olarak ImageNet \parencite{russakovsky2015imagenet} üzerinde önceden eğitilmiş ResNet-18 \parencite{he2016resnet} kullanılmış, ağın son tam bağlı katmanı dört çıktılı yeni bir katmanla değiştirilmiştir. Flat ve hiyerarşik modellerde aynı omurga, veri artırma işlemleri ve optimizer kullanılmıştır. Böylece iki model arasındaki fark yalnızca çıktı yapısından ve eğitim stratejisinden kaynaklanmaktadır. Flat modelde kullanılan kayıp fonksiyonları ve örnekleme yöntemleri, eğitim stratejilerinin anlatıldığı bölümde açıklanmaktadır (Bölüm~\ref{sec:y_egitim}).
+Flat modelde öznitelik vektörü dört çıkışlı tek bir tam bağlantılı katmana verilir. Softmax fonksiyonu bu dört çıktıyı sınıf olasılıklarına dönüştürür. Model, olasılığı en yüksek olan sınıfı seçer. Bu model, hiyerarşik sınıflandırmanın katkısını değerlendirmek için karşılaştırma modeli olarak kullanılmıştır.
 
-Seed-42 bölümlemesindeki ilk deneylerde farklı bir omurga da denenmiştir: EfficientNet-B0 \parencite{tan2019efficientnet}. Bu modelde omurganın çıktısına bir kanal attention modülü (squeeze-and-excitation, indirgeme oranı 16) \parencite{hu2018senet} ve bir uzaysal attention modülü (7$\times$7 evrişim) \parencite{woo2018cbam} eklenmiş, sınıflandırma başlıklarından önce 0,3 oranında dropout uygulanmıştır.
-
-\section{Hiyerarşik Model}
+\subsection{Hiyerarşik Model}
 \label{sec:y_hiyerarsik}
 
-Hiyerarşik model, dört sınıflı problemi karbonat tane sınıflamasına dayanan üç ikili karara ayırmaktadır. İlk karar, tanenin peloid olup olmadığıdır. Peloid olmayan taneler için ikinci karar, tanenin ooid benzeri bir tane (sağlam ya da kırık ooid) mi yoksa intraklast mı olduğudur. Ooid benzeri taneler için üçüncü karar, korteksin korunup korunmadığına bakılarak tanenin sağlam ooid mi yoksa kırık ooid mi olduğudur. Bu üç karar koşullu olasılıklar olarak yazılabilir:
+Karbonat tanelerinin tanımlanmasında tanenin dış biçimi kadar iç yapısı da önemlidir \parencite{bathurst1971,flugel2010}. Peloidlerde genellikle belirgin bir iç yapı seçilemezken ooidlerde çekirdeği çevreleyen korteks ayırt edilebilir. İntraklastlar ise köken aldıkları karbonat çökellerinin dokusal özelliklerini taşıyabilir. Sağlam ve kırık ooidlerin ayrımında korteksin bütünlüğü önem kazanır.
 
-\begin{enumerate}
-\item \textbf{1. aşama:} $P(\text{Peloid} \mid x)$
-\item \textbf{2. aşama:} $P(\text{Ooid benzeri} \mid x,\ \neg\text{Peloid})$
-\item \textbf{3. aşama:} $P(\text{Sağlam} \mid x,\ \text{Ooid benzeri})$
-\end{enumerate}
+Bu petrografik ayrımlar, sınıflandırma probleminin üç ikili karara ayrılmasına temel oluşturmuştur. İlk aşamada peloidler diğer tanelerden ayrılır. İkinci aşamada geriye kalan tanelerin intraklast mı, yoksa ooid grubuna mı ait olduğu belirlenir. Üçüncü aşamada ooid grubundaki taneler sağlam ve kırık ooid olarak ayrılır. Veri setindeki “ooid” etiketi sağlam ooidleri ifade eder.
 
-Zincir kuralına göre, örneğin bir tanenin intraklast olma olasılığı
+Her aşamada ayrı bir sınıflandırıcı kullanılır. Örneğin üçüncü sınıflandırıcı yalnızca sağlam ve kırık ooidlerle eğitilmiştir (Bölüm~\ref{sec:y_wce}).
 
-\begin{equation}
-P(\text{İntraklast} \mid x) = \bigl(1 - P(\text{Peloid} \mid x)\bigr)\,\bigl(1 - P(\text{Ooid benzeri} \mid x,\ \neg\text{Peloid})\bigr)
-\label{eq:y_zincir}
-\end{equation}
-
-olarak elde edilir. Bu yapıda, sağlam ooid ile en seyrek sınıf olan kırık ooidi ayırt eden 3. aşama başlığının kaybı hesaplanırken eğitim kümesindeki yaklaşık 1.380 peloid kullanılmamaktadır. Hiyerarşi, bu başlığın yalnızca ilgili sınıflara ait örneklerle eğitilmesini sağlamak amacıyla tasarlanmıştır. Bu yaklaşımın seyrek sınıfların tanınmasına katkısı Bulgular bölümünde değerlendirilmektedir (Bölüm~\ref{sec:b_flat_hier}).
-
-Model, paylaşılan bir omurga ile üç ikili sınıflandırma başlığından oluşmaktadır (Şekil~\ref{fig:y_mimari}). Omurga, son tam bağlı katmanı çıkarılmış ImageNet ön eğitimli ResNet-18'dir ve her patch'i 512 boyutlu bir öznitelik vektörüne dönüştürür:
-
-\begin{equation}
-h_i = f_\theta(x_i), \qquad h_i \in \mathbb{R}^{512}
-\label{eq:y_omurga}
-\end{equation}
-
-Elde edilen öznitelik vektörü, her biri farklı bir ikili sınıflandırma görevini gerçekleştiren üç ayrı sınıflandırma başlığına aktarılmaktadır. Her başlık, sırasıyla Linear(512$\to$128), ReLU, Dropout(0,3) \parencite{srivastava2014dropout} ve Linear(128$\to$1) katmanlarından oluşan bir çok katmanlı algılayıcıdır (MLP). Başlıkların her biri bir logit üretmekte ve bu değer sigmoid fonksiyonuyla olasılığa dönüştürülmektedir:
+Şekil~\ref{fig:y_mimari}'te görüldüğü gibi üç sınıflandırıcı da aynı öznitelik vektörünü kullanır. Her biri 128 birimli tek gizli katmana sahip çok katmanlı bir algılayıcıdır (MLP). Gizli katmanda ReLU fonksiyonunun ardından 0,3 oranında dropout \parencite{srivastava2014dropout} uygulanır. Çıkış katmanının ürettiği tek değer (logit), sigmoid fonksiyonuyla olasılığa dönüştürülür.
 
 \begin{equation}
 p_i^{(s)} = \sigma\bigl(\mathrm{MLP}^{(s)}(h_i)\bigr), \qquad s \in \{1,2,3\}
 \label{eq:y_baslik}
 \end{equation}
 
-Her başlıkta 65.793 parametre bulunmaktadır. Modelin toplam parametre sayısı, yaklaşık 11,2 milyon parametre içeren omurga ile birlikte yaklaşık 11,4 milyondur. Inference sırasında her tane için üç başlığın da çıktısı hesaplanmakta, nihai sınıf ise bu çıktılara sırasıyla uygulanan karar kurallarıyla belirlenmektedir (Bölüm~\ref{sec:y_esik}). Tüm başlıkların çıktılarının elde edilmesi, eğitilmiş modellerin karar bileşenlerinin yeniden eğitilmeden farklı biçimlerde birleştirilmesine olanak sağlamıştır (hybrid gate, Bölüm~\ref{sec:y_hybrid}).
+Burada $s$ karar aşamasını gösterir. Her sınıflandırıcıda 65.793 parametre bulunur. Ortak öznitelik çıkarıcıyla birlikte modelin toplam parametre sayısı yaklaşık 11,4 milyondur.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
-\resizebox{\textwidth}{!}{\input{sekiller/mimari_detay.tex}}
-\caption{Hiyerarşik ResNet-18 mimarisi. Girdi, bir ooide ait whole-grain patch'tir. Katmanların altındaki boyutlar 96$\times$96 piksellik girdi için öznitelik haritalarının boyutlarıdır; mavi yaylar residual bloklardaki skip connection'ları gösterir. Global average pooling (GAP) ile elde edilen 512 boyutlu vektör üç MLP başlığına birlikte verilir. Sınıf kararı, başlık olasılıklarına sırayla bakılarak verilir (Bölüm~\ref{sec:y_esik})}
+\resizebox{0.95\textwidth}{!}{\input{sekiller/mimari_detay.tex}}
+\caption[Hiyerarşik ResNet-18 mimarisi ve karar aşamaları]{Hiyerarşik ResNet-18 mimarisi ve karar aşamaları. Girdi bir ooide ait whole-grain patch'tir. Katmanların altında öznitelik haritalarının boyutları, mavi yaylarla residual bloklardaki kısa yol bağlantıları gösterilmiştir. Üç sınıflandırıcı da global average pooling (GAP) katmanından gelen 512 boyutlu vektörü kullanır}
 \label{fig:y_mimari}
 \end{figure}
 
-\textbf{Nihai model.} Nihai bölümlemede değerlendirilen model, whole-grain patch'ler üzerinde class-weighted BCE ve joint training kullanılarak eğitilen hiyerarşik ResNet-18'dir. Sınıf kararı sabit 0,5 eşikleriyle verilmiş ve TTA uygulanmıştır. Bu bölümde anlatılan diğer yöntemler, bu modele ulaşma sürecinde karşılaştırılan seçeneklerdir.
+\subsection{Karar Mekanizması}
+\label{sec:y_esik}
 
-\section{Eğitim Stratejileri (Loss, Oversampling, Curriculum)}
+Her tane için üç sınıflandırıcının da çıktısı hesaplanır. İlk aşamada $p^{(1)}>0{,}5$ ise tane peloid olarak sınıflandırılır ve diğer iki çıktı kararı etkilemez. Kalan taneler arasında $p^{(2)}\leq 0{,}5$ olanlar intraklast, diğerleri ooid grubuna atanır. Bu grupta $p^{(3)}>0{,}5$ ise tane sağlam ooid, aksi durumda kırık ooid olarak sınıflandırılır.
+
+Her aşamadaki olasılık o aşamada ele alınan sınıflar için tanımlıdır. Örneğin ikinci sınıflandırıcı, peloid olmadığı varsayılan bir tanenin ooid grubunda olma olasılığını verir. Olasılığın çarpım kuralına göre bir tanenin intraklast olma olasılığı
+
+\begin{equation}
+P(\text{İntraklast}\mid x) = (1-p^{(1)})(1-p^{(2)})
+\label{eq:y_zincir}
+\end{equation}
+
+olarak hesaplanır. Benzer biçimde her sınıf için hesaplanan olasılıklar precision--recall eğrilerinin çiziminde kullanılmıştır. Tek bir sınıf etiketi atanırken ise Şekil~\ref{fig:y_mimari}'teki sıralı karar kuralı uygulanmıştır.
+
+UBMK bildirisinde tanımlanan hiyerarşik modelde \parencite{muradi2026ubmk} sabit eşiklerin etkisini incelemek için üç aşamanın eşikleri doğrulama kümesinde birlikte ayarlanmıştır. Her eşik için 0,05 ile 0,95 arasındaki değerler 0,05 aralıklarla taranmıştır. En yüksek BA değerini veren birden fazla eşik üçlüsü bulunduğunda eşiklerin 0,5'ten mutlak sapmaları toplamı en küçük olan üçlü seçilmiştir. Seçilen eşikler değiştirilmeden test kümesine uygulanmıştır.
+
+\textbf{Test-Time Augmentation (TTA).} Tanenin görüntü düzlemindeki yönelimi değişse de sınıfı değişmez. Modelin tahminleri ise bu değişime duyarlı olabilir \parencite{shanmugam2021tta}. Bu duyarlılığı azaltmak için her tanenin özgün görüntüsüne ek olarak yatay ve dikey yönde çevrilmiş ve 90$^\circ$, 180$^\circ$, 270$^\circ$ döndürülmüş görüntüleri kullanılmıştır. Hiyerarşik modelde her aşama için bu altı görüntüden elde edilen logit değerlerinin ortalaması alınmış, ardından sigmoid fonksiyonu uygulanmıştır. Flat modelde ise ortalama logit değeri en yüksek olan sınıf seçilmiştir.
+
+\section{Modellerin Eğitimi}
 \label{sec:y_egitim}
 
-\subsection{Sınıf ağırlıklı kayıp}
+\subsection{Veri Artırma}
+
+Eğitim sırasında tane görüntülerine rastgele 90$^\circ$ döndürme, yatay ve dikey çevirme işlemleri uygulanmıştır. Ayrıca 0,4 olasılıkla iki renk dönüşümünden biri seçilmiştir. İlkinde parlaklık ve kontrast, ikincisinde ise renk tonu, doygunluk ve parlaklık bileşenleri değiştirilmiştir. Dönüşümlerin sınırları Ek-B'de verilmiştir. Görüntüler ImageNet veri setinin kanal ortalamaları ve standart sapmaları kullanılarak normalize edilmiştir.
+
+\subsection{Kayıp Fonksiyonları ve Sınıf Ağırlıklandırması}
 \label{sec:y_wce}
 
-Nihai modelde her tane, sınıfının eğitim kümesindeki sıklığının tersiyle ağırlıklandırılmıştır:
+Flat modelde dört sınıf için tek bir cross-entropy (CE) kaybı hesaplanır. Hiyerarşik modelde ise her aşama için ayrı bir ikili sınıflandırma kaybı hesaplanır. Eğitim sırasında her tanenin hangi sınıflandırıcıların kayıp hesabına katılacağı uzmanın verdiği etikete bağlıdır. Örneğin model bir kırık ooidi ilk aşamada yanlışlıkla peloid olarak tanısa bile bu örnek ikinci ve üçüncü aşamaların kayıp hesabına da katılır (Tablo~\ref{tab:y_kayip}).
+
+\begin{table}[htbp]
+\centering
+\caption{Hiyerarşik modelde her aşamanın kayıp hesabına katılan taneler}
+\label{tab:y_kayip}
+\begin{tabular}{cll}
+\toprule
+Aşama & Pozitif sınıf & Negatif sınıf \\
+\midrule
+1 & Peloid & Ooid, kırık ooid, intraklast \\
+2 & Ooid, kırık ooid & İntraklast \\
+3 & Ooid & Kırık ooid \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Sınıf ağırlıkları.} Seyrek sınıfların kayba katkısını artırmak için her taneye, ait olduğu sınıfın eğitim kümesindeki sıklığıyla ters orantılı bir ağırlık verilmiştir.
 
 \begin{equation}
 w_c = \frac{N}{4\,n_c}
 \label{eq:y_agirlik}
 \end{equation}
 
-Burada $N$ eğitim kümesindeki tane sayısı, $n_c$ ise $c$ sınıfındaki tane sayısıdır. Her başlık yalnızca kendisine ulaşan tanelerle, binary cross-entropy (BCE) kullanılarak eğitilmiştir: 1. aşama başlığı tüm tanelerle, 2. aşama başlığı peloid olmayan tanelerle, 3. aşama başlığı ise ooid benzeri tanelerle eğitilmiştir. Bir başlığın kaybı, bu tanelerin ağırlıklı ortalamasıdır:
+Burada $N$ eğitim kümesindeki toplam tane sayısını, $n_c$ ise $c$ sınıfındaki tane sayısını gösterir. Flat modelde bu ağırlıklar CE kaybına uygulanmıştır. Hiyerarşik modelde bir batch içindeki örneklerden $s$. aşamanın eğitimine katılanların indis kümesi $I_s$ ile gösterildiğinde ağırlıklı binary cross-entropy (BCE) kaybı
 
 \begin{equation}
-\mathcal{L}^{(s)} = \frac{\sum_{i} w_{c_i}\, \ell_{\mathrm{BCE}}\bigl(p_i^{(s)}, y_i^{(s)}\bigr)}{\sum_{i} w_{c_i}}
+\mathcal{L}^{(s)} =
+\frac{\sum_{i\in I_s} w_{c_i}\,\ell_{\mathrm{BCE}}\bigl(p_i^{(s)},y_i^{(s)}\bigr)}
+{\sum_{i\in I_s} w_{c_i}}
 \label{eq:y_kayip}
 \end{equation}
 
-Toplam kayıp, üç başlığın kayıplarının eşit ağırlıkla toplanmasıyla hesaplanmıştır. Omurga ve sınıflandırma başlıkları, ilk epoch'tan itibaren birlikte eğitilmiştir (joint training). Batch'ler, eğitim örneklerinin sırası rastgele karıştırılarak oluşturulmuştur. Flat modelde aynı sınıf ağırlıkları, dört sınıflı cross-entropy (CE) kaybına uygulanmıştır.
+biçiminde hesaplanır. Burada $c_i$ tanenin dört sınıf arasındaki etiketini, $y_i^{(s)}$ ise ilgili aşamadaki ikili etiketini gösterir. Her aşamanın kaybı eşit ağırlıkla toplama katılır. Bir batch içinde belirli bir aşamaya ait örnek yoksa o aşamanın kaybı hesaplanmaz. Peloidler yalnızca ilk aşamanın kaybına doğrudan katkıda bulunur. Ortak öznitelik çıkarıcı ise tüm sınıflardan gelen örneklerle eğitilir.
 
-Seed-42 bölümlemesinde, sınıf ağırlıklarının elle belirlendiği bir yapılandırma da denenmiştir. Bu yapılandırmada ağırlıklar peloid için 1, ooid için 2, intraklast için 3 ve kırık ooid için 5 olarak seçilmiştir.
-
-\subsection{Focal loss}
-\label{sec:y_focal}
-
-Focal loss \parencite{lin2017focal}, kolay sınıflandırılan örneklerin kayba katkısını azaltarak eğitimi zor örneklere yöneltir:
+\textbf{Focal loss} \parencite{lin2017focal}, kolay sınıflandırılan örneklerin kayba katkısını azaltarak eğitimi zor örneklere yöneltir. Modelin doğru sınıfa verdiği olasılık $p_t$ olmak üzere kayıp fonksiyonu
 
 \begin{equation}
 \mathcal{L}_{\mathrm{FL}}(p_t) = -\alpha_t\,(1-p_t)^{\gamma}\,\log(p_t)
 \label{eq:y_focal}
 \end{equation}
 
-Tüm başlıklarda $\gamma = 2$ kullanılmıştır. $\alpha$ değeri her başlık için ayrı belirlenmiş; 1. aşamada 0,25, 2. aşamada 0,50 ve 3. aşamada sağlam ooid sınıfı için 0,75 olarak seçilmiştir. UBMK bildirisinde sunulan modelde bu kayıp fonksiyonu kullanılmıştır.
+şeklindedir. Doğru sınıfın olasılığı arttıkça $(1-p_t)^\gamma$ çarpanı o örneğin kayba katkısını azaltır. Her iki modelde de $\gamma=2$ alınmıştır. Flat modelde ek sınıf ağırlığı kullanılmamıştır. Hiyerarşik modelde Tablo~\ref{tab:y_kayip}'deki pozitif sınıflar için $\alpha$ değerleri sırasıyla 0,25, 0,50 ve 0,75 olarak belirlenmiştir.
 
-\subsection{Batch düzeyinde oversampling}
+\subsection{Örnekleme Yöntemleri}
 \label{sec:y_oversampling}
 
-Oversampling uygulanan modellerde batch boyutu 32 olarak belirlenmiş; her batch 16 peloid, 8 intraklast ve 8 ooid benzeri taneden oluşturulmuştur. Ooid benzeri tanelerin örnekleme havuzunda her kırık ooid $K$ kez tekrarlanmıştır. Bu düzenlemede intraklastların temsil oranı da artırılmıştır: veri setinin \%3,9'unu oluşturan bu sınıf, her batch'te \%25 paya sahiptir. Bir epoch içerisindeki batch sayısı örnekleme havuzlarının büyüklüğüne göre belirlendiğinden, $K$ arttıkça eğitim adımı sayısı da artmaktadır ($K=1$ için 12, $K=15$ için 27, $K=30$ için 43 batch). Geliştirme bölümlemesinde $K = 1, 5, 10, 15, 20$ ve $30$ değerleri iki koşulda denenmiştir: epoch başına batch sayısının havuz büyüklüğüne göre değiştiği koşul ve tüm $K$ değerleri için 27 olarak sabitlendiği koşul. İkinci koşul, oversampling katsayısının etkisini eğitim adımı sayısındaki değişimden bağımsız olarak değerlendirmek amacıyla kullanılmıştır. Seed-42 bölümlemesindeki ilk modellerde $K = 3$, sonraki modellerde ise $K = 15$ seçilmiştir.
+Seyrek sınıfların eğitimde daha sık temsil edilmesi için oversampling uygulanan deneylerde her batch 16 peloid, 8 intraklast ve ooid grubundan 8 taneden oluşturulmuştur. Böylece veri setinin \%3,9'unu oluşturan intraklastların batch içindeki payı \%25'e çıkmıştır. Ooid grubuna ait örnekleme havuzunda ise her kırık ooide $K$ kez yer verilmiştir.
 
-Flat modelde oversampling, aynı batch yapısı dört sınıflı etiketlere uyarlanarak uygulanmıştır.
+$K$ arttıkça örnekleme havuzu genişlediğinden bir epoch'taki batch sayısı da artar. Örneğin $K=1$ için 12 olan batch sayısı, $K=15$ için 27'ye, $K=30$ için 43'e çıkar. Tekrar sayısının etkisini eğitim adımı sayısındaki artıştan ayırabilmek için $K=1,5,10,15,20$ ve $30$ değerleriyle iki dizi deney yapılmıştır. İlkinde epoch uzunluğunu havuz büyüklüğü belirlemiş, ikincisinde ise epoch başına batch sayısı tüm $K$ değerleri için 27 olarak sabit tutulmuştur.
 
-\subsection{Dört evreli curriculum}
+Mevcut örnekleri tekrarlamaya alternatif olarak SMOTE \parencite{chawla2002smote} ile aynı sınıftaki komşu örnekler arasında interpolasyon yapılarak sentetik örnekler üretilmiştir. İşlem, eğitilmiş flat modelin çıkardığı 512 boyutlu öznitelik vektörlerine uygulanmıştır. Bu yolla genişletilen eğitim kümesiyle bir lojistik regresyon sınıflandırıcısı eğitilmiştir.
+
+\subsection{Eğitim Stratejileri}
 \label{sec:y_curriculum}
 
-UBMK bildirisindeki model, aşağıdaki dört evreli eğitim planıyla (curriculum) eğitilmiştir:
+Hiyerarşik modelin eğitiminde iki yol izlenmiştir. Birlikte eğitimde (joint training) öznitelik çıkarıcı ve üç sınıflandırıcı ilk epoch'tan itibaren birlikte güncellenir. UBMK modelinde kullanılan dört evreli eğitim planında (curriculum learning) ise ağın hangi bölümlerinin güncelleneceği evreye göre değişir (Tablo~\ref{tab:y_evre}).
 
-\begin{enumerate}
-\item 10 epoch: omurga dondurulmuş, tüm başlıklar eğitilmiştir (öğrenme oranı $10^{-3}$).
-\item 15 epoch: omurga ve 1. aşama başlığı eğitilmiştir ($10^{-4}$).
-\item 15 epoch: omurga ile 2. ve 3. aşama başlıkları eğitilmiştir ($10^{-4}$).
-\item 10 epoch: tüm parametreler eğitilmiştir ($10^{-5}$).
-\end{enumerate}
+\begin{table}[htbp]
+\centering
+\caption{Dört evreli eğitim planında güncellenen ağ bileşenleri}
+\label{tab:y_evre}
+\begin{tabular}{cclc}
+\toprule
+Evre & Epoch sayısı & Güncellenen bileşenler & Öğrenme oranı \\
+\midrule
+1 & 10 & Üç sınıflandırıcı & $10^{-3}$ \\
+2 & 15 & Öznitelik çıkarıcı ve 1. sınıflandırıcı & $10^{-4}$ \\
+3 & 15 & Öznitelik çıkarıcı ile 2. ve 3. sınıflandırıcılar & $10^{-4}$ \\
+4 & 10 & Tüm ağ & $10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Bu planla, omurganın önce peloidleri diğer tanelerden ayırt etmeyi öğrenmesi, ardından seyrek sınıflar arasındaki ayrıma uyum sağlaması amaçlanmıştır. Geliştirme bölümlemesinde dört evreli plan, joint training ile karşılaştırılmıştır. Ayrıca her defasında farklı bir evrenin çıkarıldığı dört ayrı plan değerlendirilmiştir.
+İlk evrede öznitelik çıkarıcının ön eğitimde öğrendiği ağırlıklar korunur. Sonraki iki evrede öznitelik çıkarıcı önce peloidleri diğer tanelerden ayırma, ardından daha seyrek görülen tane türlerini birbirinden ayırma görevine uyarlanır. Son evrede tüm ağ birlikte eğitilir. Her evrenin katkısını incelemek için dört evreli plan, her defasında bir evre çıkarılarak da uygulanmıştır.
 
-\subsection{Seed-42 bölümlemesinde denenen diğer stratejiler}
-\label{sec:y_diger}
-
-\textbf{Güçlü veri artırma.} Standart veri artırmaya ek olarak $\pm$45$^\circ$ döndürme, transpoz, elastik deformasyon, perspektif, kaydırma-ölçekleme-döndürme, parlaklık-kontrast, renk tonu-doygunluk, gamma, Gauss gürültüsü ve bulanıklaştırma dönüşümleri uygulanmıştır (ayrıntılar Ek-B'de).
-
-\textbf{Supervised contrastive (SupCon) ön eğitim.} Omurga, önce SupCon kaybı \parencite{khosla2020supcon} ile 30 epoch boyunca eğitilmiştir. Bu aşamada sınıfların yaklaşık eşit sayıda örnekle temsil edildiği batch'ler kullanılmıştır. Omurganın çıktısı, 128 boyutlu bir temsil üreten projection head üzerinden işlenmiş ve sıcaklık parametresi 0,07 olarak belirlenmiştir. Ön eğitim tamamlandıktan sonra projection head modelden çıkarılmıştır. Ardından omurgaya üç hiyerarşik sınıflandırma başlığı eklenerek focal loss ve $K = 15$ oversampling ile fine-tuning uygulanmıştır. Ön eğitimde batch boyutu 64, öğrenme oranı $5\times10^{-4}$ olarak belirlenmiş ve öğrenme oranı kosinüs takvimiyle azaltılmıştır. Fine-tuning'in ilk beş epoch'unda omurga dondurulmuş ve yalnızca başlıklar eğitilmiştir ($5\times10^{-4}$). Ardından 50 epoch boyunca omurga $10^{-5}$, başlıklar $10^{-4}$ öğrenme oranıyla eğitilmiş, öğrenme oranı yine kosinüs takvimiyle azaltılmıştır.
-
-\section{Inference Yöntemleri}
-\label{sec:y_inference}
-
-\subsection{Karar kuralı ve eşikler}
-\label{sec:y_esik}
-
-Hiyerarşik modelde sınıf kararı, üç başlığın olasılıklarına sırayla bakılarak verilmiştir. $p^{(1)} > 0{,}5$ olan taneler peloid olarak sınıflandırılmıştır. Kalan taneler arasında $p^{(2)} < 0{,}5$ olanlar intraklast; ooid benzeri tanelerde $p^{(3)} > 0{,}5$ olanlar ooid, diğerleri kırık ooid olarak sınıflandırılmıştır. Flat modelde en yüksek olasılıklı sınıf seçilmiştir.
-
-Sabit 0,5 eşiğine alternatif olarak, her veri bölümlemesinde üç başlığın karar eşikleri doğrulama kümesi kullanılarak belirlenmiştir. Eşik değerleri, 0,05 ile 0,95 arasında 0,05 aralıklarla taranmıştır. Doğrulama kümesinde en yüksek balanced accuracy değerini sağlayan eşiklerle test kümesindeki tahminler bir kez hesaplanmıştır.
-
-\subsection{Test-Time Augmentation (TTA)}
-\label{sec:y_tta}
-
-Karar sınırına yakın örneklerde tahminler, girdiye uygulanan dönüşümlere duyarlı olabilmektedir \parencite{shanmugam2021tta}. Bu duyarlılığı azaltmak amacıyla her tane için altı görüntü kullanılmıştır: özgün görüntü, yatay ve dikey çevrilmiş görüntüler ile 90$^\circ$, 180$^\circ$ ve 270$^\circ$ döndürülmüş görüntüler. IEEE Access makalesinde ``inference-time augmentation'' olarak adlandırılan bu işlemde, her başlık için altı görüntüden elde edilen logit değerlerinin ortalaması alınmış ve sigmoid fonksiyonu uygulanmıştır:
-
-\begin{equation}
-\hat{p}_i = \sigma\!\left(\frac{1}{6}\sum_{k=1}^{6} z\bigl(T_k(x_i);\,\theta\bigr)\right)
-\label{eq:y_tta}
-\end{equation}
-
-Burada $z(\cdot\,;\theta)$ ilgili başlığın ürettiği logit değerini, $T_k$ ise $k$. görüntü dönüşümünü ifade etmektedir. Tanelerin görüntü düzlemindeki yönelimi sınıf kimliğini değiştirmediğinden, farklı yönelimlerden elde edilen tahminler birleştirilmiştir.
-
-\subsection{Ensemble modeli}
-\label{sec:y_ensemble}
-
-Seed-42 bölümlemesinde dört modelin (temel hiyerarşik model, güçlü veri artırma uygulanan model, sınıf ağırlıkları elle belirlenen model ve EfficientNet-B0) ürettiği sınıf olasılıkları, bir XGBoost meta-sınıflandırıcısının girdisi olarak kullanılmıştır. Meta-sınıflandırıcı doğrulama kümesindeki tahminlerle eğitildiğinden, aynı kümede elde edilen başarım bağımsız bir değerlendirme niteliği taşımamaktadır. Bu nedenle yalnızca test kümesindeki sonuçlar raporlanmaktadır.
-
-\subsection{Hybrid gate}
-\label{sec:y_hybrid}
-
-Hiyerarşik modelde her tane için üç başlığın da çıktısı elde edildiğinden, farklı modellerin karar bileşenleri yeniden eğitilmeden birleştirilebilmektedir. Hybrid gate deneylerinde sınıflandırma iki bileşenle ele alınmıştır: tanenin peloid olup olmadığını belirleyen gate ve peloid olmayan taneleri kalan üç sınıfa ayıran subtree. Gate için hiyerarşik modelin 1. aşama başlığı veya flat modelin peloid olasılığı kullanılmıştır. Subtree için ise hiyerarşik modelin 2. ve 3. aşama başlıkları veya flat modelin peloid dışındaki üç sınıfa ait logit değerleri kullanılmıştır. Ayrıca yalnızca peloid olmayan tanelerle eğitilmiş üç sınıflı bir specialist model de subtree olarak değerlendirilmiştir.
-
-Gate kararının gerçek sınıf etiketinden alındığı bir oracle gate yapılandırması da incelenmiştir. Bu yapılandırma, gate kararının hatasız olduğu varsayımsal durumu temsil etmektedir. Böylece gate hatalarının toplam sınıflandırma hatasına katkısı incelenmiştir.
-
-Yapılandırmalar geliştirme bölümlemesinde karşılaştırılmıştır. En yüksek başarımı sağlayan yapılandırma test sonuçlarına göre seçildiğinden, bu yapılandırma ve test edilecek hipotez önceden belirlenerek seed 010--019 ile oluşturulan on ek bölümlemede yeniden sınanmıştır.
-
-\section{SMOTE ve Yedi Sınıflı Genişletme}
-\label{sec:y_smote}
-
-\textbf{SMOTE.} SMOTE \parencite{chawla2002smote}, komşu örnekler arasında interpolasyon yaparak seyrek sınıflara ait sentetik örnekler üretmektedir. Ham piksel değerleri arasında interpolasyon anlamlı görüntüler üretmediğinden SMOTE, eğitilmiş flat modelden elde edilen 512 boyutlu öznitelik uzayında uygulanmıştır. Elde edilen özniteliklerle bir lojistik regresyon sınıflandırıcısı eğitilmiştir.
-
-\textbf{Yedi sınıflı genişletme.} Dışarıda bırakılan ostrakod, bivalv ve kuvars taneleri de eklenerek 2.687 tanelik yedi sınıflı bir veri seti oluşturulmuş ve aynı 60/20/20 yöntemiyle bölünmüştür (test kümesi 538 tane). Bu veri setinde yedi çıktılı bir flat ResNet-18 ve altı ikili başlıklı bir hiyerarşik model eğitilmiştir. Hiyerarşik modelin kararları sırasıyla şunlardır: peloid ya da değil; dört hedef sınıftan biri ya da dışarıda bırakılan sınıflardan biri; ooid benzeri ya da intraklast; sağlam ya da kırık ooid; fosil parçası ya da kuvars; ostrakod ya da bivalv.
-
-\section{Grad-CAM ve Hata Analizi}
-\label{sec:y_gradcam}
-% TEKNİK KONTROL: scripts/r1/gradcam.py, layer3 ve layer4 için CAM aktivasyon toplamlarının maske içindeki payını hesaplıyor. Maske, patch'in RGB toplamı sıfırdan büyük piksellerinden elde ediliyor; doğrudan poligon maskesi değil. Metin, hangi katmanların raporlanacağı belirlenerek bu tanıma göre netleştirilmeli. Görselleştirmede peloid için stage1, diğer örneklerde stage2 seçiliyor; aşağıdaki genel başlık açıklaması ayrıca gözden geçirilmeli.
-
-Model tahminleriyle ilişkili görüntü bölgelerini görselleştirmek amacıyla Grad-CAM \parencite{selvaraju2017gradcam} haritaları oluşturulmuştur. Haritalar, omurganın üçüncü residual bloğundaki 6$\times$6 boyutlu öznitelik haritalarından hesaplanmış ve 96$\times$96 piksele yeniden boyutlandırılmıştır. Her tane için, sınıf kararını belirleyen başlığın logit değeri esas alınmıştır. Örneğin peloid olarak sınıflandırılan bir tanede 1. aşama başlığının çıktısı kullanılmıştır. Ayrıca harita değerlerinin tane alanı içindeki payı hesaplanmıştır. Patch'ler maskelendiği için tane alanı, patch'te sıfırdan farklı piksellerden elde edilmiştir.
-
-Sınıflandırma hataları, mikrografların uzamsal çözünürlükleri ve tanelerin boyutları bakımından da incelenmiştir. Her tanenin eşdeğer çapı, poligon alanı ($A$, piksel$^2$) ve mikrografın uzamsal çözünürlüğü ($r$, piksel/$\mu$m) kullanılarak hesaplanmıştır:
-
-\begin{equation}
-d = \frac{2}{r}\sqrt{\frac{A}{\pi}}
-\label{eq:y_cap}
-\end{equation}
-
-\section{Uygulama Ayrıntıları}
+\subsection{Eğitim Parametreleri}
 \label{sec:y_uygulama}
 
-Tüm modeller PyTorch \parencite{paszke2019pytorch} ile uygulanmıştır. Geliştirme ve nihai bölümlemedeki eğitimler, Apple M4 işlemcili bir bilgisayarda PyTorch MPS arka ucu kullanılarak gerçekleştirilmiştir. Bu ortamda aynı ayarlarla tekrarlanan eğitimler birebir aynı sonuçları vermemekte, balanced accuracy değerleri arasında yaklaşık iki yüzde puanlık fark oluşabilmektedir. Tekrarlı bölümleme sonuçlarının ortalama ve standart sapma ile sunulması, başarımın tek bir eğitime dayandırılmasını önlemektedir.
+CNN modelleri PyTorch \parencite{paszke2019pytorch} ile geliştirilmiştir. Tekrarlı deneylerde Apple M4 işlemcili bir bilgisayarda PyTorch'un MPS arka ucu kullanılmıştır. Bu ortamda aynı veri ve ayarlarla tekrarlanan eğitimlerde BA değerleri arasında yaklaşık iki yüzde puanlık farklar gözlenmiştir.
 
-Optimizer olarak AdamW \parencite{loshchilov2019adamw} kullanılmış; öğrenme oranı ve weight decay değeri $10^{-4}$ olarak belirlenmiştir. Doğrulama kümesindeki balanced accuracy değeri beş epoch boyunca artmadığında öğrenme oranı yarıya indirilmiştir. Modeller, batch boyutu 32 olacak şekilde 50 epoch boyunca eğitilmiştir. Seed-42 bölümlemesindeki ilk modellerde ise en çok 100 epoch ve 10 epoch sabırlı early stopping kullanılmıştır. Eğitim sırasında rastgele 90$^\circ$ döndürme ile yatay ve dikey çevirme uygulanmıştır. Ardından 0,4 olasılıkla iki renk dönüşümünden biri seçilmiştir: parlaklık ve kontrastın en fazla $\pm$\%15 değiştirilmesi veya renk tonu, doygunluk ve değer bileşenlerinin sırasıyla en fazla 8, 15 ve 15 birim kaydırılması. Tüm görüntüler, ImageNet veri setine ait ortalama ve standart sapma değerleri kullanılarak normalize edilmiştir. Bu ayarlar, aksi belirtilmedikçe tüm eğitimler için geçerlidir; curriculum ve SupCon ön eğitiminde kullanılan farklı epoch sayıları ve öğrenme oranları ilgili bölümlerde verilmiştir. Tüm hiperparametreler Ek-B'de sunulmaktadır.
+Modeller AdamW \parencite{loshchilov2019adamw} ile 32 örneklik batch'ler kullanılarak eğitilmiştir. Ağırlık azaltma (weight decay) katsayısı $10^{-4}$ olarak belirlenmiştir. Geliştirme ve nihai değerlendirme deneylerinde tam eğitim süresi 50 epoch'tur. Bir evrenin çıkarıldığı deneylerde süre o evrenin uzunluğu kadar kısalmıştır.
 
-\section{Deneylerde Kullanılan Metrikler ve Testler}
+Flat modellerde ve sınıf ağırlıklı BCE ile eğitilen hiyerarşik modelde başlangıç öğrenme oranı $10^{-4}$ alınmıştır. Doğrulama kümesindeki BA değerinin iyileşmediği durumlarda öğrenme oranı ReduceLROnPlateau ile yarıya indirilmiştir (sabır parametresi 5 epoch). Eğitim planlarının karşılaştırıldığı deneylerde ise birlikte eğitim için sabit $10^{-4}$, dört evreli eğitim için Tablo~\ref{tab:y_evre}'teki oranlar kullanılmıştır.
+
+Geliştirme ve nihai değerlendirme deneylerinde doğrulama kümesinde en yüksek BA değerini veren model kaydı (checkpoint) seçilmiştir. İlk deneylerde ise UBMK modeli dışındaki iki hiyerarşik modelin seçiminde genel doğruluk (OA) esas alınmıştır.
+
+\section{Deney Düzeni ve Başarımın Değerlendirilmesi}
+\label{sec:y_protokol}
+
+\subsection{Veri Setinin Ayrılması}
+
+Ana çalışmada taneler sınıf oranları korunarak rastgele eğitim (\%60), doğrulama (\%20) ve test (\%20) kümelerine ayrılmıştır. Her veri ayrımında (split) bir tane yalnızca bir kümede yer alır. Ayrım tane düzeyinde yapıldığından aynı mikrograftaki farklı taneler eğitim ve test kümelerine girebilir.
+
+Her test kümesinde 460 peloid, 42 ooid, 21 intraklast ve 6 kırık ooid olmak üzere 529 tane bulunur. Tek bir kırık ooidin doğru ya da yanlış sınıflandırılması bu sınıfta doğru tanınan tanelerin oranını (recall) 16,7 yüzde puan değiştirir. Dolayısıyla hangi altı tanenin test kümesine girdiği yöntemlerin karşılaştırılmasını etkileyebilir. İlk deneylerin ardından karşılaştırmalar farklı rastgele başlangıç değerleriyle (seed) oluşturulan on veri ayrımında tekrarlanmıştır (Tablo~\ref{tab:y_protokol}).
+
+\begin{table}[htbp]
+\centering
+\caption{CNN deneylerinde verinin eğitim, doğrulama ve test kümelerine ayrılması}
+\label{tab:y_protokol}
+\begin{tabular}{llcl}
+\toprule
+Deney grubu & Seed & Veri ayrımı sayısı & Amaç \\
+\midrule
+İlk deneyler & 42 & 1 & İlk modellerin karşılaştırılması \\
+Geliştirme & 000--009 & 10 & Model bileşenlerinin seçimi \\
+Nihai değerlendirme & 020--029 & 10 & Seçilen modellerin değerlendirilmesi \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+İlk deneylerde tüm modeller aynı test kümesinde sınanmıştır. Geliştirme deneylerinde model bileşenleri seçilirken on farklı test kümesindeki sonuçlar dikkate alınmıştır. Nihai değerlendirme için veriler on kez daha ayrılmıştır. Bu son on ayrım model seçiminde kullanılmamıştır. Tüm deneylerde aynı 2.642 tane kullanıldığından bir tane birden fazla test kümesinde yer alabilir.
+
+\subsection{Deneylerde Karşılaştırılan Modeller}
+
+Bu çalışmada UBMK modeli, bildiride tanımlanan eğitim planı ve model bileşenleriyle her veri ayrımında yeniden eğitilen hiyerarşik modeli ifade eder. Geliştirme deneylerinde önce centroid patch kullanılarak kayıp fonksiyonları ve örnekleme yöntemleri karşılaştırılmıştır. Hiyerarşik modelde ayrıca kırık ooidlerin tekrar sayısı, eğitim planı ve karar eşikleri incelenmiştir. Görüntünün hazırlanma biçiminin başarıma etkisini incelemek için her iki mimari de sınıf ağırlıkları kullanılarak centroid ve whole-grain patch'lerle ayrı ayrı eğitilmiştir.
+
+Tablo~\ref{tab:y_modeller} nihai değerlendirmede karşılaştırılan dört modeli göstermektedir. Bu modellerin her biri aynı on veri ayrımında yeniden eğitilmiş ve test sırasında tümüne TTA uygulanmıştır. Hiyerarşik modellerde üç karar eşiği de 0,5 olarak sabit tutulmuştur.
+
+\begin{table}[htbp]
+\centering
+\caption{Nihai değerlendirmede karşılaştırılan modellerin özellikleri}
+\label{tab:y_modeller}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllc}
+\toprule
+Model & Patch & Kayıp & Eğitim & Oversampling \\
+\midrule
+Flat, centroid & Centroid & CE & Birlikte & Yok \\
+UBMK (hiyerarşik) & Centroid & Focal loss & Dört evre & $K=15$ \\
+Flat, whole-grain & Whole-grain & Ağırlıklı CE & Birlikte & Yok \\
+Nihai (hiyerarşik) & Whole-grain & Ağırlıklı BCE & Birlikte & Yok \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nihai model ile UBMK modeli hem görüntülerin hazırlanışı hem de eğitim koşulları bakımından farklıdır. Hiyerarşik yapının katkısını incelemek için nihai model, aynı whole-grain patch'lerle ve aynı sınıf ağırlıklarıyla eğitilen flat modelle karşılaştırılmıştır.
+
+\subsection{Başarım Ölçütleri}
 \label{sec:y_metrik}
 
-Sınıf dağılımının belirgin ölçüde dengesiz olması nedeniyle, genel doğruluk (overall accuracy, OA) tek başına sınıflandırma başarımını yeterince yansıtmamaktadır. Bu nedenle temel değerlendirme metriği olarak, sınıflara ait recall değerlerinin aritmetik ortalaması olan balanced accuracy (BA) \parencite{brodersen2010balanced} kullanılmıştır:
+Modeller, Bölüm~\ref{sec:gb_metrik}'de açıklanan ölçütlerle karşılaştırılmıştır. Her sınıf için precision, recall ve F1, modelin bütünü için ise OA, BA ve macro-F1 hesaplanmıştır.
+
+Temel başarım ölçütü olan BA \parencite{brodersen2010balanced}, dört sınıfın recall değerlerinin aritmetik ortalamasıdır.
 
 \begin{equation}
 \mathrm{BA} = \frac{1}{4}\sum_{c=1}^{4} \frac{TP_c}{TP_c + FN_c}
 \label{eq:y_ba}
 \end{equation}
 
-BA, örnek sayısından bağımsız olarak her sınıfa eşit ağırlık vermekte ve seyrek sınıflardaki başarımın değerlendirmeye eşit ölçüde yansımasını sağlamaktadır. BA'ya ek olarak OA, sınıf bazında recall ve precision, macro-F1 (sınıflara ait F1 değerlerinin ortalaması), precision--recall eğrileri ve average precision (AP) raporlanmıştır. Macro-F1, recall ile birlikte precision değerini de içerdiğinden, bir sınıfa yanlış atanan örnekleri de dikkate almaktadır.
+Burada $TP_c$ doğru biçimde $c$ sınıfına atanan tanelerin, $FN_c$ ise bu sınıfa ait olduğu hâlde başka bir sınıfa atanan tanelerin sayısıdır.
 
-Tekrarlı bölümleme deneylerinin sonuçları, on bölümleme üzerinden hesaplanan ortalama $\pm$ standart sapma ile sunulmuştur. Örnek standart sapmasının hesaplanmasında payda olarak $n-1$ kullanılmıştır. İki modelin aynı bölümlemede elde ettiği eşleştirilmiş başarım değerleri, Wilcoxon işaretli sıralar testiyle \parencite{wilcoxon1945} karşılaştırılmıştır. Ayrıca her modelin diğerinden daha yüksek başarım elde ettiği bölümleme sayısı belirtilmiştir. Tek bir test kümesindeki başarı oranları için (örneğin altı kırık ooid arasındaki doğru tahmin oranı) \%95'lik Wilson güven aralığı \parencite{wilson1927} hesaplanmıştır. Geliştirme bölümlemesindeki karşılaştırmalarda p değerleri çoklu karşılaştırma için düzeltilmemiştir. Nihai model bu nedenle ayrı bir bölümlemede ve yalnızca bir kez değerlendirilmiştir.
+Nihai modelin her sınıf için ürettiği olasılıklar farklı eşiklerde değerlendirilerek precision--recall eğrileri çizilmiştir. Eğriler on test kümesinin tahminleri birleştirilerek oluşturulmuş, average precision (AP) ise her test kümesi için ayrı hesaplanmıştır.
+
+\subsection{İstatistiksel Değerlendirme}
+
+On veri ayrımı için hesaplanan başarım değerlerinin ortalaması ve örnek standart sapması verilmiştir. İki modeli karşılaştırırken aynı veri ayrımında elde edilen BA değerleri eşleştirilmiş ve farklar iki yönlü Wilcoxon işaretli sıralar testiyle \parencite{wilcoxon1945} incelenmiştir. Ayrıca her modelin kaç veri ayrımında daha yüksek BA değerine ulaştığı belirlenmiştir.
+
+Geliştirme deneylerinde çoklu karşılaştırma düzeltmesi uygulanmadığından bu deneylerin sonuçları keşif amaçlı değerlendirilmiştir. Önceden belirlenen temel hipotez, seçilen hiyerarşik modelin UBMK modelinden daha yüksek BA değerine ulaşacağıdır ($\alpha=0{,}05$). İki flat modelle yapılan karşılaştırmalar ikincildir. Test kümelerinin kısmen örtüşmesi, ölçümlerin bağımsızlığı açısından bir sınırlılıktır.
+
+\section{Hata Analizi}
+
+\subsection{Karar Aşamalarına Göre Hatalar}
+
+Nihai modelin her yanlış tahmini, ilk yanlış kararın verildiği aşamaya göre gruplandırılmıştır. Örneğin bir peloid intraklast olarak sınıflandırıldığında hata ilk aşamada ortaya çıkar. Bir kırık ooidin intraklast olarak sınıflandırılması ikinci aşamaya, sağlam ooid olarak sınıflandırılması ise üçüncü aşamaya ait bir hatadır. Böylece her yanlış tahmin yalnızca bir kez sayılmıştır. Sık görülen sınıfların toplam hata sayısındaki payı yüksek olabileceğinden hataların aşamalara dağılımı her gerçek sınıf için ayrıca incelenmiştir.
+
+\subsection{Görüntü Çözünürlüğü ve Tane Boyutu}
+
+Peloidlerin intraklast olarak sınıflandırılma oranı, mikrografların uzamsal çözünürlüğüne göre üç grupta incelenmiştir. On test kümesindeki tahminler birleştirilmiştir. Her grupta, gerçek sınıfı peloid olan örnekler için verilen kararlar arasında intraklast tahminlerinin payı hesaplanmıştır.
+
+Tane boyutunu farklı çözünürlüklerde karşılaştırabilmek için her taneyle aynı alana sahip bir dairenin çapı esas alınmıştır. Özgün mikrograftaki poligon alanı $A$ (piksel$^2$), görüntünün uzamsal çözünürlüğü $r$ (piksel/$\mu$m) olmak üzere eşdeğer çap $d$ mikrometre cinsinden hesaplanmıştır.
+
+\begin{equation}
+d = \frac{2}{r}\sqrt{\frac{A}{\pi}}
+\label{eq:y_cap}
+\end{equation}
+
+Her çözünürlük grubunda peloidlerin ortanca çapı ayrı ayrı belirlenmiştir. Çapı ortancanın altında kalan peloidlerle diğer peloidlerin hata oranları karşılaştırılmıştır.
+
+\subsection{Grad-CAM ile Görselleştirme}
+\label{sec:y_gradcam}
+
+Grad-CAM \parencite{selvaraju2017gradcam} incelemesi için nihai model 020 numaralı veri ayrımında aynı ayarlarla yeniden eğitilmiştir. Bu ek eğitimden elde edilen tahminler nihai başarım hesabına katılmamıştır. Peloid tahminlerinde ilk sınıflandırıcının, intraklast tahminlerinde ise ikinci sınıflandırıcının verdiği kararı destekleyen görüntü bölgeleri görselleştirilmiştir.
+
+Özgün görüntü için ResNet-18'in üçüncü katman grubundan (layer3) elde edilen 6$\times$6 boyutlu Grad-CAM haritası çift doğrusal interpolasyonla 96$\times$96 piksele büyütülmüştür. En az bir renk kanalı sıfırdan farklı olan pikseller tane alanını oluşturur. Bu alandaki değerlerin toplamı tüm haritadaki değerlerin toplamına bölünerek yanıtın tane içinde kalan payı hesaplanmıştır.
