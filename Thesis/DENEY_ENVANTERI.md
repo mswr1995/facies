@@ -4,16 +4,12 @@ Historical research records and source locations. A–D and B0–B15 are archive
 
 **Split check.** The seed-42 split files in `data/processed/` match the test-label order in `results/exp9_tta_results.json` (529 grains). This check alone does not establish the split used by every archived run.
 
-## Phase A — Pilot (SAM + handcrafted features + XGBoost), `../faciesnet/`
+## Phase A — Ön çalışma (SAM, Random Forest ve XGBoost)
 
-| Experiment | Protocol | BA | Source | Note |
-| --- | --- | --- | --- | --- |
-| Optimized XGBoost, 65 features (exact run unverified) | image-level split, 9 test images, 491 SAM segments | 80,9 | `FINDINGS.md` l.17, 75–106 | ooid precision 48,7 %, intraclast precision 24,7 % |
-| Hierarchical XGBoost cascade | same | 46,0 | `FINDINGS.md` l.64–68 | Cascade experiment |
-| Geological + deep features | same | 73,5 | `FINDINGS.md` l.94 | worse than geological features alone |
-| "98,3 % BA" claim | ? | 98,3 | `FINDINGS.md` l.5, 34 | Not credible; excluded, provenance unclear. |
+Kaynaklar komşu proje klasöründedir ('../faciesnet/'). Tezde ön çalışma, ana deneylerde neden uzman çizimlerinin kullanıldığını açıklar. Şekil 5.1 nitel bir karşılaştırmadır.
 
-The pilot's units are SAM segments, not expert grains, so its numbers are not comparable with phases B–D.
+- **Random Forest ve SAM.** 03_sam_balanced_classifier.ipynb dosyasındaki kayıtlar, sınıflandırıcının uzman çizimlerinden çıkarılan 54 öznitelikle eğitildiğini gösterir. 04_sam_integration.ipynb dosyasında bu model, SAM (ViT-B) ile belirlenen bölgelere uygulanmıştır. Şekil 5.1'in orta paneli, GN10-ES0086 görüntüsünde alanı 300 pikselden küçük maskeler elendikten sonra kalan sınırları gösterir (hücre 16). Bu panel sınıflandırma öncesine aittir.
+- **XGBoost.** Ayrı deneylere ilişkin notlar FINDINGS.md dosyasında, uygulama src/xgb_classifier.py dosyasındadır. Notlarda geçen dokuz mikrograftaki 491 örneğin SAM maskeleri olduğu doğrulanamamıştır. Mevcut data/processed/coco/test_set.json dosyasında üç mikrografa ait 578 uzman etiketi vardır. Bu kayıtlar aynı deneye bağlanamadığından tezde XGBoost denemelerine kısaca değinilmiş, sayısal sonuçlara ve eğitim ayarlarına yer verilmemiştir.
 
 ## Phase B — Exploration, seed-42 split, single run each
 

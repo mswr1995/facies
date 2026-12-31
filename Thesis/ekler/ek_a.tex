@@ -38,7 +38,7 @@ TTA & Altı görüntüden elde edilen logit değerlerinin ortalaması \\
 \toprule
 Yöntem & Ayarlar \\
 \midrule
-Flat modeller ve ağırlıklı BCE kullanan hiyerarşik model & Başlangıç öğrenme oranı $10^{-4}$. ReduceLROnPlateau (doğrulama BA, sabır 5 epoch, katsayı 0,5) \\
+Flat modeller ve ağırlıklı BCE kullanan hiyerarşik model & Başlangıç öğrenme oranı $10^{-4}$. ReduceLROnPlateau (doğrulama kümesindeki BA, patience = 5, katsayı = 0,5) \\
 Eğitim planı deneyleri & Birlikte eğitimde sabit $10^{-4}$. Dört evreli planda sırasıyla $10^{-3}$, $10^{-4}$, $10^{-4}$ ve $10^{-5}$ \\
 Eğitim süresi & 50 epoch (çıkarılan evrelerin süresi düşülür) \\
 Sınıf ağırlıkları & $w_c=N/(4n_c)$ (flat modelde CE, hiyerarşik modelde BCE) \\
@@ -46,25 +46,6 @@ Focal loss & $\gamma=2$. Hiyerarşik modelde pozitif sınıf için $\alpha$ değ
 Oversampling & Her batch içinde 16 peloid, 8 intraklast ve ooid grubundan 8 tane. $K=1,5,10,15,20,30$. Epoch başına batch sayısı havuz büyüklüğüne bağlı ya da sabit (27) \\
 Karar eşikleri & Üç eşik birlikte taranmıştır (0,05--0,95, adım 0,05). Seçim ölçütü dört sınıfın doğrulama BA değeridir \\
 SMOTE & Her sınıftaki örnek sayısı peloid sayısına tamamlanmıştır ($k=5$). Standartlaştırma sonrası lojistik regresyon ($C=1$) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[!ht]
-\centering
-\caption{Ön çalışmadaki XGBoost ayarları}
-\label{tab:ekb_pilot}
-\small
-\begin{tabular}{ll}
-\toprule
-Ayar & Değer \\
-\midrule
-Model sayısı & Farklı eğitim alt kümelerinde eğitilen 10 model \\
-Ağaç sayısı / derinlik & 100 / 3 \\
-Öğrenme oranı & 0,05 \\
-Subsample / colsample & 0,7 / 0,7 \\
-Düzenlileştirme & L1 = 1,0, L2 = 2,0 \\
-Karar eşikleri & Her sınıf için doğrulama kümesinde F1'i en yüksek yapan eşik \\
 \bottomrule
 \end{tabular}
 \end{table}

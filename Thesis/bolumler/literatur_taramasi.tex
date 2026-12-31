@@ -1,21 +1,108 @@
 \chapter{LİTERATÜR TARAMASI}
 \label{ch:literatur}
-% Kaynak: IEEE _background.tex, MusawerIeeeAccess_R1/literature_r1.md
 
-\section{Otomatik Karbonat ve Kayaç Petrografisi}
+\section{Karbonat İnce Kesitlerinde Otomatik Tanımlama}
 \label{sec:lit_petrografi}
 
-\section{Jeolojik Görüntülerde Derin Öğrenme}
-\label{sec:lit_jeoloji}
+Karbonat petrografisinde kimi çalışmalar ince kesitin tamamını ya da kesitten seçilen bir alanı sınıflandırmayı, kimileri ise tek tek bileşenlerin yerini ve türünü belirlemeyi amaçlar. Bu ayrım, görüntülerin nasıl hazırlanacağını ve başarımın hangi birim üzerinden değerlendirileceğini belirler.
 
-\section{Hiyerarşik Sınıflandırma Çalışmaları}
+\textcite{koeshidayatullah2020}, bu iki amaçla aynı görüntü arşivinden iki ayrı veri kümesi hazırlamıştır. Araştırmacılar sınıflandırma deneylerinde ince kesitlerden aldıkları görüntü parçalarını bileşen türüne göre altı gruba ayırmış, nesne tespiti için ise dokuz sınıfa ait 13.000'den fazla nesnenin yerini dikdörtgen kutularla işaretlemiştir.
+
+\textcite{wang2023fasterrcnn} ise tek nikolde çekilmiş 56 mikrografta ooidlerin yerlerini belirlemeye çalışmıştır. Modelin gözden kaçırdığı ooidler arasında, sınırları çevredeki dokudan güçlükle ayırt edilen örnekler de bulunmaktadır.
+
+Taneler önceden ayrıldığında her birine ayrı bir sınıf etiketi verilebilir. \textcite{liu2020}, yayımlanmış görüntülerden ayırdıkları fosil ve taneleri Güney Çin'den derledikleri örneklerle bir araya getirmiştir. Bu yolla derlenen 30.815 görüntü, aralarında ooidlerin de bulunduğu 22 sınıfa ayrılmıştır. Sınıf başına görüntü sayısı 1.227 ile 1.646 arasında değişmektedir. Araştırmacılar test görüntülerinin \%95'inde ilk tahminin doğru olduğunu bildirmiş, birbirine benzeyen örneklerde ise tanımlamaya yardımcı yapıların kırpma sırasında görüntü dışında kalabildiğine dikkat çekmiştir.
+
+LITHOS veri kümesinde aynı tanenin farklı optik koşullardaki görünümleri birlikte ele alınmıştır. \textcite{chacon2025lithos}, 580 ince kesitte işaretledikleri 105.802 mineral tanesinin her biri için tek ve çift nikolde aynı alanı gösteren iki görüntü elde etmiştir. Bu görüntülerle bir deneyde kuvars diğer tanelerden ayırt edilmiş, bir diğerinde ise 25 mineral sınıfı arasında ayrım yapılmıştır.
+
+\section{Tane Görüntülerinin Sınıflandırmaya Hazırlanması}
+\label{sec:lit_goruntu}
+
+Tanenin çevresindeki boşluklar kırpıldığında tane, ağa verilen görüntüde daha fazla yer kaplar ve iç yapısındaki ayrıntılar daha belirgin hâle gelebilir. Öte yandan kırpma sırasında tanenin bir bölümü de görüntü dışında kalırsa dış biçimine ilişkin bazı bilgiler kaybolur.
+
+\textcite{carlsson2022}, sekiz radyolarya türünü ayırt etmek üzere eğittikleri modelleri aynı 22 örnek üzerinde sınayarak görüntüde kalan boşlukların ve komşu parçacıkların etkisini incelemiştir. Kırık ve bütün örneklerle eğitilen model, otomatik olarak ayrılan 22 örneğin 13'ünü doğru tanımıştır. Görüntü kenarlarındaki fazla boşluklar kırpıldığında bu sayı 15'e, geride kalan parçacıklar da elle temizlendiğinde 17'ye çıkmıştır. Yalnızca bütün ve net görünen örneklerle eğitilen model ise her üç durumda da dokuz örneği doğru tanımıştır.
+
+Tanenin ne kadarının görüntüye gireceği, pencerenin merkezi kadar genişliğine de bağlıdır. LITHOS'ta bütün taneler için uzun ve kısa eksenlerin kesiştiği nokta çevresinden $256\times256$ piksellik bir alan seçilmiştir \parencite{chacon2025lithos}. \textcite{marchant2020foraminifera} ise pencere genişliğini her foraminifer kavkısı için ayrı belirlemiştir. Araştırmacılar kavkının ağırlık merkezinden sınırına kadar olan en uzun uzaklığı ölçmüş ve kare pencerenin kenar uzunluğunu bu uzaklığın yaklaşık 2,2 katı olarak seçmiştir. Böylece biçimi düzensiz kavkılar da ağırlık merkezi çevresinden alınan görüntüye bütünüyle sığmıştır.
+
+Seçilen alanın kaç pikselle temsil edildiği de sınıflandırma başarımını etkileyebilir. \textcite{marchant2020foraminifera}, ayrı bir deneyde \textit{Endless Forams} arşivinden aldıkları gri tonlu görüntüleri farklı boyutlarda ResNet-18'e girdi olarak vermiştir. Doğrulama kümesinde doğru tanınan örneklerin oranı $64\times64$ pikselde \%84,9 iken $128\times128$ pikselde \%88,5'e yükselmiştir.
+
+Girdi boyutları aynı olsa bile farklı büyütmelerde çekilen görüntülerde bir pikselin karşılık geldiği uzunluk değişir. \textcite{huang2024fusulinid}, yayımlanmış levhalardan ayırdıkları fusulinidlerin gerçek boyutlarını belirleyebilmek için ölçek çubuklarından ve şekil açıklamalarından yararlanarak her görüntünün büyütme bilgisini ayrıca kaydetmiştir.
+
+Karbonat tanelerinde pencere genişliğinin seçimi, tanımlamada hangi yapıların esas alındığına bağlıdır. Bir ooidin merkezini gösteren görüntüde çekirdek ve onu çevreleyen birkaç ince katman seçilebilir. Korteksin bütünlüğünü değerlendirebilmek içinse tanenin kenarlarının da görülmesi gerekir.
+
+\section{Hiyerarşik Sınıflandırma ve Hata Yayılımı}
 \label{sec:lit_hiyerarsik}
 
-\section{Derin Öğrenmede Sınıf Dengesizliği}
+Petrografide hiyerarşik sınıflandırmanın bir uygulaması, aynı örneğin farklı taksonomik düzeylerde tanımlanmasıdır. \textcite{ho2023}, iskelet tanelerini sınıflandırmak için geliştirdikleri TaxonNet modelinde dört farklı karar düzenini karşılaştırmıştır. En iyi sonuçları genelden özele ve özelden genele ilerleyen iki düzenle elde etmiştir.
+
+Fasiyes tanısında ilk ayrım, sonraki aşamada hangi petrografik özelliğin aranacağını belirleyebilir. \textcite{liudunham2023}, Hanifa Formasyonu'na ait ince kesitlerde çökelme fasiyeslerini ayırt etmek için petrografik özellikleri aşamalı olarak değerlendirmiştir. Araştırmacılar, tane ağırlıklı örneklerde önce onkoidlerin varlığını, ardından kalan örneklerde peloidlerin bolluğunu dikkate almıştır. Onkoidlerin saptanmasındaki güçlükler fasiyes tanısına da yansımıştır.
+
+Her aşamada tek bir dalın izlendiği sınıflandırmalarda, üst grup yanlış seçildiğinde doğru sınıf da seçenekler arasından elenir \parencite{silla2011survey}. \textcite{wan2021nbdt}, bu karar kuralını her sınıfa giden yol boyunca koşullu olasılıkların çarpıldığı bir yöntemle karşılaştırmıştır. Bütün yollar hesaba katıldığında, en yüksek olasılığa sahip sınıf ilk aşamada elenecek olan bir gruptan da çıkabilir.
+
+\textcite{sen2022hierarchical}, ilk aşamadaki hataların nihai karara etkisini uzaktan algılama görüntüleri üzerinde incelemiştir. Araştırmacılar 45 sınıfı beş üst grupta toplamış ve her grup için ayrı bir sınıflandırıcı eğitmiştir. Üst grubu model seçtiğinde genel doğruluk \%94,10 iken üst grup bilgisi gerçek etiketten alındığında \%96,73'e yükselmiştir. Doğrudan 45 sınıf arasından seçim yapan flat modelin doğruluğu ise \%95,40'tır.
+
+Bu deneyde üst grup bilgisinin önceden verilmesi, ilk aşamadaki hatalar giderildiğinde kaç örneğin doğru tanınabildiğini göstermiştir. Yalnızca yanlış gruba gönderilen örnekleri sayarak bu sonuca ulaşılamaz. Doğru gruba yönlendirilen bir örnek de o gruptaki başka bir sınıfla karıştırılabilir.
+
+\section{Sınıf Dengesizliği ve Seyrek Sınıfların Tanınması}
 \label{sec:lit_dengesizlik}
 
-\section{Küçük Veri Setlerinde Değerlendirme}
+Farklı kaynaklardan derlenen fosil ve tane görüntülerinde sınıf başına örnek sayıları birbirine yakın tutulabilmiştir \parencite{liu2020}. Belirli bir kayaç topluluğundan alınan ince kesitlerde ise bazı tane türlerine çok az rastlanabilir. Bu durumda genel doğruluk, seyrek sınıfların ne ölçüde tanınabildiği konusunda sınırlı bilgi verir.
+
+\textcite{hsiang2019endless}, \textit{Endless Forams} arşivindeki planktonik foraminiferlerin ne ölçüde doğru tanındığını her tür için ayrı ayrı incelemiştir. En başarılı modelin doğrulama kümesindeki genel doğruluğu \%87,41 iken her türün doğru tanınma oranına eşit ağırlık verildiğinde ortalama \%70,0'a düşmüştür. Özellikle \textit{Globorotalia ungulata} ile \textit{G. menardii} arasındaki karışıklık dikkat çekicidir. Eğitim kümesinde ilk türün 25, ikinci türün 1.090 görüntüsü bulunmaktadır. Model, doğrulama kümesindeki \textit{G. ungulata} örneklerinin yaklaşık üçte ikisini \textit{G. menardii} olarak tanımıştır. Uzmanların da aynı iki türü karıştırması, bu hataları yalnızca eğitimdeki örnek sayılarıyla açıklamanın güç olduğunu göstermektedir.
+
+Aynı arşivden yararlanan \textcite{marchant2020foraminifera}, 40'tan az görüntüyle temsil edilen beş türü değerlendirme dışında bırakarak 30 tür üzerinde çalışmıştır. Dolayısıyla iki çalışmada genel doğruluk hesaplanırken aynı türler esas alınmamıştır.
+
+Sınıf dengesizliğinin etkisini azaltmak için eğitim sırasında seyrek sınıflara ait hatalara daha yüksek ağırlık verilebilir ya da örneklerin dağılımı değiştirilebilir. \textcite{koeshidayatullah2020}, karbonat bileşenlerini altı gruba ayırdıkları deneylerde sınıf ağırlıklandırmasıyla SMOTEENN yöntemine göre daha iyi sonuç elde etmiştir. SMOTEENN, sentetik örnek üretimini komşuluk bilgisine göre örnek eleme işlemiyle birleştirir.
+
+Oversampling ile seyrek sınıflardaki mevcut örnekler eğitim sırasında daha sık kullanılabilir. Ancak örnekler tekrarlandıkça bir epoch için gereken eğitim adımı sayısı da artabilir. \textcite{buda2018imbalance}, örnekleme sıklığının etkisini incelemek için aynı veri kümesinde karşılaştırdıkları modellerin ağırlıklarını eşit sayıda güncellemiştir. Deneylerin çoğunda oversampling ile ROC eğrisi altında kalan alan artmış, ancak sınıf dengesizliğinin çok yüksek olduğu bazı ImageNet deneylerinde aynı iyileşme görülmemiştir.
+
+Seyrek sınıflara verilen ağırlığın artırılması, bu sınıflara yanlışlıkla atanan örneklerin sayısını da etkileyebilir. \textcite{panaiotis2026plankton}, altı plankton görüntü kümesinde iki farklı sınıflandırıcıyı sınıf ağırlıkları kullanarak ve kullanmadan eğitmiştir. Sınıf ağırlıkları kullanıldığında tüm sınıflar üzerinden hesaplanan BA yükselmiştir. Buna karşılık yalnızca plankton sınıfları için örnek sayısına göre ağırlıklandırılan ortalama precision, her iki sınıflandırıcıda da altı veri kümesinin tamamında düşmüştür. Aynı biçimde hesaplanan recall ise FlowCam verileriyle eğitilen MobileNet dışında tüm deneylerde artmıştır.
+
+\section{Sınıflandırma Başarımının Değerlendirilmesi ve Genelleme}
 \label{sec:lit_degerlendirme}
 
-\section{Literatürdeki Boşluk}
+\textcite{roberts2017cross}, aynı kaynaktan gelen gözlemlerin eğitim ve test kümelerine nasıl dağıtılacağına karar verirken modelin hangi koşullarda kullanılacağının esas alınmasını önermiştir. Örneğin aynı ince kesitteki taneler ortak renk ve doku özellikleri taşıyabilir. Amaç yeni bir kesitteki taneleri tanımaksa aynı kesitten alınan görüntülerin hem eğitimde hem de testte kullanılması, bu ortak özellikler nedeniyle başarımın olduğundan yüksek görünmesine yol açabilir \parencite{kapoor2023leakage}.
+
+LITHOS'ta tahminler tek tek mineral taneleri için yapılmış, eğitim ve test kümeleri ise ince kesit düzeyinde ayrılmıştır. \textcite{chacon2025lithos}, iki katlı çapraz doğrulamada aynı kesite ait bütün görüntüleri bir arada tutarak modeli eğitim sırasında görmediği kesitlerde sınamıştır.
+
+\textcite{basso2025presalt}, Brezilya'daki Barra Velha Formasyonu'na ait ince kesitler üzerinde geliştirdikleri modelleri, eğitimde ve model seçiminde kullanmadıkları bir kuyudan alınan 200 kesitte ayrıca değerlendirmiştir. Beş fasiyesin ayırt edildiği sınıflamada MobileNet V3 Large modelinin macro-F1 değeri iç doğrulamada 0,795 iken bu kuyuda 0,615'e düşmüştür. Yazarlar, kuyunun formasyonun tüm kalınlığını temsil ettiğini ve bazı diyajenetik özelliklerin eğitim verisinde daha az görüldüğünü belirtmiştir.
+
+Kesitlerin farklı laboratuvarlarda hazırlanması da karşılaştırmayı güçleştirebilir. \textcite{pireslima2020}, benzer koşullarda hazırlanan Sycamore Formasyonu örneklerinin yanı sıra farklı laboratuvarlarda işlem görmüş Sycamore ve Meramec formasyonlarına ait kesitlerde mikrofasiyes sınıflandırmasını incelemiştir. Bu tür bir karşılaştırmada, başarım farkının ne kadarının kayaçların özelliklerinden, ne kadarının kesit hazırlama koşullarından kaynaklandığını belirlemek güçtür.
+
+Model seçiminde hangi örneklerden yararlanıldığı da başarımın yorumunu etkiler. \textcite{cawley2010selection}, bir benzetim çalışmasında model ayarlarını çapraz doğrulama hatasını en aza indirecek biçimde seçmiştir. Arama ilerledikçe çapraz doğrulama hatası azalmayı sürdürürken beklenen test hatası bir süre sonra artmaya başlamıştır. Bu bulgu, model seçimine yön veren sonuçların yeni örneklerde beklenen başarımı olduğundan yüksek gösterebileceğine işaret etmektedir.
+
+Tablo~\ref{tab:lit_karsilastirma}'de seçilen çalışmalar, incelenen birim, görüntülerin hazırlanışı ve değerlendirmede kullanılan örnekler bakımından karşılaştırılmıştır.
+
+\begin{table}[htbp]
+\centering
+\caption{Petrografik görüntülerin sınıflandırılmasına yönelik çalışmaların karşılaştırılması}
+\label{tab:lit_karsilastirma}
+\begingroup
+\setlength{\tabcolsep}{3bp}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{@{}L{3.4cm}L{3.4cm}L{3.45cm}L{4.05cm}@{}}
+\toprule
+\textbf{Çalışma} & \textbf{İncelenen birim} & \textbf{Görüntü hazırlama} & \textbf{Değerlendirme} \\[4pt]
+\midrule
+\textcite{koeshidayatullah2020} & Görüntü parçası veya tek bir bileşen & Kırpma veya kutuyla işaretleme & Görüntü düzeyinde beş eğitim--test ayrımı \\[5pt]
+\textcite{wang2023fasterrcnn} & Ooid & Tek nikolde ooidlerin kutuyla işaretlenmesi & Mikrograf düzeyinde rastgele ayrım \\[5pt]
+\textcite{liu2020} & Fosil veya karbonat tanesi & Tek tek kırpılan görüntüler & Görüntü düzeyinde rastgele ayrım \\[5pt]
+\textcite{carlsson2022} & Radyolarya & Kenar boşluklarının ve komşu parçacıkların giderilmesi & Aynı 22 örnekte düzeltme öncesi ve sonrası tahminler \\[5pt]
+\textcite{chacon2025lithos} & Mineral tanesi & Tek ve çift nikolde sabit boyutlu pencere & Kesit düzeyinde iki katlı çapraz doğrulama \\[5pt]
+\textcite{basso2025presalt} & İnce kesit (fasiyes) & Tek ve çift nikolde kayaç alanının seçimi & Bağımsız bir kuyudan alınan 200 kesitte ek sınama \\[5pt]
+\textcite{pireslima2020} & Mikrograf (mikrofasiyes) & Farklı laboratuvarlarda hazırlanan kesitler & İkinci bir formasyonu da kapsayan dış veri kümesi \\[5pt]
+\textcite{muradi2026ubmk} (UBMK) & Karbonat tanesi & Tane merkezinden alınan maskeli $96\times96$ piksellik patch & Sınıf oranları korunarak tane düzeyinde rastgele ayrım \\[4pt]
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+\section{Literatürün Değerlendirilmesi ve Çalışmanın Kapsamı}
 \label{sec:lit_bosluk}
+
+Karbonat ince kesitlerinde ooidlerin yeri belirlenebilmekte, tek tek ayrılan taneler de türlerine göre sınıflandırılabilmektedir \parencite{wang2023fasterrcnn,liu2020}. Ancak bir ooidi diğer bileşenlerden ayırmaya yetecek bir görüntü, korteksin bütünlüğünü değerlendirmeye yetmeyebilir. İncelenen çalışmalarda farklı kırpma yöntemleri aynı karbonat taneleri üzerinde sınırlı ölçüde karşılaştırılmıştır. Bu yüzden görüntü alanının seçiminden hangi tane türlerinin daha fazla etkilendiği henüz yeterince bilinmemektedir.
+
+Sınıf dağılımının dengesiz olduğu kesitlerde hangi tanelerin birbiriyle karıştırıldığı da önemlidir. Örneğin peloidlerin çok sayıda olduğu bir kesitte bunların küçük bir bölümünün intraklast olarak tanınması bile intraklast tahminlerinin güvenilirliğini düşürebilir. Sınıf ağırlıklarının recall ve precision üzerindeki etkileri farklı yönlerde olabildiğinden \parencite{panaiotis2026plankton}, özellikle seyrek sınıflarda bu iki ölçütü birlikte değerlendirmek gerekir.
+
+Petrografik ölçütlerin belirli bir sırayla uygulanması, sınıflandırmanın hangi ayrımda güçleştiğini izlemeye olanak verir. Öte yandan ilk aşamada yapılan bir hata, sonraki aşamalarda doğru sınıfın seçilmesini engelleyebilir \parencite{silla2011survey,sen2022hierarchical}. Bu nedenle hiyerarşik yapının sınıflandırma başarımını nasıl etkilediği ve hata analizine nasıl katkı sağladığı ayrı ayrı değerlendirilmelidir.
+
+Bu tez kapsamında daha önce yayımlanan UBMK bildirisinde, peloid, intraklast, sağlam ooid ve kırık ooidleri ayırt etmek için üç aşamalı bir model geliştirilmiştir \parencite{muradi2026ubmk}. Bildirideki tüm deneylerde her tanenin merkezinden sabit boyutlu bir görüntü alınmıştır. Bu tezde ise flat ve hiyerarşik modeller hem sabit boyutlu bir pencereden alınan hem de tanenin tamamını kapsayacak biçimde hazırlanan görüntüler üzerinde karşılaştırılmıştır. Ayrıca farklı eğitim yöntemlerinin seyrek sınıflara ilişkin tahminleri nasıl etkilediği ve her tane türünde hataların hangi karar aşamalarında ortaya çıktığı araştırılmıştır.

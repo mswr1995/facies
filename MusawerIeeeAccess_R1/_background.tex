@@ -26,7 +26,7 @@ Beyond increasing dataset size, several studies have explored architectural stra
 
 The motivation for hierarchical architectures is supported not only by carbonate-specific studies but also by a broader literature on hierarchical visual recognition. The theoretical case for hierarchical visual classification was established by \cite{yan2015hdcnn}, who showed that decomposing a flat multi-class problem into a tree of binary decisions improves performance when inter-class confusion concentrates among semantically related subgroups. \cite{zhang2024shn} extended this to rock image classification, showing that a hierarchical residual network outperforms flat ResNet baselines on datasets with overlapping textures. This study applies the same principle to carbonate grain taxonomy, where the branching structure follows the classification system used in practice by sedimentologists.
 
-Hierarchies do not necessarily reduce the number of errors. \cite{bertinetto2020mistakes} showed that class hierarchies mainly change which mistakes a model makes, making them less severe, rather than how many it makes. In remote sensing, \cite{sen2022hierarchical} found that a two-level cascaded classifier did not outperform a flat model, because errors made at the first level could not be corrected at the second.
+Hierarchies do not necessarily reduce the number of errors. \cite{bertinetto2020mistakes} showed that class hierarchies mainly change which mistakes a model makes, making them less severe, rather than how many it makes. %In remote sensing, \cite{sen2022hierarchical} found that a two-level cascaded classifier did not outperform a flat model, because errors made at the first level could not be corrected at the second.
 
 \cite{liudunham2023} provide a directly comparable recent benchmark, applying DenseNet121 to Dunham textures from the Hanifa Formation and achieving 89\% accuracy, with primary confusion between packstone and wackestone. This packstone--wackestone boundary is structurally analogous to the peloid--intraclast boundary in this study: both involve adjacent classes that share enough visual features to confound flat classifiers without explicit gradient management.
 
@@ -35,5 +35,26 @@ Hierarchies do not necessarily reduce the number of errors. \cite{bertinetto2020
 While hierarchical architectures address how classes are organised within a model, a complementary line of research focuses on modifying the learning process itself to better handle class imbalance. Focal Loss~\cite{lin2017focal} addresses class imbalance by down-weighting the gradient contribution of easy, well-classified examples and concentrating gradient updates on hard cases near the decision boundary. In geological imaging, \cite{dong2025} showed that Focal Loss integrated into a SENet-ConvNeXt architecture improved classification under class imbalance in rock thin sections. \cite{singh2023} demonstrated across medical imaging tasks that combining batch-balanced sampling with Focal Loss outperforms either strategy alone.
 
 A large body of work addresses learning from imbalanced classes; \cite{zhang2023longtail} group the methods into class re-balancing, information augmentation and module improvement. \cite{buda2018imbalance} compared remedies for convolutional networks and found that oversampling did not cause overfitting. Class-balanced loss \cite{cui2019classbalanced} weights each class by its effective number of samples, and LDAM \cite{cao2019ldam} enlarges the margin of rare classes and applies re-weighting only in a later training stage. \cite{kang2020decoupling} showed that representation learning and classifier balancing can be separated, and that re-balancing the classifier alone can match more complex methods. Logit adjustment \cite{menon2021logit} corrects the decision rule using the class frequencies, either after training or within the loss.
+
+
+Similar approaches have also been investigated
+in other domains, including remote sensing.
+\cite{sen2022hierarchical} evaluated a two-level
+hierarchical classifier for remote-sensing scene
+classification, finding that errors propagated
+between stages and that the hierarchical model
+did not outperform a flat classifier. Focal loss
+has been applied to imbalanced aerial-image
+labelling \cite{bai2022calibratedfocal}, while
+curriculum learning has been explored for
+remote-sensing image classification
+\cite{bhat2021cileanet}. 
+These studies suggest that hierarchical branching,
+loss-function adaptations, and curriculum-based
+training are relevant to remote-sensing tasks,
+although their effectiveness requires
+task-specific evaluation.
+
+
 
 Hierarchical and multi-task classification schemes have also been proposed to prevent majority-class gradient domination in structured learning problems. The two lines of work can be combined by applying a stage-specific Focal Loss at each node of a branching network, with $\alpha$ set independently for each head.

@@ -1,0 +1,90 @@
+{
+  "pixel_identical_patches_per_method": 2642,
+  "classes": {
+    "Peloid": {
+      "total": 2300,
+      "truncated": 290,
+      "percent": 12.608695652173912,
+      "seed42_total": 460,
+      "seed42_edge_contact": 60,
+      "seed42_truncated": 51,
+      "lost_at_least_pct": {
+        "1": 243,
+        "5": 187,
+        "10": 148
+      }
+    },
+    "Ooid": {
+      "total": 210,
+      "truncated": 104,
+      "percent": 49.523809523809526,
+      "seed42_total": 42,
+      "seed42_edge_contact": 26,
+      "seed42_truncated": 23,
+      "lost_at_least_pct": {
+        "1": 89,
+        "5": 72,
+        "10": 59
+      }
+    },
+    "Broken ooid": {
+      "total": 29,
+      "truncated": 20,
+      "percent": 68.96551724137932,
+      "seed42_total": 6,
+      "seed42_edge_contact": 5,
+      "seed42_truncated": 5,
+      "lost_at_least_pct": {
+        "1": 18,
+        "5": 12,
+        "10": 9
+      }
+    },
+    "Intraclast": {
+      "total": 103,
+      "truncated": 91,
+      "percent": 88.3495145631068,
+      "seed42_total": 21,
+      "seed42_edge_contact": 19,
+      "seed42_truncated": 19,
+      "lost_at_least_pct": {
+        "1": 82,
+        "5": 70,
+        "10": 63
+      }
+    }
+  },
+  "development_ooids": {
+    "contained": {
+      "pairs": 212,
+      "distinct_grains": 97,
+      "centroid_correct": 202,
+      "whole_correct": 206,
+      "corrected": 6,
+      "newly_wrong": 2,
+      "previous_labels": {
+        "Peloid": 6
+      },
+      "centroid_recall": 95.28301886792453,
+      "whole_recall": 97.16981132075472,
+      "delta_pp": 1.8867924528301887
+    },
+    "truncated": {
+      "pairs": 208,
+      "distinct_grains": 89,
+      "centroid_correct": 163,
+      "whole_correct": 186,
+      "corrected": 27,
+      "newly_wrong": 4,
+      "previous_labels": {
+        "Intraclast": 16,
+        "Peloid": 8,
+        "Broken ooid": 3
+      },
+      "centroid_recall": 78.36538461538461,
+      "whole_recall": 89.42307692307692,
+      "delta_pp": 11.057692307692308
+    }
+  },
+  "distinct_ooids": 186
+}

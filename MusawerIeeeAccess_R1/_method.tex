@@ -11,7 +11,7 @@ The dataset used in this study comprises 18 micrographs derived from thin sectio
 %\subsection{Grain Classification Criteria}
 
 
-Based on these established petrographic criteria, four grain classes were considered in this study: peloids, intraclasts, ooids, and broken ooids. Their principal morphological and textural characteristics are described below, followed by the grain types excluded from the analysis.
+Based on these established petrographic criteria, four grain classes were considered in this study: peloids, intraclasts, ooids, and broken ooids. Their principal morphological and textural characteristics are described below.
 
 %The grain classes used in this study were defined according to standard carbonate petrographic criteria following \cite{bathurst1971} and \cite{flugel2010}. The four target classes are described below, followed by the grain types excluded from the analysis.
 
@@ -92,10 +92,12 @@ Broken ooid  &    29   &  1.1 \\
 
 Figure~\ref{fig:pipeline} illustrates the data preparation pipeline from raw micrograph to labelled grain patch. For each grain, a square region is cropped around the bounding box of its annotated polygon, with a side 10\% longer than the longest side of the box, so that the whole grain is included. The crop is resized to 96$\times$96 pixels. Pixels outside the grain polygon are set to zero, which removes the surrounding cement or matrix, and crops that extend beyond the image edge are padded with zeros. For comparison, a centroid-based cropping strategy was also evaluated, in which a fixed 96×96-pixel window was extracted around each grain centroid without resizing. As seen in Figure~\ref{fig:patch_comparison}, this approach resulted in partial truncation of 90\% of the intraclasts, 62\% of the ooids, and 13\% of the peloids. In the whole-grain cropping approach, each extracted patch is resized to 96×96 pixels, meaning that the absolute grain dimensions are not explicitly preserved in the network input. Furthermore, the source micrographs were acquired at different spatial resolutions, ranging from 0.28 to 1.54 pixels per $\mu$m. Consequently, grains of the same physical size may occupy different numbers of pixels in the original micrographs.
 
+Figure~\ref{fig:patches} shows representative grain patches for each class. The visual similarity between peloids and the more diagenetically altered ooid and intraclast examples is apparent even from brief inspection. These processed grain patches constitute the inputs to the hierarchical classification framework described in the following section.
+
 
 The 2,642 grains were divided into training (60\%), validation (20\%) and test (20\%) subsets by stratified random sampling, so that class proportions are preserved in each subset. Each test set contains 529 grains (460 peloids, 42 ooids, 21 intraclasts and 6 broken ooids). Because a single split gives very uncertain estimates for the rare classes, this procedure was repeated with ten different random seeds, and all comparisons are made over these ten development splits. The final model was then evaluated once on ten further splits, generated in the same way, that had not been used before. A single split made with random seed 42 was used in preliminary experiments and is referred to as the seed-42 split. In every run, the checkpoint was selected by validation balanced accuracy, and the test set was used only for the final evaluation.
 
-Figure~\ref{fig:patches} shows representative grain patches for each class. The visual similarity between peloids and the more diagenetically altered ooid and intraclast examples is apparent even from brief inspection. These processed grain patches constitute the inputs to the hierarchical classification framework described in the following section.
+
 
 \begin{figure}[t]
 \centering
@@ -161,7 +163,7 @@ p_i^{(s)} = \sigma\!\left(MLP^{(s)}(h_i)\right), \quad s \in \{1,2,3\}
 \end{figure}
 
 
-\subsection{Training Strategy}
+\subsection{Training and Inference Strategies}
 
 \subsubsection{Class-Weighted Loss}
 Each grain is weighted by the inverse frequency of its class in the training set, $w_c = N / (4\,n_c)$, where $N$ is the number of training grains and $n_c$ the number of training grains of class $c$. Each head is trained with binary cross-entropy on the grains that reach it: Stage~1 on all grains, Stage~2 on non-peloid grains and Stage~3 on ooid-like grains. The loss of a head is the weighted mean over these grains,
@@ -170,19 +172,15 @@ Each grain is weighted by the inverse frequency of its class in the training set
 \end{equation}
 and the three head losses are summed with equal weight. All heads and the backbone are trained together from the first epoch, with batches drawn by shuffling the training set.
 
-\subsubsection{Alternative Training Strategies}
-\label{sec:alternatives}
-Three further strategies were tested and compared with the class-weighted loss in Section~\ref{sec:res}.
-
-\textit{Stage-wise focal loss:} Focal Loss \cite{lin2017focal} down-weights well-classified examples. We used $\gamma = 2$ and a separate $\alpha$ for each head: 0.25 for Stage~1, 0.50 for Stage~2 and 0.75 for Stage~3, applied to the intact-ooid class.
+\subsubsection{Stage-wise focal loss:} Focal Loss \cite{lin2017focal} down-weights well-classified examples. We used $\gamma = 2$ and a separate $\alpha$ for each head: 0.25 for Stage~1, 0.50 for Stage~2 and 0.75 for Stage~3, applied to the intact-ooid class.
 
 \begin{equation}
 \mathcal{L}_{FL}(p_t) = -\alpha_t (1-p_t)^{\gamma} \log(p_t)
 \end{equation}
 
-\textit{Batch-level oversampling.} Each batch of 32 grains was composed of 16 peloids, 8 intraclasts and 8 ooid-like grains, and each broken ooid was repeated $K$ times within the ooid-like pool. Intraclasts are therefore also oversampled: they make up 25\% of each batch but 3.9\% of the data. The number of batches per epoch follows from the pool sizes and grows with $K$ (12 batches for $K=1$, 27 for $K=15$ and 43 for $K=30$). We tested $K = 1, 5, 10, 15, 20$ and $30$, both with this natural epoch length and with a fixed length of 27 batches per epoch, so that the effect of $K$ can be separated from the number of training steps.
+\subsubsection{Batch-level oversampling.} Each batch of 32 grains was composed of 16 peloids, 8 intraclasts and 8 ooid-like grains, and each broken ooid was repeated $K$ times within the ooid-like pool. Intraclasts are therefore also oversampled: they make up 25\% of each batch but 3.9\% of the data. The number of batches per epoch follows from the pool sizes and grows with $K$ (12 batches for $K=1$, 27 for $K=15$ and 43 for $K=30$). We tested $K = 1, 5, 10, 15, 20$ and $30$, both with this natural epoch length and with a fixed length of 27 batches per epoch, so that the effect of $K$ can be separated from the number of training steps.
 
-\textit{Four-phase curriculum.} Training was divided into four phases: (1) 10 epochs with the backbone frozen and all heads trained (learning rate $10^{-3}$); (2) 15 epochs training the backbone and the Stage~1 head ($10^{-4}$); (3) 15 epochs training the backbone and the Stage~2 and Stage~3 heads ($10^{-4}$); (4) 10 epochs training all parameters ($10^{-5}$). We compared the full schedule with joint training and with four schedules that each leave out one phase.
+\subsubsection{Four-phase curriculum.} Training was divided into four phases: (1) 10 epochs with the backbone frozen and all heads trained (learning rate $10^{-3}$); (2) 15 epochs training the backbone and the Stage~1 head ($10^{-4}$); (3) 15 epochs training the backbone and the Stage~2 and Stage~3 heads ($10^{-4}$); (4) 10 epochs training all parameters ($10^{-5}$). We compared the full schedule with joint training and with four schedules that each leave out one phase.
 
 
 \subsubsection{Inference-Time Augmentation}
@@ -200,6 +198,28 @@ Orientation averaging is reasonable here because grain images do not have a cano
 \subsubsection{Baselines}
 Flat ResNet-18 models with a single four-class output were trained with the same backbone, augmentations and optimiser, using (a) cross-entropy, (b) class-weighted cross-entropy with the weights $w_c$ above, (c) focal loss, (d) cross-entropy with the batch-level oversampling described above, and (e) focal loss with oversampling. SMOTE \cite{chawla2002smote} creates synthetic examples by interpolating between neighbouring examples, which is not meaningful for raw image pixels. It was therefore applied to the 512-dimensional features of the trained flat model, followed by a logistic-regression classifier.
 
+\begin{table*}[!b]
+\centering
+\caption{Flat baselines and the hierarchical model with centroid patches. Mean $\pm$ standard deviation over the ten development splits. $p$: paired Wilcoxon test of BA against the hierarchical model trained with focal loss, oversampling and the curriculum.}
+\label{tab:baselines1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Model} & \textbf{Loss and training} & \textbf{BA} & \textbf{Macro-F1} & \textbf{Peloid} & \textbf{Ooid} & \textbf{Broken ooid} & \textbf{Intraclast} & $\boldsymbol{p}$ \\
+\midrule
+Flat & Cross-entropy & 73.8 $\pm$ 9.4 & \textbf{74.7} $\pm$ 8.3 & 98.0 $\pm$ 1.0 & 83.1 $\pm$ 7.2 & 58.3 $\pm$ 26.4 & 55.7 $\pm$ 12.9 & 0.19 \\
+Flat & Class-weighted cross-entropy & 80.5 $\pm$ 4.7 & 66.8 $\pm$ 8.3 & 89.3 $\pm$ 5.1 & 82.9 $\pm$ 7.9 & \textbf{70.0} $\pm$ 15.3 & \textbf{80.0} $\pm$ 7.0 & 0.037 \\
+Flat & Focal loss & 71.1 $\pm$ 8.8 & 72.7 $\pm$ 7.3 & \textbf{98.1} $\pm$ 0.8 & 82.1 $\pm$ 8.9 & 55.0 $\pm$ 27.3 & 49.0 $\pm$ 14.4 & 0.027 \\
+Flat & Cross-entropy + oversampling & 77.4 $\pm$ 6.2 & 71.2 $\pm$ 6.9 & 94.4 $\pm$ 2.9 & 80.0 $\pm$ 10.5 & 61.7 $\pm$ 13.7 & 73.3 $\pm$ 20.0 & 0.70 \\
+Flat & Focal loss + oversampling & 75.4 $\pm$ 7.1 & 66.7 $\pm$ 7.1 & 91.9 $\pm$ 3.8 & 77.9 $\pm$ 11.7 & 61.7 $\pm$ 23.6 & 70.0 $\pm$ 11.2 & 0.70 \\
+Flat & SMOTE on features + logistic regression & 72.8 $\pm$ 7.2 & \textbf{74.7} $\pm$ 6.0 & 97.9 $\pm$ 0.8 & 85.7 $\pm$ 5.3 & 58.3 $\pm$ 18.0 & 49.0 $\pm$ 16.7 & 0.11 \\
+Hierarchical & Focal + 15$\times$ oversampling + curriculum & 76.2 $\pm$ 4.8 & 67.5 $\pm$ 5.1 & 92.1 $\pm$ 2.9 & 80.5 $\pm$ 10.5 & 60.0 $\pm$ 17.9 & 72.4 $\pm$ 10.5 & -- \\
+Hierarchical & Class-weighted BCE & \textbf{80.7} $\pm$ 5.1 & 68.9 $\pm$ 5.7 & 90.6 $\pm$ 3.3 & \textbf{86.9} $\pm$ 6.0 & 68.3 $\pm$ 18.3 & 77.1 $\pm$ 9.7 & 0.049 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
 \subsubsection{Grad-CAM}
 To see which parts of a grain the model uses, Grad-CAM \cite{selvaraju2017gradcam} maps were computed at the third residual block of the backbone ($6\times6$ grid, upsampled to $96\times96$) for the logit of the head that made the deciding call for each grain.
 
@@ -207,7 +227,7 @@ To see which parts of a grain the model uses, Grad-CAM \cite{selvaraju2017gradca
 
 All models were implemented in PyTorch \cite{paszke2019pytorch}. Training was performed on an Apple M4 computer using the PyTorch MPS backend. Training on this backend is not exactly repeatable: two runs with the same settings can differ by about two points of balanced accuracy, which is one reason why results are reported as means over splits. The AdamW optimiser \cite{loshchilov2019adamw} was used with a learning rate of $1\times10^{-4}$ and a weight decay of $1\times10^{-4}$; the learning rate was halved when the validation balanced accuracy had not improved for five epochs. Models were trained for 50 epochs. Each classification head comprises two linear layers (512$\to$128 and 128$\to$1) with biases, totalling 65,793 parameters per head. The full model contains approximately 11.4 million parameters, including the 11.2 million-parameter shared ResNet-18 backbone.
 
-Training used a batch size of 32. Final class assignment used hard hierarchical routing with fixed thresholds of 0.5 at all three heads. Thus, grains with $p^{(1)}>0.5$ were classified as peloid; among the remaining grains, those with $p^{(2)}<0.5$ were classified as intraclast; and among ooid-like grains, $p^{(3)}>0.5$ gave ooid while $p^{(3)}\leq0.5$ gave broken ooid. Training augmentations comprised random 90° rotations and horizontal and vertical flips, followed, with probability 0.4, by either a brightness and contrast change (up to $\pm$15\%) or a hue, saturation and value shift (up to 8, 15 and 15 units), and ImageNet normalisation. Thresholds tuned on the validation set were tested as an alternative to the fixed value of 0.5 (Section~\ref{sec:res_thresholds}).
+Training used a batch size of 32. Final class assignment used hard hierarchical routing with fixed thresholds of 0.5 at all three heads. Thus, grains with $p^{(1)}>0.5$ were classified as peloid; among the remaining grains, those with $p^{(2)}<0.5$ were classified as intraclast; and among ooid-like grains, $p^{(3)}>0.5$ gave ooid while $p^{(3)}\leq0.5$ gave broken ooid. Training augmentations comprised random 90° rotations and horizontal and vertical flips, followed, with probability 0.4, by either a brightness and contrast change (up to $\pm$15\%) or a hue, saturation and value shift (up to 8, 15 and 15 units), and ImageNet normalisation. Thresholds tuned on the validation set were tested as an alternative to the fixed value of 0.5.
 
 \subsubsection{Evaluation Metrics}
 
@@ -216,5 +236,5 @@ Overall accuracy is misleading at this level of class imbalance: a model predict
 \text{Balanced Accuracy} = \frac{1}{4}\sum_{c=1}^{4} \frac{TP_c}{TP_c + FN_c}
 \end{equation}
 
-This gives equal weight to each class regardless of its size, which matches the aim of recognising the rare grain types. Overall accuracy and macro-F1, the mean of the per-class F1 scores, are also reported; unlike balanced accuracy, macro-F1 also penalises false positives of the rare classes. Results are given as mean $\pm$ standard deviation over the ten splits. Two models are compared with the paired Wilcoxon signed-rank test on their ten per-split values. For counts on a single test set, such as its six broken ooids, the 95\% Wilson confidence interval is given.
+This gives equal weight to each class regardless of its size, which matches the aim of recognising the rare grain types. Overall accuracy and macro-F1, the mean of the per-class F1 scores, are also reported; unlike balanced accuracy, macro-F1 also penalises false positives of the rare classes. Results are given as mean $\pm$ standard deviation over the ten splits. Two models are compared with the paired Wilcoxon signed-rank test on their ten per-split values. %For counts on a single test set, such as its six broken ooids, the 95\% Wilson confidence interval is given.
 

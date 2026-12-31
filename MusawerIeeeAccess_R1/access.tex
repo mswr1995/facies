@@ -8,10 +8,10 @@
 \usepackage{comment}
 \usepackage{subcaption}
 \usepackage{booktabs}
-
-
-
 \usepackage{bm}
+\usepackage{stfloats}
+
+
 \makeatletter
 \AtBeginDocument{\DeclareMathVersion{bold}
 \SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
@@ -52,7 +52,10 @@
 
 
 \begin{abstract}
-Accurate classification of carbonate grains in petrographic thin-section images is difficult because grain types look alike, annotated data are scarce and the classes are severely imbalanced. This study classifies four carbonate grain types (peloids, ooids, intraclasts and broken ooids) in 2,642 annotated grains from 18 micrographs of the Mupe Member (Purbeck Limestone Group, Dorset, UK), where peloids make up 87.1\% of the grains and broken ooids only 1.1\%. The model is an ImageNet-pretrained ResNet-18 with three binary classification heads arranged according to the geological grain taxonomy. Every design choice was evaluated over ten repeated stratified splits with paired statistical tests. Cropping each grain patch around the whole grain, instead of a fixed window around its centre, increased balanced accuracy by two to three points. Common remedies for class imbalance, namely focal loss, different oversampling factors and a staged training curriculum, gave no measurable gain over a class-weighted loss with joint training. The hierarchical model performed as well as a flat classifier trained in the same way, and its errors can be traced to a single decision. On ten further splits that were not used during development, the model reached 80.3 $\pm$ 5.7\% balanced accuracy, compared with 75.0 $\pm$ 6.3\% for the same network trained with focal loss, oversampling and a staged curriculum. Macro-F1 did not improve, because the higher recall of the rare classes came with more peloids predicted as intraclasts. These errors were concentrated in the micrographs taken at the highest resolution. Broken-ooid recall remained uncertain (60 $\pm$ 27\%), as only 29 broken ooids are available.
+Accurate classification of carbonate grains in petrographic thin-section images is difficult because grain types look alike, annotated data are scarce and the classes are severely imbalanced. This study classifies four carbonate grain types (peloids, ooids, intraclasts and broken ooids) in 2,642 annotated grains from 18 micrographs of the Mupe Member (Purbeck Limestone Group, Dorset, UK), where peloids make up 87.1\% of the grains and broken ooids only 1.1\%. The model is an ImageNet-pretrained ResNet-18 with three binary classification heads arranged according to the geological grain taxonomy. Every design choice was evaluated over ten repeated stratified splits with paired statistical tests. Cropping each grain patch around the whole grain, instead of a fixed window around its centre, increased balanced accuracy by approximately three percentage points. Common remedies for class imbalance, namely focal loss, different oversampling factors and a staged training curriculum, gave no measurable gain over a class-weighted loss with joint training. The hierarchical model performed as well as a flat classifier trained in the same way, and its errors can be traced to a single decision. On ten further splits that were not used during development, the model reached 80.3 $\pm$ 5.7\% balanced accuracy, compared with 75.0 $\pm$ 6.3\% for the same network trained with focal loss, oversampling and a staged curriculum. 
+Macro-F1 increased only slightly, from 65.8\% to
+66.8\%, as improved minority-class recall was
+accompanied by low precision for the rare classes. These errors were concentrated in the micrographs taken at the highest resolution. Broken-ooid recall remained uncertain (60 $\pm$ 27\%), as only 29 broken ooids are available.
 \end{abstract}
 
 \begin{keywords}

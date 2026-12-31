@@ -104,19 +104,19 @@
 
 % ====================== Karar kuralı ======================
 \node[soru] (q1) at (2.8,-7.75) {$p^{(1)}\!>\!0{,}5$};
-\node[soru] (q2) at (7.4,-7.75) {$p^{(2)}\!\leq\!0{,}5$};
+\node[soru] (q2) at (7.4,-7.75) {$p^{(2)}\!>\!0{,}5$};
 \node[soru] (q3) at (12.0,-7.75) {$p^{(3)}\!>\!0{,}5$};
 \foreach \n in {1,2,3} \draw[karar] (c\n) -- (q\n);
-\draw[karar] (q1) -- node[above, font=\tiny] {hayır} (q2);
-\draw[karar] (q2) -- node[above, font=\tiny] {hayır} (q3);
+\draw[karar] (q1) -- node[above, font=\scriptsize] {hayır} (q2);
+\draw[karar] (q2) -- node[above, font=\scriptsize] {evet} (q3);
 \node[sinif] (s1) at (2.8,-9.1) {Peloid};
 \node[sinif] (s2) at (7.4,-9.1) {İntraklast};
-\node[sinif] (s3) at (12.0,-9.1) {Ooid};
+\node[sinif] (s3) at (12.0,-9.1) {Sağlam ooid};
 \node[sinif] (s4) at (14.6,-7.75) {Kırık ooid};
-\draw[karar] (q1) -- node[right, font=\tiny] {evet} (s1);
-\draw[karar] (q2) -- node[right, font=\tiny] {evet} (s2);
-\draw[karar] (q3) -- node[right, font=\tiny] {evet} (s3);
-\draw[karar] (q3) -- node[above, font=\tiny] {hayır} (s4);
+\draw[karar] (q1) -- node[right, font=\scriptsize] {evet} (s1);
+\draw[karar] (q2) -- node[right, font=\scriptsize] {hayır} (s2);
+\draw[karar] (q3) -- node[right, font=\scriptsize] {evet} (s3);
+\draw[karar] (q3) -- node[above, font=\scriptsize] {hayır} (s4);
 
 % lejant
 \draw[ok] (0.2,-10.05) -- ++(0.7,0) node[right, font=\scriptsize] {öznitelik akışı};

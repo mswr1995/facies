@@ -74,7 +74,7 @@ Bir mikrografta iç yapının seçilememesi, tek başına mikritleşmenin kanıt
 
 \section{Sayısal Görüntülerde Tanelerin Tanımlanması}
 
-\subsection{Görüntü Çözünürlüğü ve Ölçek}
+\subsection{Uzamsal Çözünürlük ve Ölçek}
 
 Mikroskopta görülen alan sayısal ortama aktarılırken düzenli aralıklarla örneklenir. Görüntünün en küçük birimi olan piksel, renkli bir mikrografta kırmızı, yeşil ve mavi kanallara ait üç değerle temsil edilebilir. Yan yana gelen pikseller arasındaki renk ve parlaklık değişimleri, tanenin çevresini ya da bir ooidin korteksindeki ince katmanları izlemeyi sağlar.
 
@@ -94,7 +94,7 @@ Görüntünün birim uzunluk başına kaç pikselle örneklendiği ile mikroskob
 \subsection{Tane Sınırlarının Belirlenmesi ve Segmentasyon}
 \label{sec:gb_sam}
 
-Tek bir ooidin göründüğü bir görüntü parçasına (patch) “ooid” etiketi verilmesi bir sınıflandırma işlemidir. Mikrograftaki her ooidin yerinin bir dikdörtgenle işaretlenmesi ise nesne tespiti kapsamına girer. Tanenin alanı ya da çevre uzunluğu ölçülecekse dikdörtgenin içinde hangi piksellerin taneye ait olduğunun da belirlenmesi gerekir. Görüntüyü bu biçimde bölgelere ayırma işlemine segmentasyon denir (Şekil~\ref{fig:g_gorev}) \parencite{koeshidayatullah2020,kirillov2023sam}.
+Tek bir ooid içeren görüntü parçasına (patch) “ooid” etiketi verilmesi bir sınıflandırma işlemidir. Mikrograftaki her ooidin yerinin bir dikdörtgenle işaretlenmesi ise nesne tespiti kapsamına girer. Tanenin alanı ya da çevre uzunluğu ölçülecekse dikdörtgenin içinde hangi piksellerin taneye ait olduğunun da belirlenmesi gerekir. Görüntüyü bu biçimde bölgelere ayırma işlemine segmentasyon denir (Şekil~\ref{fig:g_gorev}) \parencite{koeshidayatullah2020,kirillov2023sam}.
 
 \begin{figure}[!ht]
 \centering
@@ -133,7 +133,7 @@ Modelin öğrendiği ayrımları daha önce karşılaşmadığı örneklere de u
 
 Evrişimli sinir ağlarında (\textit{convolutional neural networks}, CNN) bir filtre, görüntünün küçük bir bölgesindeki piksel değerlerini karşılık gelen ağırlıklarla çarpıp toplar. Filtre görüntü üzerinde kaydırıldıkça her konumda elde edilen değerler bir öznitelik haritası oluşturur. Filtrenin ağırlıkları eğitim sırasında öğrenilir \parencite{goodfellow2016deep}.
 
-Aynı görüntüde farklı filtreler renk ve parlaklık değişimlerine farklı düzeylerde yanıt verir. Örneğin koyu renkli bir taneyle açık renkli çimento arasındaki sınır, kenar geçişlerine duyarlı bir filtrenin öznitelik haritasında belirginleşebilir.
+Her filtre, aynı görüntüdeki renk ve parlaklık değişimlerine farklı bir yanıt verebilir. Örneğin koyu renkli bir taneyle açık renkli çimento arasındaki sınır, kenar geçişlerine duyarlı bir filtrenin öznitelik haritasında belirginleşebilir.
 
 Bir evrişim katmanında her filtrenin ürettiği harita, çıkıştaki bir kanalı oluşturur. Bu haritalara uygulanan ReLU (\textit{rectified linear unit}) fonksiyonu negatif değerleri sıfırlar, pozitif değerleri korur. Bu tür doğrusal olmayan işlemler, ardışık katmanların daha karmaşık örüntüleri temsil edebilmesine olanak verir \parencite{goodfellow2016deep}.
 
@@ -163,7 +163,7 @@ Bir ağa yeni katmanlar eklemek, eğitim örnekleri üzerindeki hatayı her zama
 
 Bir ağın görüntülerdeki kenar ve renk geçişlerini öğrenebilmesi için bütün eğitim görüntülerinin aynı uygulama alanından gelmesi gerekmez. \textcite{yosinski2014transfer}, ilk katmanlarda öğrenilen özniteliklerin farklı görevlerde de kullanılabildiğini, son katmanlara doğru ise öğrenilen özelliklerin kaynak göreve daha fazla bağımlı hâle geldiğini göstermiştir.
 
-Transfer öğrenmesinde daha önce başka bir görev için eğitilmiş ağın ağırlıkları yeni görevde başlangıç değerleri olarak kullanılır. Örneğin ImageNet gibi çok sayıda nesne kategorisi içeren bir veri setiyle eğitilmiş ağın sınıflandırma katmanı, hedef tane sınıflarına uygun bir katmanla değiştirilebilir \parencite{russakovsky2015imagenet,yosinski2014transfer}. Önceden eğitilmiş katmanların ağırlıkları sabit tutulduğunda yalnızca yeni sınıflandırıcı eğitilir. Bu katmanların bir bölümü ya da tamamı yeni görüntülerle güncellendiğinde ise öznitelik çıkarıcı da yeni göreve uyarlanır. Bu işleme ince ayar (\textit{fine-tuning}) denir.
+Transfer öğrenmesinde yeni görev için eğitime, ağın önceki görevde öğrendiği ağırlıklarla başlanır. Örneğin ImageNet gibi çok sayıda nesne kategorisi içeren bir veri kümesiyle eğitilmiş ağın sınıflandırma katmanı, hedef tane sınıflarına uygun bir katmanla değiştirilebilir \parencite{russakovsky2015imagenet,yosinski2014transfer}. Önceden eğitilmiş katmanların ağırlıkları sabit tutulduğunda yalnızca yeni sınıflandırıcı eğitilir. Bu katmanların bir bölümü ya da tamamı yeni görüntülerle güncellendiğinde ise öznitelik çıkarıcı da yeni göreve uyarlanır. Bu işleme ince ayar (\textit{fine-tuning}) denir.
 
 \subsection{Model Eğitimi ve Genelleme}
 \label{sec:gb_kayip}
@@ -213,7 +213,7 @@ Sınıf ağırlıklandırmasında seyrek sınıftaki her örneğin kaybı daha b
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=.98\textwidth]{sekiller/g_agirlik.pdf}
-\caption[Sınıf ağırlıklandırması ve oversampling]{Altı peloid (P) ve iki intraklast (İ) içeren temsili eğitim kümesi. Numaralar tane kimliklerini, kesikli çizgiler tekrarlanan örnekleri gösterir. Her peloidin kayıp ağırlığı birdir}
+\caption[Sınıf ağırlıklandırması ve oversampling]{Altı peloid (P) ve iki intraklast (İ) içeren temsili eğitim kümesi. Numaralar farklı taneleri, kesikli çizgiler tekrarlanan örnekleri gösterir. Her peloidin kayıp ağırlığı birdir}
 \label{fig:g_agirlik}
 \end{figure}
 
@@ -258,7 +258,7 @@ Toplam & 20 & 80 & 100 \\
 \end{tabular}
 \end{table}
 
-Model, 10 intraklastın sekizini doğru sınıflandırmış ve bu sınıfta \%80 recall değerine ulaşmıştır. Ancak intraklast olarak sınıflandırılan 20 tanenin yalnızca sekizi gerçekten intraklast olduğundan precision \%40'tır. Her iki oranın payı aynıdır. Paydayı recall için uzmanın, precision için modelin intraklast olarak sınıflandırdığı tanelerin sayısı oluşturur.
+Uzmanın intraklast olarak işaretlediği 10 taneden sekizini model de doğru tanımıştır (recall \%80). Modelin intraklast olarak sınıflandırdığı 20 taneden ise yalnızca sekizi uzman etiketiyle uyuşmaktadır (precision \%40).
 
 İntraklastlar pozitif sınıf kabul edildiğinde sekiz doğru pozitif ve iki yanlış negatif tahmin vardır. Diğer 90 taneye ait tahminlerin 78'i doğru negatif, 12'si yanlış pozitiftir. Seyrek sınıflarda az sayıda yanlış pozitif tahmin bile precision değerini önemli ölçüde düşürebilir \parencite{saito2015precision}.
 

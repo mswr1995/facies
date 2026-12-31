@@ -69,6 +69,7 @@ TABLE_TITLES = {
     'b_esik': 'Doğrulama kümelerinde seçilen karar eşikleri ve test başarımı',
     'b_patch': 'Centroid ve whole-grain patch yöntemlerinin karşılaştırılması',
     'b_ilktablo':'İlk test kümesinde sınıflandırma başarımı',
+    'b_seyrek': 'Kırık ooid ve intraklastlarda dört modelin recall ve precision değerleri',
     'b_nihai': 'Nihai değerlendirmede dört modelin başarımı',
 }
 
@@ -178,6 +179,30 @@ def test_cm(path):
     d = d.get('best', d)
     t = d['test_with_tta'] if 'test_with_tta' in d else d['test']['tta']
     return np.array(t['confusion_matrix'], float)
+
+
+def rare_class_table():
+    rows = []
+    for key, label in FI:
+        run = 'new' if key == 'final' else key
+        # Pool counts before dividing. Prediction totals vary between splits.
+        counts = sum(test_cm(f'results/r1/e9/{seed}/{run}.json') for seed in FIN)
+        assert np.array_equal(counts.sum(axis=1), [4600, 420, 60, 210])
+        values = []
+        for i in (2, 3):
+            tp = counts[i, i]
+            values.extend([n(100 * tp / counts[i].sum()), n(100 * tp / counts[:, i].sum())])
+        rows.append(' & '.join([label, *values]))
+    table('b_seyrek',
+          r'Kırık ooid ve intraklastlarda recall ve precision değerleri (\%). '
+          'Her model için on nihai test kümesindeki tahminler birleştirilmiştir',
+          'tab:b_seyrek', 'lcccc',
+          r'& \multicolumn{2}{c}{Kırık ooid} & \multicolumn{2}{c}{İntraklast} \\'
+          '\n' r'\cmidrule(lr){2-3}\cmidrule(lr){4-5}'
+          '\nModel & Recall & Precision & Recall & Precision', rows, wide=False)
+
+
+rare_class_table()
 
 
 def recall(path, seeds):
@@ -323,6 +348,10 @@ fig.legend(*axes[0].get_legend_handles_labels(),loc='lower center',frameon=False
 fig.tight_layout(rect=(0,.10,1,1))
 save(fig,'tekrar')
 
+# Refresh the clipping table from the independently verified paired predictions.
+from scripts.thesis_verify_crops import OUT as crop_results, write_table as write_crop_table
+write_crop_table(json.loads((crop_results / 'summary.json').read_text()))
+
 # Within-split changes of predictions on the same true ooids
 changes=np.zeros((4,4),int)
 for s in DEV:
@@ -374,12 +403,12 @@ for j,z in enumerate(Z):
         if actual==2: matrix[j,gids.index(gid)]=predicted
 assert np.array_equal(total,cm)
 print('broken: repeated, mixed, never tested',sum((matrix>=0).sum(0)>1),sum((matrix==2).any(0)&((matrix>=0)&(matrix!=2)).any(0)),sum((matrix<0).all(0)))
-fig,ax=plt.subplots(figsize=(8.6,3.65))
+fig,ax=plt.subplots(figsize=(8.6,4.0))
 for (i,j),v in np.ndenumerate(matrix):
     ax.add_patch(Rectangle((j-.5,i-.5),1,1,facecolor={-1:'#eef1f4',2:teal,1:rust,3:ink}[v],edgecolor='white',lw=1))
-    if v>=0: ax.text(j,i,{2:'K',1:'O',3:'İ'}[v],ha='center',va='center',color='white',fontsize=10)
-ax.set(xlim=(-.5,28.5),ylim=(9.5,-.5),ylabel='Seed',xlabel='Kırık ooid (tane numarası)')
-ax.set_xticks(range(29),gids,rotation=90,fontsize=9)
+    if v>=0: ax.text(j,i,{2:'K',1:'O',3:'İ'}[v],ha='center',va='center',color='white',fontsize=12)
+ax.set(xlim=(-.5,28.5),ylim=(9.5,-.5),ylabel='Veri ayrımı',xlabel='Kırık ooid (tane numarası)')
+ax.set_xticks(range(29),gids,rotation=90,fontsize=12)
 ax.set_yticks(range(10),[s[-3:] for s in FIN])
 ax.spines[:].set_visible(False)
 ax.tick_params(length=0)
@@ -406,13 +435,31 @@ fig.tight_layout()
 save(fig,'matris')
 
 errors=T['errors']
-fig,ax=plt.subplots(figsize=(7,3.3))
-for i,(k,lab) in enumerate(zip(['0.28','0.55--0.58','1.54'],['0,28','0,55–0,58','1,54'])):
-    for j,(key,label,color) in enumerate([('small','Ortancanın altında',teal),('large','Ortanca ve üzeri',ink)]):
-        value=errors[k][key]
-        ax.bar(i+(.18 if j else -.18),value,width=.34,color=color,label=label if i==0 else None)
-        ax.text(i+(.18 if j else -.18),value+1,n(value),ha='center')
-ax.set(ylim=(0,64),ylabel='Hata oranı (%)',xlabel='Uzamsal çözünürlük (piksel/µm)')
+# Each test appearance contributes once, including repeated grains across splits.
+groups = {key: [] for key in ('0.28', '0.55--0.58', '1.54')}
+for z in Z:
+    for gid, actual, pred in zip(z['grain_ids'], z['y'], route(z)):
+        if actual == 0:
+            g = geo[gid]
+            r = SOURCE_PX_PER_UM[g['image']]
+            key = '0.28' if r < .4 else '1.54' if r > 1 else '0.55--0.58'
+            groups[key].append((2*np.sqrt(g['area_px']/np.pi)/r, pred == 3))
+
+fig, ax = plt.subplots(figsize=(7, 3.8))
+for i, (k, observations) in enumerate(groups.items()):
+    diameter, wrong = np.array(observations).T
+    median = np.median(diameter)
+    assert np.isclose(median, errors[k]['median_diam_um'])
+    for j, (key, label, color) in enumerate([('small','Ortancanın altında',teal),
+                                              ('large','Ortanca ve üzeri',ink)]):
+        mask = diameter < median if j == 0 else diameter >= median
+        count = f'{mask.sum():,}'.replace(',', '.')
+        value = errors[k][key]
+        assert np.isclose(100*wrong[mask].mean(), value)
+        x = i + (.2 if j else -.2)
+        ax.bar(x, value, width=.37, color=color, label=label if i == 0 else None)
+        ax.text(x, value+1, n(value)+'\n'+f'(n={count})', ha='center', fontsize=11)
+ax.set(ylim=(0,70),ylabel='Hata oranı (%)',xlabel='Uzamsal çözünürlük (piksel/µm)')
 ax.set_xticks(range(3),['0,28','0,55–0,58','1,54'])
 ax.legend(frameon=False,loc='upper left')
 fig.tight_layout()
@@ -462,17 +509,23 @@ save(fig,'ornekler')
 
 if '--charts-only' not in sys.argv:
     ids,preds=seed42()
-    fig,axes=plt.subplots(2,6,figsize=(8.6,2.9),gridspec_kw={'height_ratios':[1,1.45]})
-    for j,gid in enumerate(ids):
-        show(axes[0,j],gid,False)
-        axes[0,j].set_title(str(gid))
-        ax=axes[1,j]
+    fig, axes = plt.subplots(2, 6, figsize=(8.6, 3.35), gridspec_kw={'height_ratios':[1, 1.56]})
+    for j, gid in enumerate(ids):
+        show(axes[0,j], gid, False)
+        axes[0,j].set_title(str(gid), fontsize=14, color=ink)
+        ax = axes[1,j]
         ax.axis('off')
-        for k,(*_,lab) in enumerate(first_models):
-            b=preds[k][j]
-            if j==0: ax.text(-.09,.92-.2*k,lab,ha='right',va='center',fontsize=11)
-            ax.text(.5,.92-.2*k,names[b],ha='center',va='center',color=teal if b==2 else rust,fontsize=11)
-    fig.subplots_adjust(hspace=.04,wspace=.05)
+        for k, (*_, lab) in enumerate(first_models):
+            b = preds[k][j]
+            y_pos = .9 - .2*k
+            if j == 0:
+                ax.text(-.09, y_pos, lab, ha='right', va='center', fontsize=13)
+            if b == 2:
+                ax.add_patch(Rectangle((0, y_pos-.09), 1, .18, fc='#def1ed', ec='none'))
+            ax.text(.5, y_pos, 'Sağlam ooid' if b == 1 else names[b], ha='center',
+                    va='center', color=teal if b == 2 else rust, fontsize=13,
+                    weight='bold' if b == 2 else 'normal')
+    fig.subplots_adjust(left=.01, right=.99, top=.9, bottom=.01, hspace=.04, wspace=.045)
     save(fig,'ilk')
     fig,axes=plt.subplots(4,4,figsize=(6.3,6.8))
     examples=cam_examples()

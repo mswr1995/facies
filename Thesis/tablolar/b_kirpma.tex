@@ -1,0 +1,17 @@
+% scripts/thesis_verify_crops.py
+\begin{table}[!ht]
+\centering
+\caption[Sağlam ooidlerin sabit pencereye sığma durumuna göre sınıflandırma başarımı]{Hiyerarşik modelin sağlam ooidleri doğru tanıma oranı. Her tahmin çifti aynı veri ayrımında aynı tanenin iki farklı yöntemle hazırlanan görüntülerine aittir. Fark, yuvarlanmamış oranlar üzerinden yüzde puan cinsinden hesaplanmıştır}
+\label{tab:b_kirpma}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& Tahmin & \multicolumn{2}{c}{Recall (\%)} & \\
+\cmidrule(lr){3-4}
+Sabit penceredeki görünüm & çifti sayısı & Centroid & Whole-grain & Fark \\
+\midrule
+Tanenin tamamı & 212 & 95,3 & 97,2 & +1,9 \\
+Tanenin bir bölümü & 208 & 78,4 & 89,4 & +11,1 \\
+\bottomrule
+\end{tabular}
+\end{table}

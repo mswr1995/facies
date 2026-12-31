@@ -13,9 +13,11 @@
 \label{fig:b_sam}
 \end{figure}
 
-Görüntünün sol üst bölümünde uzmanın ayrı ayrı işaretlediği bazı tanelerin sınırları SAM çıktısında seçilememektedir. Buna karşılık görüntünün orta bölümündeki kimi koyu renkli tanelerde iki yöntemle belirlenen sınırlar büyük ölçüde örtüşmektedir. Bu farklılık özellikle alan ve çevre uzunluğu gibi doğrudan tane sınırından hesaplanan ölçüleri etkiler.
+Görüntünün sol üst bölümünde uzmanın ayrı ayrı işaretlediği bazı tanelerin sınırları SAM çıktısında seçilememektedir. Buna karşılık görüntünün orta bölümündeki kimi koyu renkli tanelerde iki yöntemle belirlenen sınırlar büyük ölçüde örtüşmektedir.
 
-Ön çalışmada XGBoost özellikle ooid ve intraklast sınıflarında yanlış pozitif tahminler üretmiştir. Bu hataların ne kadarının sınırların belirlenmesinden, ne kadarının seçilen özniteliklerin ayırt ediciliğinden kaynaklandığını belirlemek mümkün olmamıştır. Ana çalışmada sınıflandırma başarımını segmentasyondan ayrı değerlendirebilmek için tüm modellere uzman tarafından sınırları çizilmiş taneler verilmiştir.
+Tane sınırının nereden geçtiği, alan ve çevre ölçülerinin yanı sıra renk ve doku özelliklerinin hangi piksellerden hesaplanacağını da belirler. Örneğin iki komşu tane tek bir maskede birleştiğinde, bu bölgeden çıkarılan öznitelikler her iki tanenin özelliklerini birlikte yansıtır.
+
+Ana çalışmada sınıflandırma başarımını segmentasyon hatalarından bağımsız olarak değerlendirebilmek için tüm modellerde uzmanın çizdiği tane sınırları esas alınmıştır. Böylece farklı görüntü hazırlama ve sınıflandırma yöntemleri aynı taneler üzerinde karşılaştırılmıştır.
 
 \section{İlk Sınıflandırma Deneyleri}
 \label{sec:b_exploratory}
@@ -29,11 +31,11 @@ Tablo~\ref{tab:b_ilktablo}'deki hiyerarşik modeller arasında en belirgin fark 
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=1\textwidth]{sekiller/b_ilk.pdf}
-\caption[İlk test kümesindeki altı kırık ooide ait tahminler]{İlk test kümesindeki kırık ooidlerin centroid patch görüntüleri ve Tablo~\ref{tab:b_ilktablo}'deki modellerin tahminleri. Üstteki numaralar tane kimlikleridir. Beyaz çubuklar 50~$\mu$m uzunluğu gösterir}
+\caption[İlk test kümesindeki altı kırık ooide ait tahminler]{İlk test kümesindeki kırık ooidlerin centroid patch görüntüleri ve Tablo~\ref{tab:b_ilktablo}'deki modellerin tahminleri. Görüntülerin üstünde tane numaraları yer alır. Doğru tahminler kalın yazıyla gösterilmiştir. Beyaz çubuklar 50~$\mu$m uzunluğu gösterir}
 \label{fig:b_ilk}
 \end{figure}
 
-Şekil~\ref{fig:b_ilk}'de 1837 numaralı taneyi bütün modellerin doğru tanıdığı görülmektedir. Hiyerarşik modeller 1836 numaralı taneyi ise sağlam ooid ya da intraklast olarak sınıflandırmıştır. Son iki satırdaki kırık ooid recall değerleri arasındaki 16,7 yüzde puanlık fark yalnızca 1184 numaralı tanenin sınıflandırılmasından kaynaklanmaktadır.
+Şekil~\ref{fig:b_ilk}'de 1837 numaralı taneyi bütün modellerin doğru tanıdığı görülmektedir. Hiyerarşik modeller 1836 numaralı taneyi ise sağlam ooid ya da intraklast olarak sınıflandırmıştır. Son iki satırda kırık ooidler için verilen recall değerleri arasındaki 16,7 yüzde puanlık fark, yalnızca 1184 numaralı taneye ilişkin tahminin değişmesinden kaynaklanmaktadır.
 
 İlk test kümesinde altı kırık ooidin tamamını tanıyan flat modelin bu sınıftaki recall değeri UBMK bildirisindeki tekrarlı deneylerde \%16,7 ile \%100 arasında değişmiştir \parencite{muradi2026ubmk}.
 
@@ -45,7 +47,7 @@ Geliştirme deneylerinde yöntemler aynı on veri ayrımında (seed 000--009) ka
 \subsection{Sınıf Dengesizliğine Yönelik Yöntemler}
 \label{sec:b_flat_hier}
 
-Sınıf ağırlıklarının etkisi en belirgin biçimde intraklastlarda görülmüştür. Centroid patch ile eğitilen flat modelde standart CE kullanıldığında intraklastların \%55,7'si doğru sınıflandırılırken ağırlıklı CE ile bu oran \%80,0'a çıkmıştır. Kırık ooidlerde de doğru tanınma oranı \%58,3'ten \%70,0'a yükselmiştir. Buna karşılık peloidlerde bu oran \%98,0'dan \%89,3'e gerilemiştir (Tablo~\ref{tab:b_baselines}).
+Sınıf ağırlıklarının etkisi en belirgin biçimde intraklastlarda görülmüştür. Centroid patch ile eğitilen flat modelde standart CE kullanıldığında intraklastların \%55,7'si doğru sınıflandırılırken ağırlıklı CE ile bu oran \%80,0'a çıkmıştır. Kırık ooidlerde de doğru tanınma oranı \%58,3'ten \%70,0'a yükselmiştir (Tablo~\ref{tab:b_baselines}). Buna karşılık peloidlerde bu oran \%98,0'dan \%89,3'e gerilemiştir.
 
 \input{tablolar/b_baselines.tex}
 
@@ -58,7 +60,7 @@ En yüksek macro-F1 değerine (\%74,7) standart CE ile eğitilen flat model ve S
 \subsection{Örnekleme Sıklığının Etkisi}
 \label{sec:b_oversampling}
 
-Kırık ooidlerin eğitim sırasında daha sık örneklenmesinin başarımı nasıl etkilediği, UBMK modelinde tekrar sayısı ($K$) değiştirilerek incelenmiştir. Bu deneyler ve eğitim planı karşılaştırmaları için model yeniden eğitilmiştir. $K=15$ için ortalama BA bu eğitimde \%74,6, Tablo~\ref{tab:b_baselines}'deki eğitimde ise \%76,2'dir. Aynı ayarlarla yinelenen eğitimlerde de benzer büyüklükte farklar gözlenmiştir (Bölüm~\ref{sec:y_uygulama}).
+Kırık ooidlerin örnekleme sıklığının başarıma etkisini incelemek için UBMK modelinde tekrar sayısı ($K$) değiştirilmiştir. Bu deneyler ve eğitim planlarının karşılaştırılması için model yeniden eğitilmiştir. $K=15$ için ortalama BA bu kez \%74,6 olarak hesaplanmıştır. Tablo~\ref{tab:b_baselines}'de yer alan önceki deneyde ise bu değer \%76,2'dir. Aynı koşullarda tekrarlanan eğitimlerde benzer büyüklükte farklar gözlenmiştir (Bölüm~\ref{sec:y_uygulama}).
 
 \begin{figure}[!ht]
 \centering
@@ -67,7 +69,7 @@ Kırık ooidlerin eğitim sırasında daha sık örneklenmesinin başarımı nas
 \label{fig:b_tekrar}
 \end{figure}
 
-Epoch başına batch sayısı 27'de tutulduğunda ortalama BA \%74,6 ile \%77,8 arasında değişmiştir. Kırık ooidlerin doğru tanınma oranı en yüksek değerine $K=20$ iken ulaşmış (\%68,3), ancak test kümeleri arasındaki standart sapma 24,2 yüzde puanı bulmuştur. Her iki deney dizisinde de tekrar sayısı arttıkça BA ya da kırık ooidlerin tanınma oranında düzenli bir artış görülmemiştir (Şekil~\ref{fig:b_tekrar}). Ayrıntılı sonuçlar Ek-A'da verilmiştir.
+Epoch başına batch sayısı 27'de tutulduğunda ortalama BA \%74,6 ile \%77,8 arasında değişmiştir. Kırık ooidlerin doğru tanınma oranı en yüksek değerine $K=20$ iken ulaşmış (\%68,3), ancak test kümeleri arasındaki standart sapma 24,2 yüzde puanı bulmuştur. Her iki deney dizisinde de tekrar sayısı arttıkça BA ya da kırık ooidlerin tanınma oranında düzenli bir artış görülmemiştir (Şekil~\ref{fig:b_tekrar}). Ayrıntılı sonuçlar Tablo~\ref{tab:b_oversampling}'de verilmiştir.
 
 \subsection{Eğitim Stratejilerinin Karşılaştırılması}
 \label{sec:b_curriculum}
@@ -81,16 +83,20 @@ Dört evreli planda \%74,6 olan ortalama BA, birlikte eğitimde \%78,2'ye yükse
 \subsection{Karar Eşiklerinin Etkisi}
 \label{sec:b_threshold}
 
-UBMK modelinde karar eşikleri doğrulama kümesine göre ayarlandığında ortalama BA \%76,2'den \%79,0'a yükselmiştir ($p=0{,}049$). Ancak seçilen eşikler doğrulama kümeleri arasında büyük farklılık göstermiş (Ek-A), on test kümesinin üçünde BA düşmüştür. Bu nedenle nihai değerlendirmede her üç aşamada da 0,5 eşiği korunmuştur.
+UBMK modelinde karar eşikleri doğrulama kümesine göre ayarlandığında ortalama BA \%76,2'den \%79,0'a yükselmiştir ($p=0{,}049$). Ancak seçilen eşikler doğrulama kümeleri arasında büyük farklılık göstermiştir (Tablo~\ref{tab:b_esik}). On test kümesinin üçünde BA düşmüştür. Bu nedenle nihai değerlendirmede her üç aşamada da 0,5 eşiği korunmuştur.
 
 \subsection{Patch Çıkarma Yönteminin Etkisi}
 \label{sec:b_patch}
 
-İki patch hazırlama yöntemi, sınıf ağırlıklarıyla eğitilen flat ve hiyerarşik modeller kullanılarak karşılaştırılmıştır (Tablo~\ref{tab:b_patch}). Whole-grain patch kullanımı BA değerini flat modelde \%80,5'ten \%83,9'a ($p=0{,}027$), hiyerarşik modelde ise \%80,7'den \%83,7'ye ($p=0{,}037$) yükseltmiştir. Artışın büyük bölümü ooid sınıfındaki iyileşmeden kaynaklanmıştır.
+İki patch hazırlama yöntemi, sınıf ağırlıklarıyla eğitilen flat ve hiyerarşik modeller kullanılarak karşılaştırılmıştır (Tablo~\ref{tab:b_patch}). Whole-grain patch kullanımı BA değerini flat modelde \%80,5'ten \%83,9'a ($p=0{,}027$), hiyerarşik modelde ise \%80,7'den \%83,7'ye ($p=0{,}037$) yükseltmiştir. Artışın büyük bölümü sağlam ooid sınıfındaki iyileşmeden kaynaklanmıştır.
 
 \input{tablolar/b_patch.tex}
 
-On test kümesinde sağlam ooidlere ait 420 tahmin, aynı test kümesindeki aynı taneye karşılık gelecek biçimde eşleştirilmiştir. Hiyerarşik model, centroid patch ile yanlış sınıflandırdığı 33 örneği whole-grain patch ile doğru tanımıştır. Bunların 16'sını daha önce intraklast, 14'ünü peloid ve üçünü kırık ooid olarak sınıflandırmıştır. Buna karşılık altı örnekte doğru tahmin yerini yanlış bir tahmine bırakmıştır.
+Sağlam ooidler sabit pencereye bütünüyle sığanlar ve kısmen kesilenler olmak üzere iki gruba ayrılmıştır. Geliştirme deneylerinde her test kümesi için hiyerarşik modelin aynı tanenin iki farklı görüntüsüne verdiği sınıf etiketleri eşleştirilmiştir. Bazı taneler birden fazla test kümesinde yer aldığından 186 farklı sağlam ooid için toplam 420 tahmin çifti elde edilmiştir (Tablo~\ref{tab:b_kirpma}).
+
+\input{tablolar/b_kirpma.tex}
+
+Tanenin bir bölümü sabit pencerenin dışında kaldığında whole-grain patch ile doğru tanınma oranı 11,1 yüzde puan artmıştır. Pencereye bütünüyle sığan tanelerde ise artış 1,9 yüzde puanla sınırlı kalmıştır. Düzeltilen 33 tahminin 27'si, bir bölümü sabit pencerenin dışında kalan sağlam ooidlere aittir. Altı tahminde ise model, centroid patch ile doğru tanıdığı sağlam ooidi whole-grain patch ile yanlış sınıflandırmıştır.
 
 \begin{figure}[!ht]
 \centering
@@ -99,12 +105,12 @@ On test kümesinde sağlam ooidlere ait 420 tahmin, aynı test kümesindeki ayn�
 \label{fig:b_patch_tahmin}
 \end{figure}
 
-Centroid patch'lerde ooidlerin \%62'sinin kısmen kesildiği dikkate alındığında (Bölüm~\ref{sec:y_patch}), bu sonuç tanenin dış sınırının sınıflandırmada önemli olduğunu düşündürmektedir. Bununla birlikte, whole-grain patch hazırlanırken görüntü yeniden boyutlandırıldığından ölçek değişimi de başarımı artırmış olabilir. Şekil~\ref{fig:b_patch_tahmin}'teki ilk ooid, sabit pencereye bütünüyle sığmasına rağmen iki yöntemde farklı sınıflandırılmıştır.
+Şekil~\ref{fig:b_patch_tahmin}'teki ilk iki sağlam ooidden yalnızca ikincisi sabit pencereye sığmamıştır. Model ilkini peloid, ikincisini intraklast olarak sınıflandırmış, whole-grain patch ile her ikisini de doğru tanımıştır.
 
 \subsection{Nihai Modelin Seçimi}
 \label{sec:b_secim}
 
-Sınıf ağırlıkları flat modelde seyrek sınıfların tanınmasını kolaylaştırmış, tanenin tamamının görüntüye alınması ise her iki mimaride de özellikle ooidlerin tanınma oranını artırmıştır (Şekil~\ref{fig:b_gelistirme_farklar}). Bu bulgular doğrultusunda nihai modelin eğitiminde whole-grain patch ve sınıf ağırlıklı BCE kullanılmıştır.
+Sınıf ağırlıkları flat modelde seyrek sınıfların tanınmasını kolaylaştırmıştır (Tablo~\ref{tab:b_baselines}). Tanenin tamamının görüntüye alınması ise her iki mimaride de özellikle sağlam ooidlerin doğru tanınma oranını artırmıştır (Tablo~\ref{tab:b_patch}). Bu bulgular doğrultusunda nihai modelin eğitiminde whole-grain patch ve sınıf ağırlıklı BCE kullanılmıştır. Şekil~\ref{fig:b_gelistirme_farklar}, geliştirme deneylerinde karşılaştırılan yöntemler arasındaki BA farklarını her test kümesi için ayrı ayrı göstermektedir.
 
 \begin{figure}[!ht]
 \centering
@@ -120,11 +126,11 @@ Dört evreli planın üstünlüğü gösterilemediğinden uygulaması daha basit
 
 \subsection{Modellerin Karşılaştırılması}
 
-Model seçiminde kullanılmayan on veri ayrımında (seed 020--029) nihai modelin ortalama BA değeri \%80,3 $\pm$ 5,7, genel doğruluğu ise \%88,9 $\pm$ 3,8'dir. UBMK modelinde ortalama BA \%75,0 $\pm$ 6,3 düzeyinde kalmıştır (Tablo~\ref{tab:b_nihai}). Nihai model on test kümesinin tamamında UBMK modelinden daha yüksek BA elde etmiştir ($p=0{,}002$).
+Model seçimi tamamlandıktan sonra aynı veri kümesinden on yeni veri ayrımı (seed 020--029) oluşturulmuş, dört model her ayrımda yeniden eğitilip sınanmıştır. Nihai modelin ortalama BA değeri \%80,3 $\pm$ 5,7, genel doğruluğu ise \%88,9 $\pm$ 3,8'dir. UBMK modelinde ortalama BA \%75,0 $\pm$ 6,3 düzeyinde kalmıştır (Tablo~\ref{tab:b_nihai}). Nihai model on test kümesinin tamamında UBMK modelinden daha yüksek BA elde etmiştir ($p=0{,}002$).
 
 \input{tablolar/b_nihai.tex}
 
-İki hiyerarşik model arasındaki 5,3 yüzde puanlık BA farkına en büyük katkıyı ooidlerin daha yüksek oranda tanınması sağlamıştır. UBMK modelinin doğru tanıdığı ooidlerin oranı \%82,4 iken nihai modelde bu oran \%92,4'e çıkmıştır. İntraklast ve kırık ooidlerde de artış görülmüş, peloidlerde ise doğru tanınma oranı 0,8 yüzde puan azalmıştır.
+İki hiyerarşik model arasındaki 5,3 yüzde puanlık BA farkının en büyük bölümü sağlam ooidlerin daha yüksek oranda tanınmasından kaynaklanmıştır. UBMK modelinin doğru tanıdığı sağlam ooidlerin oranı \%82,4 iken nihai modelde bu oran \%92,4'e çıkmıştır. İntraklast ve kırık ooidlerde de artış görülmüş, peloidlerde ise doğru tanınma oranı 0,8 yüzde puan azalmıştır.
 
 Aynı whole-grain patch'lerle ve aynı sınıf ağırlıklarıyla eğitilen flat modelin ortalama BA değeri \%79,8 $\pm$ 5,6'dır. Nihai model on test kümesinin altısında, flat model ise dördünde daha yüksek BA elde etmiştir (Şekil~\ref{fig:b_nihai_bolmeler}). Aradaki fark istatistiksel olarak anlamlı bulunmamıştır ($p=0{,}625$).
 
@@ -151,7 +157,11 @@ En yüksek genel doğruluğa (\%94,4) ve macro-F1 değerine (\%73,2) ise standar
 
 En sık görülen hata, peloidlerin intraklast olarak sınıflandırılmasıdır. Test kümesi başına ortalama 32 peloid bu şekilde yanlış sınıflandırılmıştır. Oysa her test kümesinde yalnızca 21 gerçek intraklast vardır. Model intraklastların \%79,5'ini tanımış olsa da 503 intraklast tahmininin yalnızca 167'si doğrudur. Bu nedenle intraklast sınıfında precision \%33,2'de kalmıştır.
 
-Kırık ooid olarak sınıflandırılan 97 örneğin yalnızca 36'sı gerçekten kırık ooiddir. Yanlış tahminlerin 39'u peloidlere, 16'sı sağlam ooidlere, altısı ise intraklastlara aittir. Bu sınıfta da precision düşüktür (\%37,1). Buna karşılık modelin peloid olarak sınıflandırdığı örneklerin \%99,3'ü uzman tarafından da peloid olarak etiketlenmiştir.
+Modelin verdiği 97 kırık ooid kararının yalnızca 36'sı doğrudur. Yanlış tahminlerin 39'u peloidlere, 16'sı sağlam ooidlere, altısı ise intraklastlara aittir. Bu sınıfta da precision düşüktür (\%37,1). Buna karşılık modelin peloid olarak sınıflandırdığı örneklerin \%99,3'ü uzman tarafından da peloid olarak etiketlenmiştir.
+
+Dört model arasında her iki sınıfta da en yüksek precision değerine standart CE ile eğitilen flat model ulaşmıştır. En yüksek recall değerini ise kırık ooidlerde sınıf ağırlıklarıyla eğitilen flat model, intraklastlarda nihai model vermiştir (Tablo~\ref{tab:b_seyrek}).
+
+\input{tablolar/b_seyrek.tex}
 
 \begin{figure}[!ht]
 \centering
@@ -167,7 +177,7 @@ Kırık ooid olarak sınıflandırılan 97 örneğin yalnızca 36'sı gerçekten
 
 Nihai modelin kırık ooid recall değeri on test kümesinde ortalama \%60,0 $\pm$ 27,4 olarak hesaplanmıştır. Bir test kümesinde altı kırık ooidin tamamı doğru tanınırken bir diğerinde yalnızca biri doğru tanınmıştır. Diğer üç modelin de bu sınıftaki ortalama recall değerleri \%53,3 ile \%63,3 arasında kalmıştır.
 
-Aynı kırık ooidin farklı test kümelerinde nasıl sınıflandırıldığını incelemek için tahminler tane numarasına göre eşleştirilmiştir (Şekil~\ref{fig:b_kirik}). On test kümesindeki kırık ooidlere ait 60 tahmin 26 farklı taneye aittir. Veri setindeki 29 kırık ooidin üçü bu test kümelerinin hiçbirinde yer almamıştır.
+Aynı kırık ooidin farklı test kümelerinde nasıl sınıflandırıldığını incelemek için tahminler tane numarasına göre eşleştirilmiştir (Şekil~\ref{fig:b_kirik}). On test kümesindeki kırık ooidlere ait 60 tahmin 26 farklı taneye aittir. Veri kümesindeki 29 kırık ooidin üçü bu test kümelerinin hiçbirinde yer almamıştır.
 
 \begin{figure}[!ht]
 \centering
@@ -183,7 +193,7 @@ Birden fazla test kümesinde yer alan 17 kırık ooidin yalnızca üçü kimi za
 
 \subsection{Hataların Karar Aşamalarına Göre Dağılımı}
 
-Nihai modelin 586 yanlış tahmininin 514'ü (\%87,7) ilk aşamada ortaya çıkmıştır. Bu aşamadaki 487 hata peloidlerin tanınamamasından, 27 hata ise diğer tanelerin peloid olarak sınıflandırılmasından kaynaklanmıştır. İkinci ve üçüncü aşamalarda 36'şar hata yapılmıştır (Şekil~\ref{fig:b_asama}).
+Nihai modelin 586 yanlış tahmininin 514'ü (\%87,7) ilk aşamada ortaya çıkmıştır. Bu aşamadaki 487 hata peloidlerin tanınamamasından, 27 hata ise diğer tanelerin peloid olarak sınıflandırılmasından kaynaklanmıştır. İkinci ve üçüncü aşamaların her birinde 36 hata yapılmıştır (Şekil~\ref{fig:b_asama}).
 
 \begin{figure}[!ht]
 \centering
@@ -196,7 +206,7 @@ Hataların büyük bölümünün ilk aşamada ortaya çıkması, her tane türü
 
 \subsection{Peloid ve İntraklastların Ayırt Edilmesi}
 
-Model 324 kez bir peloidi intraklast, 19 kez de bir intraklastı peloid olarak sınıflandırmıştır. Sınıfların görülme sıklığı dikkate alındığında ise bu iki hatanın sıralaması değişmektedir. On test kümesi birlikte değerlendirildiğinde peloidlere ait 4.600 tahminin \%7,0'ında model intraklast, intraklastlara ait 210 tahminin \%9,0'ında ise peloid kararı vermiştir.
+Model, peloidleri 324 kez intraklast, intraklastları ise 19 kez peloid olarak sınıflandırmıştır. Ancak her sınıftaki toplam tahmin sayısı dikkate alındığında, intraklastların peloid olarak sınıflandırılma oranı daha yüksektir. On test kümesinde intraklastlara ait 210 tahminin \%9,0'ında model peloid, peloidlere ait 4.600 tahminin \%7,0'ında ise intraklast kararı vermiştir.
 
 \begin{figure}[!ht]
 \centering
@@ -207,14 +217,14 @@ Model 324 kez bir peloidi intraklast, 19 kez de bir intraklastı peloid olarak s
 
 Şekil~\ref{fig:b_ornekler}'deki ikinci sütunda intraklast olarak sınıflandırılan iki peloidden biri belirgin biçimde uzamış, diğeri ise daha yuvarlak bir görünüme sahiptir. Son sütundaki iki intraklastın dış hatları da birbirinden farklıdır. Dolayısıyla bu örneklerdeki karışıklığı tek bir dış biçimle açıklamak güçtür.
 
-\subsection{Görüntü Çözünürlüğü, Tane Boyutu ve Sınıflandırma Hataları}
+\subsection{Uzamsal Çözünürlük, Tane Boyutu ve Sınıflandırma Hataları}
 
-Peloidlerin intraklast olarak sınıflandırılma oranı, görüntü çözünürlüğü 0,28 piksel/$\mu$m olan grupta \%2,0, 0,55--0,58 piksel/$\mu$m olan grupta \%9,9 ve 1,54 piksel/$\mu$m olan grupta \%44,5'tir. Hesaplamada her grupta peloidlere ait tahminlerin toplamı esas alınmıştır (sırasıyla 2.752, 1.601 ve 247). En yüksek hata oranı son grupta görülmesine karşın 324 hatanın en büyük bölümü 159 tahminle orta çözünürlük grubuna aittir.
+Peloidlerin intraklast olarak sınıflandırılma oranı, uzamsal çözünürlüğü 0,28 piksel/$\mu$m olan grupta \%2,0, 0,55--0,58 piksel/$\mu$m olan grupta \%9,9 ve 1,54 piksel/$\mu$m olan grupta \%44,5'tir. Hesaplamada her grupta peloidlere ait tahminlerin toplamı esas alınmıştır (sırasıyla 2.752, 1.601 ve 247). En yüksek hata oranı son grupta görülmesine karşın 324 hatanın en büyük bölümü 159 tahminle orta çözünürlük grubuna aittir.
 
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=.9\textwidth]{sekiller/b_cozunurluk.pdf}
-\caption[Peloidlerin çözünürlük ve boyuta göre intraklast olarak sınıflandırılma oranı]{Peloidlerin intraklast olarak sınıflandırılma oranı. Her çözünürlük grubunda taneler o grubun ortanca eşdeğer çapına göre ayrılmıştır. Soldan sağa ortanca çaplar 130,7, 94,5 ve 84,6~$\mu$m'dir}
+\caption[Peloidlerin çözünürlük ve boyuta göre intraklast olarak sınıflandırılma oranı]{Peloidlerin intraklast olarak sınıflandırılma oranı. Her çözünürlük grubunda taneler o grubun ortanca eşdeğer çapına göre ayrılmıştır. Her sütunda $n$, o gruptaki peloidler için on test kümesinde yapılan toplam tahmin sayısını gösterir. Soldan sağa ortanca çaplar 130,7, 94,5 ve 84,6~$\mu$m'dir}
 \label{fig:b_cozunurluk}
 \end{figure}
 
@@ -224,7 +234,7 @@ Her üç çözünürlük grubunda da eşdeğer çapı ortanca değere eşit veya
 
 Grad-CAM incelemesi için yeniden eğitilen modelin 020 numaralı test kümesindeki 529 tahmininden 40'ı nihai değerlendirmedeki tahminlerden farklıdır. Aşağıdaki haritalar ve ölçümler yalnızca bu ek eğitime aittir.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=.78\textwidth]{sekiller/b_gradcam.pdf}
 \caption[Peloid ve intraklast tahminlerine ait Grad-CAM haritaları]{Her satırda aynı sınıflandırma sonucuna ait iki örnek yer alır. Okun solunda uzman etiketi, sağında tahmin gösterilmiştir. Açık renkler ilgili kararı daha güçlü destekleyen bölgeleri, beyaz çizgiler tane sınırını belirtir}
@@ -235,45 +245,52 @@ Bazı örneklerde en güçlü yanıt tanenin içinde, bazılarında ise sınır 
 
 İncelenen örneklerde doğru ve yanlış kararları birbirinden ayıran tutarlı bir örüntü görülmemiştir. Özellikle başlangıçta 6$\times$6 hücreden oluşan haritaların büyütülmesi, tane sınırındaki ince dokusal ayrıntıların hangi ölçüde kullanıldığını belirlemeye yetmemektedir.
 
+\newpage
 \section{Tartışma}
 \label{sec:b_tartisma}
 
-\subsection{Sınıf Dengesizliği ve Model Başarımı}
+\subsection{Sınıf Dengesizliği ve Seyrek Sınıfların Tanınması}
 
-Nihai model intraklastların yaklaşık \%80'ini doğru tanımış olsa da intraklast olarak sınıflandırdığı her üç taneden yalnızca biri uzman etiketiyle uyuşmaktadır. Bu sonuç, modelin uzman tarafından sınırları çizilmiş taneler arasından olası intraklastların seçilmesine yardımcı olabileceğini düşündürmektedir. Ancak ince kesitteki intraklast bolluğunu doğrudan bu tahminlerden hesaplamak yanıltıcı olabilir.
+Geliştirme deneylerinde sınıf ağırlıklarının kullanılmasıyla flat model daha fazla intraklastı doğru tanımış, ancak daha fazla peloidi de intraklast olarak sınıflandırmıştır. Centroid patch ile yapılan bu karşılaştırmada intraklastlar için recall \%55,7'den \%80,0'a yükselirken precision \%68,4'ten \%33,3'e düşmüştür. Kırık ooidlerde de benzer bir değişim görülmüştür. \textcite{panaiotis2026plankton}, sınıf ağırlıkları kullanıldığında plankton sınıflarının ortalama recall değerinin çoğu deneyde arttığını, ortalama precision değerinin ise altı veri kümesinin tamamında düştüğünü bildirmiştir.
 
-Kırık ooidlerde ise hangi tanelerin test kümesine girdiği önem kazanmaktadır. Birden fazla kez sınanan kırık ooidlerin çoğunda model ya her defasında doğru karar vermiş ya da her defasında yanılmıştır. Eğitim sırasında aynı tanenin daha sık örneklenmesi, modelin farklı kırık ooidlerle karşılaşmasını sağlamaz. Bu nedenle örnek sayısının yanı sıra kırık ooidlerin biçim ve iç yapı bakımından ne kadar çeşitlilik gösterdiği de araştırılmalıdır.
+Nihai değerlendirmede kırık ooidler toplam 60 kez sınanmıştır. Standart CE ile eğitilen flat model 32, nihai model ise 36 doğru tahminde bulunmuştur. İki model arasındaki fark yanlış pozitif tahminlerde çok daha belirgindir. Flat model 12 kez, nihai model ise 61 kez başka bir sınıfa ait bir taneyi kırık ooid olarak sınıflandırmıştır (Tablo~\ref{tab:b_seyrek}).
+
+Nihai model intraklastların yaklaşık \%80'ini doğru tanımış olsa da her üç intraklast tahmininden yalnızca biri uzman etiketiyle uyuşmaktadır. Bu sonuç, modelin uzman tarafından sınırları çizilmiş taneler arasından olası intraklastların seçilmesine yardımcı olabileceğini düşündürmektedir. Ancak ince kesitteki intraklast bolluğunu doğrudan bu tahminlerden hesaplamak yanıltıcı olabilir.
+
+Kırık ooidlerde hangi tanelerin test kümesine girdiği de önem taşımaktadır. Birden fazla kez sınanan kırık ooidlerin çoğunda model ya her defasında doğru karar vermiş ya da her defasında yanılmıştır. Foraminiferler üzerinde çalışan \textcite{hsiang2019endless}, modelin sıklıkla birbirine karıştırdığı iki türü uzmanların da ayırt etmekte zorlandığını bildirmiştir. Bu gözlem, seyrek sınıflardaki hataları yorumlarken örnek sayısının yanı sıra biçimsel benzerliğin de dikkate alınması gerektiğini düşündürmektedir.
 
 \subsection{Hiyerarşik Sınıflandırmanın Katkısı}
 \label{sec:b_t_hier}
 
-Nihai modelin UBMK modeline göre daha yüksek BA elde etmesi, hiyerarşik yapının üstünlüğüne kanıt olarak gösterilemez. İki model de aynı üç aşamalı karar kuralını kullanır. Aralarındaki fark, görüntülerin hazırlanma biçimi ile eğitim yöntemlerinin birlikte değişmesinden kaynaklanabilir.
+Nihai model ile UBMK modeli aynı üç aşamalı karar kuralını kullanmaktadır. Bu nedenle nihai modelin ortalama BA değerindeki 5,3 yüzde puanlık artış, görüntülerin hazırlanma biçiminde ve eğitim yöntemlerinde yapılan değişikliklerle birlikte değerlendirilmelidir.
 
-Hiyerarşik yapının katkısını değerlendirmek için en uygun karşılaştırma, whole-grain patch ve sınıf ağırlıkları kullanan iki model arasındadır. Bu karşılaştırmada geliştirme aşamasında flat model, nihai değerlendirmede ise hiyerarşik model az farkla öne çıkmıştır. Mevcut bulgular, iki mimariden birinin diğerine göre tutarlı bir BA üstünlüğü olduğunu göstermemektedir.
+Aynı whole-grain patch'lerle ve aynı sınıf ağırlıklarıyla eğitilen modeller karşılaştırıldığında, geliştirme deneylerinde flat modelin, nihai değerlendirmede ise hiyerarşik modelin ortalama BA değeri biraz daha yüksektir. Her iki karşılaştırmada da fark bir yüzde puanın altında kalmıştır. İncelenen mimarilerden hiçbiri diğerine göre tutarlı bir BA üstünlüğü göstermemiştir.
 
-Hiyerarşik yapının asıl katkısı, sınıflandırmanın hangi aşamada güçleştiğini göstermesidir. İlk aşamada peloid olarak sınıflandırılan bir intraklast sonraki aşamalarda yeniden değerlendirilmez. Kırık ooidlerde ise hataların çoğu son aşamada ortaya çıkmıştır. Dolayısıyla ilk aşamadaki ayrımı iyileştirmek, sağlam ve kırık ooidlerin birbiriyle karıştırılması sorununu çözmez.
+Hiyerarşik yapının bu çalışmadaki asıl katkısı, sınıflandırmanın hangi aşamada güçleştiğini göstermesidir. Örneğin ilk aşamada peloid olarak sınıflandırılan bir intraklast sonraki aşamalarda yeniden değerlendirilmez. Karbonat ince kesitlerinde çökelme fasiyeslerini inceleyen \textcite{liudunham2023} de onkoidlerin saptanmasındaki güçlüklerin fasiyes tanısına yansıdığını bildirmiştir.
+
+İlk aşamadaki hataların sayısı, bu hatalar giderildiğinde kaç tanenin doğru tanınacağını tek başına göstermez. \textcite{sen2022hierarchical}, bu etkiyi ölçmek için üst grubu modelin seçtiği deneyle üst grup bilgisinin gerçek etiketten alındığı deneyi karşılaştırmıştır. Bu çalışmada ise her hatalı tahminde doğru sınıfın hangi aşamada elendiği belirlenmiştir.
+
+Hataların çoğu ilk aşamada ortaya çıkmasına karşın kırık ooidlerin hiçbirinde bu aşamada hata yapılmamıştır. Kırık ooidlere ait 24 hatalı tahminin 20'sinde model son aşamada sağlam ooid kararı vermiştir. Dolayısıyla ilk aşamadaki ayrımı iyileştirmek, sağlam ve kırık ooidlerin birbiriyle karıştırılması sorununu çözmez. Farklı karar sıraları karşılaştırılmadığından, peloidleri ilk aşamada ayırmanın diğer sıralamalara göre üstünlük sağlayıp sağlamadığı bilinmemektedir.
 
 \subsection{Petrografik Özellikler ve Sınıflandırma Hataları}
 \label{sec:b_peloid}
 
-Ooidlerin tanımlanmasında çekirdeği çevreleyen korteksin görünümü önem taşır \parencite{bathurst1971,flugel2010}. Sabit boyutlu bir pencere tanenin merkezini içerse bile korteksin tamamını göstermeyebilir. Tanenin tamamı görüntüye alındığında en belirgin iyileşmenin ooidlerde görülmesi, korteksin bütününün ayırt edici bir özellik olabileceğini düşündürmektedir. Aynı işlem hiyerarşik modelin intraklast olarak sınıflandırdığı ortalama peloid sayısını ise çok az değiştirmiştir (27,5 ve 27,0).
+Ooidlerin tanımlanmasında çekirdeği çevreleyen korteksin görünümü önem taşır \parencite{bathurst1971,flugel2010}. Sabit boyutlu bir pencere tanenin merkezini içerse bile korteksin tamamını göstermeyebilir. \textcite{liu2020}, fosil ve tane görüntüleri kırpılırken tanımlamaya yardımcı yapıların görüntü dışında kalabildiğine dikkat çekmiştir. \textcite{marchant2020foraminifera} ise foraminifer kavkılarının tamamını görüntüye alabilmek için pencere genişliğini her kavkının boyutuna göre belirlemiştir.
 
-Peloid ve intraklast ayrımında dış sınırın yanı sıra tanenin iç dokusunun ne ölçüde korunmuş olduğu da önemlidir. Mikritleşme, tanenin kökenini gösteren iç yapıları belirsizleştirebilir \parencite{flugel2010}. Ayrıca maskeleme sırasında tanenin çevresindeki matriks ve komşu taneler görüntüden çıkarılır. Bu nedenle modelin gördüğü alan, uzmanın mikrograf üzerinde inceleyebildiği alandan daha dardır. Bu çalışmada aynı taneler çevreleriyle birlikte ayrıca sınıflandırılmadığından bağlam bilgisinin kaybının hatalara katkısı ölçülememiştir.
+Sağlam ooidlerde en belirgin iyileşme, sabit pencerenin tanenin bir bölümünü dışarıda bıraktığı örneklerde görülmüştür. Hiyerarşik modelin whole-grain patch ile düzelttiği 33 tahminin 16'sında önceki karar intraklast, 14'ünde peloid, yalnızca üçünde kırık ooiddir. Korteksin daha geniş bir bölümünün görülebilmesi, ooidlerin diğer karbonat tanelerinden ayırt edilmesini kolaylaştırmış olabilir. Ancak pencereye bütünüyle sığan bazı ooidlerde de tahmin değişmiştir. Whole-grain patch hazırlanırken tanenin görüntüdeki ölçeği ve konumu da değişebildiğinden, dış sınırın korunmasının başarıma katkısı tek başına belirlenememektedir.
+
+Tanenin tamamının görüntüye alınması, hiyerarşik modelin test kümesi başına intraklast olarak sınıflandırdığı ortalama peloid sayısını ise çok az değiştirmiştir (27,5 ve 27,0). Peloid ve intraklast ayrımında dış sınırın yanı sıra tanenin iç dokusunun ne ölçüde korunmuş olduğu da önemlidir. Mikritleşme, tanenin kökenini gösteren iç yapıları belirsizleştirebilir \parencite{flugel2010}. Ayrıca maskeleme sırasında tanenin çevresindeki matriks ve komşu taneler görüntüden çıkarılır. Bu nedenle modelin gördüğü alan, uzmanın mikrograf üzerinde inceleyebildiği alandan daha dardır. Bu çalışmada aynı taneler çevreleriyle birlikte ayrıca sınıflandırılmadığından bağlam bilgisinin kaybının hatalara katkısı ölçülememiştir.
 
 Çözünürlük grupları arasındaki farkı yorumlarken örneklerin bileşimini de dikkate almak gerekir. En yüksek çözünürlükteki altı mikrografta uzman tarafından intraklast olarak etiketlenmiş tane bulunmamaktadır. Buna rağmen model, bu gruptaki peloidlerin önemli bir bölümünü intraklast olarak sınıflandırmıştır. Aynı ince kesit alanları farklı çözünürlüklerde yeniden görüntülenmediği için çözünürlükle birlikte değişen dokusal özelliklerin etkisini ayırmak mümkün değildir.
 
-\subsection{Literatürdeki Çalışmalarla Karşılaştırma}
-\label{sec:b_karsilastirma}
-
-\textcite{koeshidayatullah2020}, ince kesit görüntülerinin sınıflandırılmasını ve görüntüdeki karbonat bileşenlerinin yerlerinin belirlenmesini ayrı görevler olarak ele almıştır. Ön çalışmada tane sınırlarının belirlenmesinde karşılaşılan güçlükler, bu ayrımın tane ölçeğinde de önem taşıdığını göstermektedir. Bir tanenin sınıfı doğru belirlense bile sınırındaki bir hata, ölçülen alanı değiştirebilir.
-
-Karbonat karot görüntüleri üzerinde çalışan \textcite{dawson2023dataset}, önceden eğitilmiş ağlarda da eğitim verisi miktarının başarımı etkilediğini göstermiştir. Bu çalışmada ise özellikle kırık ooidler için eğitim verisi sınırlıdır. Görüntülerin ölçeği ve sınıflandırılan birimler farklı olduğundan iki çalışmanın başarım değerlerini doğrudan karşılaştırmak güçtür.
-
+\newpage
 \section{Çalışmanın Sınırlılıkları}
 \label{sec:b_sinir}
 
-Çalışmada kullanılan 18 mikrograf, aynı jeolojik birime ait dokuz karbonat örneğinden elde edilmiştir. Eğitim ve test kümeleri tane düzeyinde ayrıldığından aynı mikrograftaki farklı taneler her iki kümede de yer alabilmektedir. Bu taneler ortak doku, renk ve görüntüleme özellikleri taşıyabilir. Sonuçlar, modelin daha önce görmediği bir ince kesitte ya da başka bir formasyonda nasıl bir başarım göstereceğini doğrudan ortaya koymamaktadır.
+Çalışmada kullanılan 18 mikrograf, aynı jeolojik birime ait dokuz karbonat örneğinden elde edilmiştir. Eğitim ve test kümeleri tane düzeyinde ayrıldığından aynı mikrograftaki farklı taneler her iki kümede de yer alabilmektedir. Bu taneler ortak doku, renk ve görüntüleme özellikleri taşıyabilir. \textcite{chacon2025lithos}, aynı ince kesite ait tüm görüntüleri bir arada tutarak modelleri eğitimde yer almayan kesitlerde sınamıştır. \textcite{basso2025presalt} ise modellerini eğitim ve model seçiminde yer almayan bir kuyudan alınan kesitlerde de değerlendirmiştir. Bu çalışmada elde edilen sonuçlar, başarımın yeni ince kesitlerde ya da farklı jeolojik birimlerde ne ölçüde korunacağını göstermemektedir.
 
-Tane sınırlarını ve sınıf etiketlerini tek bir uzman belirlemiştir. Özellikle iç yapının belirgin olmadığı tanelerde farklı uzmanların aynı sınıfı seçip seçmeyecekleri bilinmemektedir. Ayrıca ana çalışmada modele hazır tane sınırları verildiğinden, bildirilen başarım otomatik segmentasyondan kaynaklanabilecek hataları kapsamamaktadır.
+Veri kümesindeki 29 kırık ooidin 20'si yalnızca üç karbonat örneğinden (WL5, WT10 ve WT13) elde edilmiştir (Tablo~\ref{tab:y_ornekler}). Bu sınırlı sayıdaki örneğin kırık ooidlerin biçim ve iç yapı bakımından gösterdiği çeşitliliği ne ölçüde yansıttığı bilinmemektedir. Ayrıca her test kümesinde yalnızca altı kırık ooid bulunduğundan, bu sınıf için hesaplanan doğru tanınma oranı hangi tanelerin sınandığına bağlı olarak büyük ölçüde değişebilmektedir.
 
-Nihai değerlendirmedeki test kümelerinin kısmen örtüşmesi, gözlemlerin bağımsızlığını sınırlar. Özellikle seyrek sınıflarda ortalama başarım, test kümeleri arasındaki değişkenlik ve sınanan farklı tane sayısıyla birlikte yorumlanmalıdır.
+Tane sınırlarını ve sınıf etiketlerini tek bir uzman belirlemiştir. Bu nedenle özellikle iç yapısı belirgin olmayan tanelerin tanımlanmasında uzmanlar arasındaki görüş birliği değerlendirilememiştir. Ana çalışmada yalnızca sınırları önceden çizilmiş ve dört hedef sınıftan birine ait olduğu bilinen taneler sınıflandırılmıştır. Dolayısıyla bildirilen başarım, otomatik segmentasyondan kaynaklanabilecek hataları kapsamamaktadır. Modelin dört hedef sınıf dışında kalan bileşenleri hangi sınıflara atadığı da incelenmemiştir.
+
+Model seçimi tamamlandıktan sonra nihai değerlendirme için on yeni veri ayrımı oluşturulmuştur. Her iki aşamada da aynı 2.642 tane kullanılmıştır. Bir tane birden fazla test kümesinde yer alabildiğinden, nihai değerlendirmede kırık ooidlere ait 60 tahmin yalnızca 26 farklı taneye karşılık gelmektedir. Test kümelerinin kısmen örtüşmesi, istatistiksel karşılaştırmalarda kullanılan başarım değerlerinin bağımsızlığını sınırlar \parencite{nadeau2003inference}.
